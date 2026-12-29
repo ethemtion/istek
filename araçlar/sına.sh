@@ -70,12 +70,26 @@ sina() {
   fi
 }
 
+sina_sunucu() {
+  local python
+  for python in python3 python; do "$python" -c '' 2>/dev/null && break; done
+  "$python" "$kok/sınamalar/sunucu.py" >"$gecici/sunucu.txt" 2>&1 || touch "$gecici/sunucu.bozuk"
+}
+
 sayi=0
+calisan=0
 es_zamanli="$(nproc 2>/dev/null || echo 4)"
+yer_ac() {
+  if [ "$calisan" -ge "$es_zamanli" ]; then wait -n; else calisan=$((calisan + 1)); fi
+}
+
+# Çatı önceden çözümlenmezse her test onu yeniden çözümler.
+kip --build "$kok/istek.kip" >/dev/null || exit 1
+[ -n "$suzgec" ] || { yer_ac; sina_sunucu & }
 while IFS= read -r beklenen; do
   dosya="${beklenen%.out}.kip"
   for tur in "${turler[@]}"; do
-    while [ "$(jobs -rp | wc -l)" -ge "$es_zamanli" ]; do wait -n; done
+    yer_ac
     sayi=$((sayi + 1))
     sina "$dosya" "$tur" "$gecici/$sayi" &
   done
@@ -99,14 +113,12 @@ mapfile -t kip_dosyalari < <(find "$kok" -name '*.kip' -not -path '*/.git/*' -no
 kip fmt --check "${kip_dosyalari[@]}" || bicim=1
 
 yorum=0
-for dosya in "${kip_dosyalari[@]}"; do
-  yorumlar="$(grep -azoE '\(\*([^*]|\*+[^*)])*\*+\)' "$dosya" | tr '\n\0' ' \n')" || [ "$?" -eq 1 ] || exit 2
-  while IFS= read -r metin; do
-    [ -n "$metin" ] || continue
-    yorum=1
-    printf 'YORUM %s: %s\n' "${dosya#"$kok"/}" "$metin"
-  done < <(grep -vE 'https://|Örnek kullanım:' <<<"$yorumlar")
-done
+grep -azoHE '\(\*([^*]|\*+[^*)])*\*+\)' "${kip_dosyalari[@]}" >"$gecici/yorumlar"
+[ "$?" -le 1 ] || exit 2
+while IFS= read -r satir; do
+  yorum=1
+  printf 'YORUM %s\n' "${satir#"$kok"/}"
+done < <(tr '\n\0' ' \n' <"$gecici/yorumlar" | grep -vE 'https://|Örnek kullanım:')
 if [ "$yorum" -ne 0 ]; then
   printf '%s\n' \
     'Yorum kodu anlatmasın: adı, tipi ya da testi düzelt, yorumu sil.' \
@@ -129,12 +141,9 @@ fi
 sunucu=temiz
 if [ -n "$suzgec" ]; then
   sunucu=atlandı
-else
-  for python in python3 python; do "$python" -c '' 2>/dev/null && break; done
-  if ! "$python" "$kok/sınamalar/sunucu.py" >"$gecici/sunucu.txt" 2>&1; then
-    sunucu=bozuk
-    cat "$gecici/sunucu.txt"
-  fi
+elif [ -e "$gecici/sunucu.bozuk" ]; then
+  sunucu=bozuk
+  cat "$gecici/sunucu.txt"
 fi
 
 durum() { [ "$1" -eq 0 ] && echo temiz || echo bozuk; }
