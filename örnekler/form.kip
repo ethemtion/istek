@@ -1,13 +1,22 @@
 isteği yükle.
 
-(bu dizgenin) (selam html'i),
+(bu dizgenin) (ad-selamı html'i),
   (bunun boşluğu) doğruysa, "<p>Adını yazıp gönder.</p>"yle ham-html;
   değilse, "<p>Merhaba <b>{ad}</b>!</p>"nin ["ad"dan bunla değer]'le dolgusudur.
 
+(bu dizgenin) (yaş-selamı html'i),
+  (bunun boşluğu) doğruysa, "<p>Yaşını yazıp gönder.</p>"yle ham-html;
+  değilse, "<p>Yaşın <b>{yaş}</b>.</p>"nin ["yaş"tan bunla değer]'le dolgusudur.
+
+(bu dizgenin) (yaş dizgesiyle) (selam html'i),
+  "{ad}{yaş}"nin ["ad"dan (bunun ad-selamıyla) değer, "yaş"tan (yaşın yaş-selamıyla) değer]'le
+    dolgusudur.
+
 (bu isteği) (tanışmak yanıtı),
-  (bunun "ad" alanına) gelen dersek,
-  "sayfalar/form.html"i ["ad"dan gelenle değer, "selam"dan (gelenin selamıyla) değer]'le
-    göstermektir.
+  (bunun "ad" alanına) ad dersek,
+  (bunun "yaş" alanına) yaş dersek,
+  "sayfalar/form.html"i ["ad"dan adla değer, "yaş"tan yaşla değer, "selam"dan (adın yaşla selamıyla)
+    değer]'le göstermektir.
 
 rotalar, ["/"dan tanışmakla eşleme]'dir.
 
