@@ -133,18 +133,31 @@ Kuralın hazır uyarısı yerine kendi uyarınızı koyar.
   değilse,
     "".
 
+(bu dizge listesinin) (görülen doğruluğundan) (istek-dolgunluk doğruluğu),
+  bu boşsa, görülen;
+  ilkin devama ekiyse,
+    (ilkin istek-ıssızlığı) doğruysa, yanlış;
+    değilse, devamın doğrudan istek-dolgunluğudur.
+
+(bu istek-ölçütün) (etiket dizgesiyle) (içerikler dizge listesinden) (istek-toplu-karar dizgesi),
+  içerikler boşsa, "";
+  ilkin devama ekiyse,
+    (ilkin istek-ıssızlığı) doğruysa, bunun etiketle devamdan istek-toplu-kararı;
+    değilse,
+      (bunun etiketle ilkten istek-kararına) metin dersek,
+      (metnin boşluğu) doğruysa, bunun etiketle devamdan istek-toplu-kararı;
+      değilse, metindir.
+
 (bu istek-ölçütün) (ad dizgesinden) (gelen isteğine) (istek-yargı dizgesi),
-  (gelenin ad alanına) içerik dersek,
   (adın istek-etiketine) etiket dersek,
   bu istek-doluluksa,
-    (içeriğin istek-ıssızlığı) doğruysa, [etiket, " boş bırakılamaz."]'ın bütünü;
-    değilse, "";
+    ((gelenin ad değer-listesinin) yanlıştan istek-dolgunluğu) doğruysa, "";
+    değilse, [etiket, " boş bırakılamaz."]'ın bütünü;
   öbürle istek-ikizlikse,
-    (içerikle (gelenin öbür alanının) eşitliği) doğruysa, "";
+    ((gelenin ad alanıyla) (gelenin öbür alanının) eşitliği) doğruysa, "";
     değilse, [etiket, " ile ", öbür, " aynı olmalı."]'nın bütünü;
   değilse,
-    (içeriğin istek-ıssızlığı) doğruysa, "";
-    değilse, bunun etiketle içerikten istek-kararıdır.
+    bunun etiketle (gelenin ad değer-listesinden) istek-toplu-kararıdır.
 
 (bu uyarı listesinin) (ad dizgesinden) (istek-alansız uyarı listesi),
   bu boşsa,
@@ -166,7 +179,7 @@ Kuralın hazır uyarısı yerine kendi uyarınızı koyar.
       değilse, (alandan iletiyle istek-uyarının) (kalanların alandan istek-alansızına) ekidir.
 
 (*
-Kurallara uymayan alanların uyarıları. Bir alanda birden çok kural bozulursa yalnızca ilki gelir. Boş bırakılan alanda yalnızca zorunluluk ve aynılık denetlenir.
+Kurallara uymayan alanların uyarıları. Bir alanda birden çok kural bozulursa yalnızca ilki gelir. Aynı adla birden çok değer geldiyse kural hepsine bakar. Boş bırakılan alanda yalnızca zorunluluk ve aynılık denetlenir.
 Örnek kullanım: (("ad="yi "POST"la "/"ye ""den boşla getirişin) ["ad"ın zorunluluğu]'yla uyarıları)
 *)
 (bu isteğin) (kurallar kural listesiyle) (uyarılar uyarı listesi),

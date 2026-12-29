@@ -1,0 +1,19 @@
+isteği yükle.
+
+(bu dizge listesinin) (dökülmüş dizgesi),
+  bu boşsa, "";
+  ilkin devama ekiyse, ["[", ilk, "]", devamın dökülmüşü]'nün bütünüdür.
+
+(gövde dizgesini) (sorgu dizgesinden) denemek,
+  (gövdeyi "POST"la "/"ye sorgudan boşla getirişe) gelen dersek,
+  (([gövde, " ? ", sorgu, " → ", (gelenin "renk" değer-listesinin) dökülmüşü]'nün bütününü) yazıp),
+  (["   alan: ", gelenin "renk" alanı]'nın bütününü) yazmaktır.
+
+"renk=mavi&boy=b&renk=ye%C5%9Fil&renk="yi ""den dene.
+"renk=mavi"yi "renk=sarı&renk=mor"dan dene.
+"boy=b"yi "renk=sarı&renk=mor"dan dene.
+"boy=b"yi ""den dene.
+""yi ""den dene.
+"renk.0=mavi&renk.1=sarı&renk.x=1&renkli=2&renk.1.ad=3"ü ""den dene.
+"renk.0=mavi"yi "renk=kötü"den dene.
+"r%65nk=a%26b"yi ""den dene.

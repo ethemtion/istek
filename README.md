@@ -61,6 +61,7 @@ Uygulamanızda kullanabilecekleriniz:
 | `rotaları isteğe dağıtmak` | Yolu uyan rotanın yanıtını döndürür, uyan yoksa 404 ya da 405 |
 | `isteğin "isim" parametresi` | `{isim}` yerine gelen metin |
 | `isteğin "ad" alanı` | Formdan ya da JSON'dan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. Hiçbirinde yoksa boş |
+| `isteğin "renk" değer-listesi` | Aynı adla gelen değerlerin hepsi: işaretlenen kutular ya da JSON'daki bir liste. Hiçbiri yoksa boş liste |
 | `isteğin yolu`, `isteğin yöntemi`, `isteğin sorgusu` | İsteğin parçaları |
 | `"metin"in düz-yanıtı` | 200 ile düz metin döner |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
@@ -106,6 +107,13 @@ rotaları sun.
 `değer` ile verilen metin kaçışlanır: ziyaretçi `<script>` yazarsa kod olarak çalışmaz, yazı olarak görünür. Kaçışlama, metnin etiketlerin arasında ya da tırnak içindeki bir özellikte durduğunu varsayar. `<script>` ve `<style>` içine ya da `href` gibi adres bekleyen bir özelliğe ziyaretçiden gelen metni koymayın.
 
 Metnin kaçışlanmadan konması gerekiyorsa `"<b>Yeni</b>"yle ham-html` yazılır. Bunu yalnızca kendi yazdığınız HTML için kullanın.
+
+Birden çok işaret kutusuna aynı adı verin, `[]` eklemeniz gerekmez. `isteğin "renk" değer-listesi` işaretlenenlerin hepsini, `isteğin "renk" alanı` yalnızca ilkini verir:
+
+```html
+<label><input type="checkbox" name="renk" value="mavi"> Mavi</label>
+<label><input type="checkbox" name="renk" value="sarı"> Sarı</label>
+```
 
 Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük formlara 413 döner. Çalışan bir örnek için: `python3 araçlar/sunucu.py örnekler/form.kip`.
 
@@ -159,6 +167,7 @@ rotaları sun.
 | `"plaka"nın plaka-uyarısıyla özel-kuralı` | Kendi fonksiyonunuz karar verir: metni alır, uyarıyı ya da boş metni döndürür |
 
 - **Boş alan:** Boş bırakılan alanda yalnızca `zorunluluk` ve `aynılık` denetlenir. İsteğe bağlı bir alana `zorunluluk` koymamanız yeter.
+- **Birden çok değer:** Aynı adla birkaç değer geldiyse kural hepsine bakar. `"renk"in ["mavi", "sarı"]'dan seçimi`, işaretlenen kutulardan biri bile listede değilse uyarır.
 - **Kendi uyarınız:** `("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi`.
 - **Uyarıyı alanın yanında göstermek** ve yazılanları formda tutmak için [örnekler/defter.kip](örnekler/defter.kip) dosyasına bakın.
 
@@ -286,7 +295,8 @@ fetch("/kayıt", {
 |---|---|
 | `isteğin "ad" alanı` | `Ada` |
 | `isteğin "adres.il" alanı` | `İzmir` |
-| `isteğin "etiketler.0" alanı` | `yeni` |
+| `isteğin "etiketler" değer-listesi` | `["yeni", "acil"]` |
+| `isteğin "etiketler.1" alanı` | `acil` |
 
 Sayı, `true` ve `false` yazıldığı gibi metin olarak, `null` boş gelir. [Form doğrulama](#form-doğrulama) ve [kayıt saklama](#kayıt-saklama) da aynı çalışır: `örnekler/görevler.kip` formdan geleni de JSON'la geleni de aynı kodla ekler. Bozuk JSON'a 400, 100.000 bayttan büyüğüne 413 döner.
 

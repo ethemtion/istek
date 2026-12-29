@@ -71,14 +71,49 @@ istek/yolu yükle.
   bu yokluksa, "";
   metnin varlığıysa, metindir.
 
+(bu dizgenin) (ad dizgesine) (istek-aitlik doğruluğu),
+  ((adın uzunluğuyla) 1'in toplamına) boy dersek,
+  (bunla adın eşitliği) doğruysa, doğru;
+  değilse,
+    ((bundan boy alışla) (adla "."nın birleşiminin) eşitliği) doğruysa,
+      ((bundan boy bırakışın) tam-sayı-hali) yokluksa, yanlış;
+      değilse, doğru;
+    değilse, yanlıştır.
+
+(bu dizge listesinin) (birikim dizge listesinden) (istek-düzeltilmiş dizge listesi),
+  bu boşsa, birikim;
+  ilkin devama ekiyse, devamın (ilkin birikime ekinden) istek-düzeltilmişidir.
+
+(bu dizgeden) (ad dizgesine) (birikim dizge listesiyle) (istek-derleme dizge listesi),
+  (bunun boşluğu) doğruysa, birikimin boştan istek-düzeltilmişi;
+  değilse,
+    (bunda '&'ın 0'dan istek-konumuna) son dersek,
+    (bundan son alışa) çift dersek,
+    (çiftte '='in 0'dan istek-konumuna) orta dersek,
+    (bundan (sonla 1'in toplamı) bırakışa) devam dersek,
+    (((çiftten orta alışın) ""den 0'la 0'a istek-çözülmüşünün) ada istek-aitliği) doğruysa,
+      devamdan ada (((çiftten (ortayla 1'in toplamı) bırakışın) ""den 0'la 0'a istek-çözülmüşünün) birikime ekiyle) istek-derlemesi;
+    değilse, devamdan ada birikimle istek-derlemesidir.
+
 (*
-Formdan, JSON gövdesinden ya da adresteki sorgudan gelen alan. Gövdede de sorguda da varsa gövdedeki, hiçbirinde yoksa boş metin gelir.
+Aynı adla gelen değerlerin hepsi: işaretlenen kutular, çoklu seçim ya da JSON'daki bir liste. Hiçbiri gelmediyse boş liste gelir.
+Örnek kullanım: (("renk=mavi&renk=sarı"yı "POST"la "/"ye ""den boşla getirişin) "renk" değer-listesi)
+*)
+(bu isteğin) (ad dizge) (değer-liste dizge listesi),
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa,
+    (gövdeden ada boşla istek-derlemesine) gelenler dersek,
+    gelenler boşsa, aramadan ada boşla istek-derlemesi;
+    değilse, gelenlerdir.
+
+(bu dizge listesinin) (istek-ilk dizgesi),
+  bu boşsa, "";
+  ilkin devama ekiyse, ilktir.
+
+(*
+Formdan, JSON gövdesinden ya da adresteki sorgudan gelen alan. Gövdede de sorguda da varsa gövdedeki, birden çok değer geldiyse ilki, hiç gelmediyse boş metin gelir.
 Örnek kullanım: (("ad=Ada"yı "POST"la "/kayıt"a ""den boşla getirişin) "ad" alanı)
 *)
-(bu isteğin) (ad dizge) (alan dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa,
-    (gövdede adın istek-bulgusu) yokluksa, (aramada adın istek-bulgusunun) istek-metni;
-    metnin varlığıysa, metindir.
+(bu isteğin) (ad dizge) (alan dizgesi), (bunun ad değer-listesinin) istek-ilkidir.
 
 (bu karakterin) (istek-form-harfi dizgesi),
   bu,

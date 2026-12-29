@@ -1,0 +1,9 @@
+renk=mavi&renk=sarı → 
+renk=mavi&renk=mor → <ul><li>Renk şunlardan biri olmalı: mavi, sarı.</li></ul>
+renk=mavi&renk= → <ul><li>Renk boş bırakılamaz.</li></ul>
+renk=&renk=mavi → <ul><li>Renk boş bırakılamaz.</li></ul>
+renk.0=mavi&renk= → <ul><li>Renk boş bırakılamaz.</li></ul>
+renk.0=mavi&renk.1=mor → <ul><li>Renk şunlardan biri olmalı: mavi, sarı.</li></ul>
+boy=1 → <ul><li>Renk boş bırakılamaz.</li></ul>
+renk=mavi&etiket=yeni&etiket=&etiket=acil → 
+renk=mavi&etiket=yeni&etiket=uzunca → <ul><li>Etiket 2 ile 4 karakter arasında olmalı.</li></ul>

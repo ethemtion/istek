@@ -1,0 +1,16 @@
+renk=mavi&boy=b&renk=ye%C5%9Fil&renk= ?  → [mavi][yeşil][]
+   alan: mavi
+renk=mavi ? renk=sarı&renk=mor → [mavi]
+   alan: mavi
+boy=b ? renk=sarı&renk=mor → [sarı][mor]
+   alan: sarı
+boy=b ?  → 
+   alan: 
+ ?  → 
+   alan: 
+renk.0=mavi&renk.1=sarı&renk.x=1&renkli=2&renk.1.ad=3 ?  → [mavi][sarı]
+   alan: mavi
+renk.0=mavi ? renk=kötü → [mavi]
+   alan: mavi
+r%65nk=a%26b ?  → [a&b]
+   alan: a&b

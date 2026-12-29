@@ -1,0 +1,19 @@
+isteği yükle.
+
+kurallar,
+  ["renk"in zorunluluğu, "renk"in ["mavi", "sarı"]'dan seçimi, "etiket"in 2'den 4'e
+    uzunluk-sınırı]'dır.
+
+(bu dizgeyi) denemek,
+  ((bunu "POST"la "/"ye ""den boşla getirişin) kurallarla uyarılarına) sorunlar dersek,
+  ([bu, " → ", (sorunların dökümünün) istek-kaynağı]'nın bütününü) yazmaktır.
+
+"renk=mavi&renk=sarı"yı dene.
+"renk=mavi&renk=mor"u dene.
+"renk=mavi&renk="yi dene.
+"renk=&renk=mavi"yi dene.
+"renk.0=mavi&renk="yi dene.
+"renk.0=mavi&renk.1=mor"u dene.
+"boy=1"i dene.
+"renk=mavi&etiket=yeni&etiket=&etiket=acil"i dene.
+"renk=mavi&etiket=yeni&etiket=uzunca"yı dene.
