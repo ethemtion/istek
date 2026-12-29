@@ -4,88 +4,28 @@ kurallar,
   ["ad"ın zorunluluğu, "ad"ın 1'den 50'ye uzunluk-sınırı, "mesaj"ın zorunluluğu, "mesaj"ın 1'den
     1000'e uzunluk-sınırı]'dır.
 
-(klasör-bulmak dizgesi),
-  bulunan için "DEFTER_KLASORU"nu çevreden-okuyup,
-  bulunan yokluksa, "kayıtlar";
-  yerin varlığıysa, yerdir.
-
-(bu tam-sayının) (klasör dizgesinden) (dosya dizgesi),
-  [klasör, "/", bunun dizge-hali, ".txt"]'nin bütünüdür.
-
-(bu dizge listesinin) (satır-listesi html listesi),
-  bu boşsa,
-    boş;
-  ilkin devama ekiyse,
-    ("{satır}<br>"nin ["satır"dan ilkle değer]'le dolgusunun) (devamın satır-listesine) ekidir.
-
-(bu dizge listesinin) (kayıt html'i),
-  bu boşsa,
-    ""yle ham-html;
-  adın mesaja ekiyse,
-    "<article><h2>{ad}</h2><p>{mesaj}</p></article>"nin ["ad"dan adla değer, "mesaj"dan (mesajın
-      satır-listesiyle) değer]'le dolgusudur.
-
-(klasör dizgesinden) (no tam-sayısına) (bakmak doğruluğu),
-  bulunan için (nonun klasörden dosyasından) okuyup,
-  bulunan yokluksa, yanlış;
-  metnin varlığıysa, doğrudur.
-
-(klasör dizgesinden) (alt-sınır tam-sayısıyla) (üst-sınır tam-sayısına) (daraltmak tam-sayısı),
-  ((üst-sınırla alt-sınırın farkıyla) 1'in eşitliği) doğruysa, alt-sınır;
-  değilse,
-    ((alt-sınırla üst-sınırın toplamının) 2'ye bölümüne) orta dersek,
-    dolu için klasörden ortaya bakıp,
-    dolu doğruysa, klasörden ortayla üst-sınıra daraltmak;
-    değilse, klasörden alt-sınırla ortaya daraltmaktır.
-
-(klasör dizgesinden) (no tam-sayısına) (saymak tam-sayısı),
-  dolu için klasörden noya bakıp,
-  dolu doğruysa, klasörden (noyla 2'nin çarpımına) saymak;
-  değilse, klasörden (nonun 2'ye bölümüyle) noya daraltmaktır.
-
-(klasör dizgesinden) (no tam-sayısına) (bitiş tam-sayısında) (birikim html listesiyle) (toplamak html listesi),
-  (nonun bitişten büyüklüğü) doğruysa,
-    birikim;
-  değilse,
-    bulunan için (nonun klasörden dosyasından) okuyup,
-    bulunan yokluksa, klasörden (noyla 1'in toplamına) bitişte birikimle toplamak;
-    metnin varlığıysa,
-      klasörden (noyla 1'in toplamına) bitişte (((metnin satırlarının) kaydının) birikime ekiyle) toplamaktır.
-
-(bu dizgeyi) (klasör dizgesinden) (no tam-sayısına) (yerleştirmek doğruluğu),
-  eski için (nonun klasörden dosyasından) okuyup,
-  eski yokluksa,
-    yazıldı için (nonun klasörden dosyasına) bunu yazıp,
-    son için (nonun klasörden dosyasından) okuyup,
-    son yokluksa, yanlış;
-    metnin varlığıysa,
-      (metinle bunun eşitliği) doğruysa, yazıldı;
-      değilse, bunu klasörden (noyla 1'in toplamına) yerleştirmek;
-  metnin varlığıysa,
-    bunu klasörden (noyla 1'in toplamına) yerleştirmektir.
+(bu kaydın) (yazı html'i),
+  "<article><h2>{ad}</h2><p>{mesaj}</p></article>"nin ["ad"dan (bunun "ad" alanıyla) değer,
+    "mesaj"dan (bunun "mesaj" alanıyla) değer]'le dolgusudur.
 
 (bu isteği) (sorunlar uyarı listesiyle) (sayfa-açmak yanıtı),
-  klasör için klasör-bulup,
-  adet için klasörden 1'e sayıp,
+  adet için "mesajlar"ı sayıp,
   (bunun adetten 20'yle dilimine) parça dersek,
-  (adetle 1'in toplamına) sonraki dersek,
-  kayıtlar için klasörden (sonrakiyle (parçanın son-sırasının) farkına) (sonrakiyle (parçanın
-    baş-sırasının) farkında) boşla toplayıp,
+  bulunanlar için "mesajlar"dan parçayı getirip,
   "sayfalar/defter.html"i ["ad-uyarısı"ndan (sorunların "ad" iletisiyle) değer, "mesaj-uyarısı"ndan
     (sorunların "mesaj" iletisiyle) değer, "ad"dan (bunun "ad" alanıyla) değer, "mesaj"dan (bunun
-      "mesaj" alanıyla) değer, "kayıtlar"dan kayıtlarla değer, "mesaj-sayısı"ndan (adedin
-        dizge-haliyle) değer, "bağlantılar"dan (parçanın bağlantılarıyla) değer]'le göstermektir.
+      "mesaj" alanıyla) değer, "kayıtlar"dan (bulunanların yazıyla eşlemiyle) değer,
+    "mesaj-sayısı"ndan (adedin dizge-haliyle) değer, "bağlantılar"dan (parçanın bağlantılarıyla)
+    değer]'le göstermektir.
 
 (bu isteği) (defteri-açmak yanıtı), bunu boşla sayfa-açmaktır.
 
 (bu isteği) (kaydetmek yanıtı),
   (bunun kurallarla uyarılarına) sorunlar dersek,
   sorunlar boşsa,
-    klasör için klasör-bulup,
-    adet için klasörden 1'e sayıp,
-    oldu için ([bunun "ad" alanı, "\n", bunun "mesaj" alanı]'nın bütününü) klasörden (adetle 1'in toplamına) yerleştirip,
-    oldu doğruysa, "/"ye yönlendirme;
-    değilse, ("Mesajın kaydedilemedi."nin düz-yanıtının) "500 Internal Server Error"la durumlusu;
+    yeni için (bunun ["ad", "mesaj"]'dan seçkisini) "mesajlar"a ekleyip,
+    yeni yokluksa, ("Mesajın kaydedilemedi."nin düz-yanıtının) "500 Internal Server Error"la durumlusu;
+    değilse, "/"ye yönlendirme;
   değilse,
     sayfa için bunu sorunlarla sayfa-açıp,
     sayfanın "422 Unprocessable Content"le durumlusudur.

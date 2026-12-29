@@ -4,18 +4,8 @@
   yanıt için rotaları (bunu "POST"la "/"ye ""den boşla getirişe) dağıtıp,
   yanıt durumla başlıklardan gövdeye cevapsa, durumu yazmaktır.
 
-(bu html listesini) dökmek,
-  bu boşsa, durmak;
-  ilkin devama ekiyse, (ilkin sayfası) durumla başlıklardan gövdeye cevapsa, gövdeyi yazıp,
-  devamı dökmektir.
-
-listelemek,
-  klasör için klasör-bulup,
-  adet için klasörden 1'e sayıp,
-  kayıtlar için klasörden 1'e adette boşla toplayıp,
-  adedi yazıp,
-  kayıtları dökmektir.
-
-"ad=Ada&mesaj=%C3%87ok+g%C3%BCzel%21%0AEline+sa%C4%9Fl%C4%B1k"ı gönder.
+"ad=Ada&mesaj=%C3%87ok+g%C3%BCzel%21%0AEline+sa%C4%9Fl%C4%B1k&no=7"yi gönder.
 "ad=%3Cscript%3E&mesaj=%3Cimg+src%3Dx%3E+%7Bad%7D"yi gönder.
-listele.
+
+sayfa için rotaları ("GET"le "/"ye ""den boşla gelişe) dağıtıp,
+  sayfa durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.

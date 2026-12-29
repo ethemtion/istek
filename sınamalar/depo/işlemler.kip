@@ -1,0 +1,60 @@
+isteği yükle.
+
+(bu kaydın olasılığının) (yazılış dizgesi),
+  bu yokluksa,
+    "yok";
+  bulunan'ın varlığıysa,
+    [(bulunan'ın numarasının) dizge-hali, ": ad=[", bulunan'ın "ad" alanı, "] mesaj=[", bulunan'ın
+      "mesaj" alanı, "] renk=[", bulunan'ın "renk" alanı, "]"]'nin bütünüdür.
+
+(bu tam-sayının olasılığının) (sonuç dizgesi),
+  bu yokluksa, "eklenemedi";
+  no'nun varlığıysa, ["eklendi ", no'nun dizge-hali]'nin bütünüdür.
+
+(bu doğruluğun) (karşılık dizgesi),
+  bu doğruysa, "oldu";
+  yanlışsa, "olmadı".
+
+(bu kayıt listesinin) (sıralar dizgesi),
+  boşsa, "";
+  ilkin devama ekiyse, [(ilkin numarasının) dizge-hali, " ", devamın sıraları]'nın bütünüdür.
+
+(bu dizgeyi) denemek,
+  yeni için ["ad"dan bunla kayıt-alan, "mesaj"dan "a&b=c%20+ç\nikinci 👋"yle kayıt-alan]'ı
+    "mesajlar"a ekleyip,
+  (yeninin sonucunu) yazmaktır.
+
+"Ada"yı dene.
+"Çağrı"yı dene.
+"Can"ı dene.
+
+(bu dizgeyi) aramak,
+  gelen için "mesajlar"dan bunu bulup,
+  ([bu, " → ", gelenin yazılışı]'nın bütününü) yazmaktır.
+
+"1"i ara.
+"4"ü ara.
+"0"ı ara.
+"-1"i ara.
+"../1"i ara.
+""yi ara.
+
+değişti için "mesajlar"dan 2'yi ["mesaj"dan "yeni & kısa"yla kayıt-alan, "renk"ten "mavi"yle
+  kayıt-alan]'la değiştirip,
+  ("değişti: "yle (değiştinin karşılığının) birleşimini) yazıp,
+  "2"yi aramak.
+
+değişti için "mesajlar"dan 9'u ["mesaj"dan "x"le kayıt-alan]'la değiştirip,
+  ("9 değişti: "yle (değiştinin karşılığının) birleşimini) yazmak.
+
+silindi için "mesajlar"dan 1'i silip,
+  ("silindi: "yle (silindinin karşılığının) birleşimini) yazıp,
+  "1"i aramak.
+
+silindi için "mesajlar"dan 1'i silip,
+  ("yeniden silindi: "yle (silindinin karşılığının) birleşimini) yazmak.
+
+adet için "mesajlar"ı sayıp, (["kalan: ", adedin dizge-hali]'nin bütününü) yazmak.
+
+"Eda"yı dene.
+kayıtlar için "mesajlar"ı getirip, (kayıtların sıralarını) yazmak.

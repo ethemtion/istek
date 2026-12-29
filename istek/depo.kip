@@ -1,0 +1,254 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+istek/formu yükle.
+istek/geçidi yükle.
+istek/json'u yükle.
+istek/dilimi yükle.
+
+Bir kayıt-alan ya bir dizgeden bir dizgeyle istek-kayıt-parçası olabilir.
+
+Bir kayıt ya bir tam-sayıyla bir dizgeden istek-satır olabilir.
+
+(*
+Saklanacak bir bilgi: adı ve değeri.
+Örnek kullanım: ("ad"dan "Ada"yla kayıt-alan)
+*)
+(bu dizgeden) (şu dizgeyle) (kayıt-alan kayıt-alanı), bundan şunla istek-kayıt-parçasıdır.
+
+(*
+İstekten yalnızca adı verilen alanları saklanacak bilgi olarak alır. Formda fazladan gelen alanlar kayda girmez.
+Örnek kullanım: (("GET"le "/"ye "ad=Ada"dan boşla gelişin) ["ad", "mesaj"]'dan seçkisi)
+*)
+(bu isteğin) (adlar dizge listesinden) (seçki kayıt-alan listesi),
+  adlar boşsa, boş;
+  ilkin devama ekiyse, (ilkten (bunun ilk alanıyla) kayıt-alanın) (bunun devamdan seçkisine) ekidir.
+
+(bu karakterin) (istek-kayıt-harfi dizgesi),
+  bu,
+  '%''se, "%25";
+  '&''se, "%26";
+  '=''se, "%3D";
+  '+''sa, "%2B";
+  '\n''se, "%0A";
+  '\r''se, "%0D";
+  değilse, bunun dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-kayıt-kodu dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışın) (birikimle (harfin istek-kayıt-harfinin) birleşiminden)
+      istek-kayıt-kodudur.
+
+(bu kayıt-alan listesinin) (ayraç dizgesinden) (istek-kayıt-metni dizgesi),
+  bu boşsa,
+    "";
+  (addan içerikle istek-kayıt-parçasının) devama ekiyse,
+    [ayraç, adın ""den istek-kayıt-kodu, "=", içeriğin ""den istek-kayıt-kodu, devamın "&"den
+      istek-kayıt-metni]'nin bütünüdür.
+
+(*
+Kaydın numarası. İlk kayıt 1'dir, silinen kaydın numarası bir daha kullanılmaz.
+Örnek kullanım: (görevin numarası)
+*)
+(bu kaydın) (numara tam-sayısı),
+  bu noyla veriden istek-satırsa, nodur.
+
+(*
+Kayıtta saklanan bilgi. O adda bir bilgi yoksa boş metin gelir.
+Örnek kullanım: (görevin "ad" alanı)
+*)
+(bu kaydın) (ad dizge) (alan dizgesi),
+  bu noyla veriden istek-satırsa, (veride adın istek-bulgusunun) istek-metnidir.
+
+(bu dizgenin) (istek-kayıt-klasörü dizgesi),
+  (bunun boşluğu) doğruysa, "kayıtlar";
+  değilse, budur.
+
+(depo dizgesinden) (no tam-sayısına) (istek-yer-bulmak dizgesi),
+  klasör için "KAYIT_KLASORU"nu istek-çevreden-okuyup,
+  [klasörün istek-kayıt-klasörü, "/", depo, "-", nonun dizge-hali, ".txt"]'nin bütünüdür.
+
+(depo dizgesinden) (no tam-sayısına) (istek-yere-bakmak dizgenin olasılığı),
+  yer için depodan noya istek-yer-bulup,
+  yerden okumaktır.
+
+(depo dizgesinden) (alt-sınır tam-sayısıyla) (üst-sınır tam-sayısına) (istek-daraltmak tam-sayısı),
+  ((üst-sınırla alt-sınırın farkıyla) 1'in eşitliği) doğruysa, alt-sınır;
+  değilse,
+    ((alt-sınırla üst-sınırın toplamının) 2'ye bölümüne) orta dersek,
+    bulunan için depodan ortaya istek-yere-bakıp,
+    bulunan yokluksa, depodan alt-sınırla ortaya istek-daraltmak;
+    metnin varlığıysa, depodan ortayla üst-sınıra istek-daraltmaktır.
+
+(depo dizgesinden) (no tam-sayısına) (istek-yer-saymak tam-sayısı),
+  bulunan için depodan noya istek-yere-bakıp,
+  bulunan yokluksa, depodan (nonun 2'ye bölümüyle) noya istek-daraltmak;
+  metnin varlığıysa, depodan (noyla 2'nin çarpımına) istek-yer-saymaktır.
+
+(bu dizgeyi) (depo dizgesinden) (no tam-sayısına) (istek-yerleştirmek tam-sayısının olasılığı),
+  yer için depodan noya istek-yer-bulup,
+  eski için yerden okuyup,
+  eski yokluksa,
+    yazıldı için yere bunu yazıp,
+    yazıldı doğruysa,
+      son için yerden okuyup,
+      ((sonun istek-metniyle) bunun eşitliği) doğruysa, nonun varlığı;
+      değilse, bunu depodan (noyla 1'in toplamına) istek-yerleştirmek;
+    değilse,
+      yokluk;
+  metnin varlığıysa,
+    bunu depodan (noyla 1'in toplamına) istek-yerleştirmektir.
+
+(*
+Yeni bir kayıt ekler ve numarasını verir. Kaydedilemezse yokluk gelir, bunun nedeni çoğunlukla kayıtlar klasörünün olmamasıdır.
+Örnek kullanım: ["ad"dan "Ada"yla kayıt-alan]'ı "mesajlar"a eklemek
+*)
+(alanlar kayıt-alan listesini) (depo dizgesine) (eklemek tam-sayısının olasılığı),
+  alanlar boşsa,
+    yokluk;
+  ilkin devama ekiyse,
+    son için depodan 1'e istek-yer-sayıp,
+    ((ilkin devama ekinin) ""den istek-kayıt-metnini) depodan (sonla 1'in toplamına)
+      istek-yerleştirmektir.
+
+(*
+Depodaki kayıtların sayısı, silinenler sayılmaz.
+Örnek kullanım: "mesajlar"ı saymak
+*)
+(depo dizgesini) (saymak tam-sayısı),
+  son için depodan 1'e istek-yer-sayıp,
+  silinen için (depoyla "-silinen"in birleşiminden) 1'e istek-yer-sayıp,
+  (sonla silinenin farkıyla) 0'ın büyüğüdür.
+
+(*
+Numarası verilen kayıt. Öyle bir kayıt yoksa ya da silindiyse yokluk gelir.
+Örnek kullanım: "mesajlar"dan 5'i bulmak
+*)
+(depo dizgesinden) (no tam-sayısını) (bulmak kaydının olasılığı),
+  (nonun 1'den küçüklüğü) doğruysa,
+    yokluk;
+  değilse,
+    bulunan için depodan noya istek-yere-bakıp,
+    (bulunanın istek-metnine) veri dersek,
+    (verinin boşluğu) doğruysa, yokluk;
+    değilse, (noyla veriden istek-satırın) varlığıdır.
+
+(*
+Numarası metin olarak gelen kayıt, örneğin yoldaki {no} parçası. Metin sayı değilse yokluk gelir.
+Örnek kullanım: "mesajlar"dan "5"i bulmak
+*)
+(depo dizgesinden) (no dizgesini) (bulmak kaydının olasılığı),
+  (nonun tam-sayı-hali) yokluksa, yokluk;
+  sayı'nın varlığıysa, depodan sayı'yı bulmaktır.
+
+(bu dizgenin) (istek-kayıt-ayracı dizgesi),
+  (bunun boşluğu) doğruysa, "";
+  değilse, "&".
+
+(bu dizgenin) (alanlar kayıt-alan listesiyle) (istek-yeni-veri dizgesi),
+  alanlar boşsa,
+    bu;
+  (addan içerikle istek-kayıt-parçasının) devama ekiyse,
+    (bunun (adın ""den istek-kayıt-kodundan) istek-ayıklanmışına) eski dersek,
+    ((eskiyle ([addan içerikle kayıt-alan]'ın (eskinin istek-kayıt-ayracından) istek-kayıt-metninin)
+      birleşiminin) devamla istek-yeni-verisi).
+
+(*
+Kayıttaki bilgileri değiştirir. Verilmeyen bilgiler olduğu gibi kalır. Öyle bir kayıt yoksa yanlış döner.
+Örnek kullanım: "mesajlar"dan 5'i ["ad"dan "Ada"yla kayıt-alan]'la değiştirmek
+*)
+(depo dizgesinden) (no tam-sayısını) (alanlar kayıt-alan listesiyle) (değiştirmek doğruluğu),
+  gelen için depodan noyu bulup,
+  gelen yokluksa, yanlış;
+  (sırayla veriden istek-satırın) varlığıysa, yer için depodan sıraya istek-yer-bulup,
+  yere (verinin alanlarla istek-yeni-verisini) yazmaktır.
+
+(*
+Kaydı siler. Öyle bir kayıt yoksa yanlış döner.
+Örnek kullanım: "mesajlar"dan 5'i silmek
+*)
+(depo dizgesinden) (no tam-sayısını) (silmek doğruluğu),
+  gelen için depodan noyu bulup,
+  gelen yokluksa,
+    yanlış;
+  değilse,
+    yer için depodan noya istek-yer-bulup,
+    boşaldı için yere ""yi yazıp,
+    boşaldı doğruysa,
+      silinen için (nonun dizge-halini) (depoyla "-silinen"in birleşiminden) 1'e istek-yerleştirip,
+      doğru;
+    değilse,
+      yanlış.
+
+(bu kayıt listesinin) (birikim kayıt listesinden) (istek-çevrim-sırası kayıt listesi),
+  bu boşsa, birikim;
+  ilkin devama ekiyse, devamın (ilkin birikime ekinden) istek-çevrim-sırasıdır.
+
+(birikim kayıt listesini) (depo dizgesinden) (no tam-sayısına) (atlanan tam-sayısında) (adet tam-sayısıyla) (istek-toplamak kayıt listesi),
+  ((nonun 1'den küçüklüğüyle) (adedin 1'den küçüklüğünün) birleşimi) doğruysa,
+    birikimin boştan istek-çevrim-sırası;
+  değilse,
+    gelen için depodan noyu bulup,
+    gelen yokluksa,
+      birikimi depodan (noyla 1'in farkına) atlananda adetle istek-toplamak;
+    bulunan'ın varlığıysa,
+      (atlananın 0'dan büyüklüğü) doğruysa,
+        birikimi depodan (noyla 1'in farkına) (atlananla 1'in farkında) adetle istek-toplamak;
+      değilse,
+        (bulunan'ın birikime ekini) depodan (noyla 1'in farkına) 0'da (adetle 1'in farkıyla) istek-toplamaktır.
+
+(*
+Depodaki bütün kayıtlar, en yenisi başta.
+Örnek kullanım: "mesajlar"ı getirmek
+*)
+(depo dizgesini) (getirmek kayıt listesi),
+  son için depodan 1'e istek-yer-sayıp,
+  boşu depodan sona 0'da sonla istek-toplamaktır.
+
+(*
+Depodaki kayıtların o sayfaya düşenleri, en yenisi başta.
+Örnek kullanım: "mesajlar"dan (("GET"le "/"ye "sayfa=2"den boşla gelişin) 57'den 20'yle dilimini) getirmek
+*)
+(depo dizgesinden) (parça dilimini) (getirmek kayıt listesi),
+  son için depodan 1'e istek-yer-sayıp,
+  dolu için depoyu sayıp,
+  ((parçanın baş-sırasıyla) 1'in farkına) atlanan dersek,
+  (((parçanın son-sırasıyla) atlananın farkına)) adet dersek,
+  (sonla dolunun eşitliği) doğruysa,
+    boşu depodan (sonla atlananın farkına) 0'da adetle istek-toplamak;
+  değilse,
+    boşu depodan sona atlananda adetle istek-toplamaktır.
+
+(bu dizgenin) (istek-kayıt-dökümü json-alan listesi),
+  (bunun boşluğu) doğruysa,
+    boş;
+  değilse,
+    (bunda '&'ın 0'dan istek-konumuna) son dersek,
+    (bundan son alışa) çift dersek,
+    (çiftte '='in 0'dan istek-konumuna) orta dersek,
+    (((çiftten orta alışın) ""den 0'la 0'a istek-çözülmüşünden) ((çiftten (ortayla 1'in toplamı)
+      bırakışın) ""den 0'la 0'a istek-çözülmüşüyle) json-alanın) ((bundan (sonla 1'in toplamı)
+        bırakışın) istek-kayıt-dökümüne) ekidir.
+
+(*
+Kaydın JSON karşılığı: numarası no adıyla, bilgileri kendi adlarıyla.
+Örnek kullanım: (görevin json-hali)
+*)
+(bu kaydın) (json-hal json-verisi),
+  bu noyla veriden istek-satırsa,
+    (("no"dan noyla json-alanın) (verinin istek-kayıt-dökümüne) ekinin) json-nesnesidir.
+
+(bu kayıt listesinin) (birikim dizgesinden) (istek-kayıt-sırası dizgesi),
+  bu boşsa,
+    birikim;
+  ilkin devama ekiyse,
+    devamın ([birikim, birikimin istek-json-ayracı, (ilkin json-halinin) istek-json-metni]'nin
+      bütününden) istek-kayıt-sırasıdır.
+
+(*
+Kayıtların JSON listesi.
+Örnek kullanım: ([görev]'in json-listesi)
+*)
+(bu kayıt listesinin) (json-liste json-verisi),
+  (["[", bunun ""den istek-kayıt-sırası, "]"]'nin bütünüyle) istek-ham-json'dur.

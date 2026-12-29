@@ -1,0 +1,46 @@
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görevler</title>
+  <style>
+    body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; overflow-wrap: anywhere; }
+    input, button { padding: 0.5rem; font: inherit; }
+    button { white-space: nowrap; }
+    .yeni { display: flex; gap: 0.5rem; }
+    .yeni input { flex: 1; min-width: 0; }
+    [role="alert"] { margin: 0.25rem 0 0; color: #b00020; }
+    [role="alert"]:empty { display: none; }
+    ul { padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid #ccc; }
+    s { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Görevler</h1>
+  <form class="yeni" method="post">
+    <input name="iş" maxlength="100" required aria-label="Yeni görev" placeholder="Yeni görev">
+    <button>Ekle</button>
+  </form>
+  <p role="alert"></p>
+  <ul></ul>
+</body>
+</html>
+
+[]
+/ → 302 Found
+/ → 302 Found
+/ → 422 Unprocessable Content
+/1/bitir → 302 Found
+[{"no":2,"iş":"\u003Cb>Kitap\u003C/b> {no}"},{"no":1,"iş":"Süt al","bitti":"evet"}]
+
+<li>&lt;b&gt;Kitap&lt;/b&gt; {no}<form method="post" action="/2/bitir"><button>Bitti</button></form></li><li><s>Süt al</s><form method="post" action="/1/sil"><button>Sil</button></form></li>
+
+/1/sil → 302 Found
+/1/sil → 404 Not Found
+/x/bitir → 404 Not Found
+[{"no":2,"iş":"\u003Cb>Kitap\u003C/b> {no}"}]

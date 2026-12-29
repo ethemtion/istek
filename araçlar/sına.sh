@@ -116,7 +116,8 @@ fi
 
 belge=0
 {
-  printf '%s\n' 'örnekler/merhabayı yükle.' '(bu dizgenin) (plaka-uyarısı dizgesi), "".'
+  printf '%s\n' 'örnekler/merhabayı yükle.' '(bu dizgenin) (plaka-uyarısı dizgesi), "".' \
+    'görev, 1'\''le "ad=Süt al"dan istek-satırdır.'
   sed -n 's/.*Örnek kullanım: \(.*\)/\1./p' "$kok"/istek/*.kip
 } >"$gecici/belge.kip"
 if ! kip check -I "$kok" "$gecici/belge.kip"; then

@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, sayfalama, JSON, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, kayıt saklama, sayfalama, JSON, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -68,7 +68,7 @@ Uygulamanızda kullanabilecekleriniz:
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Yanıtı baştan kendiniz kurarsınız |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 
-Öbür özelliklerin yazımı kendi bölümünde: [HTML ve form](#html-ve-form), [form doğrulama](#form-doğrulama), [sayfalama](#sayfalama), [JSON](#json), [çerez](#çerez), [oturum](#oturum), [başka siteden gelen formlar](#başka-siteden-gelen-formlar) ve [ara katman](#ara-katman).
+Öbür özelliklerin yazımı kendi bölümünde: [HTML ve form](#html-ve-form), [form doğrulama](#form-doğrulama), [kayıt saklama](#kayıt-saklama), [sayfalama](#sayfalama), [JSON](#json), [çerez](#çerez), [oturum](#oturum), [başka siteden gelen formlar](#başka-siteden-gelen-formlar) ve [ara katman](#ara-katman).
 
 ### HTML ve form
 
@@ -151,6 +151,52 @@ rotaları sun.
 - **Kendi uyarınız:** `("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi`.
 - **Uyarıyı alanın yanında göstermek** ve yazılanları formda tutmak için [örnekler/defter.kip](örnekler/defter.kip) dosyasına bakın.
 
+### Kayıt saklama
+
+Küçük uygulamalarda veritabanı yerine kullanabileceğiniz bir depo var. Kayıtlar uygulamanın yanındaki `kayıtlar/` klasöründe durur, bu klasörü siz oluşturun.
+
+```
+isteği yükle.
+
+(bu kaydın) (satır html'i), "<li>{ad}</li>"nin ["ad"dan (bunun "ad" alanıyla) değer]'le dolgusudur.
+
+(bu isteği) (açmak yanıtı),
+  bulunanlar için "kişiler"i getirip,
+  ("<ul>{satırlar}</ul>"un ["satırlar"dan (bulunanların satırla eşlemiyle) değer]'le dolgusunun)
+    sayfasıdır.
+
+(bu isteği) (kaydetmek yanıtı),
+  yeni için (bunun ["ad", "telefon"]'dan seçkisini) "kişiler"e ekleyip,
+  "/"ye yönlendirmedir.
+
+rotalar, ["GET /"dan açmakla eşleme, "POST /"dan kaydetmekle eşleme]'dir.
+
+rotaları sun.
+```
+
+Bu işlemler dosya okuyup yazdığı için `için … -ip` biçiminde yazılır:
+
+| Yazım | Ne yapar |
+|---|---|
+| `yeni için bilgileri "mesajlar"a ekleyip` | Yeni kayıt ekler, numarasını verir. Kaydedilemezse `yokluk` |
+| `bulunan için "mesajlar"dan 5'i bulup` | 5 numaralı kayıt, yoksa `yokluk`. Sayı yerine yoldan gelen metin de olur: `(bunun "no" parametresini)` |
+| `bulunanlar için "mesajlar"ı getirip` | Bütün kayıtlar, en yenisi başta |
+| `bulunanlar için "mesajlar"dan dilimi getirip` | Yalnızca o [sayfaya](#sayfalama) düşen kayıtlar |
+| `adet için "mesajlar"ı sayıp` | Kayıt sayısı |
+| `oldu için "mesajlar"dan 5'i bilgilerle değiştirip` | Verilen bilgileri değiştirir, öbürleri kalır. Kayıt yoksa `yanlış` |
+| `oldu için "mesajlar"dan 5'i silip` | Kaydı siler. Kayıt yoksa `yanlış` |
+| `isteğin ["ad", "mesaj"]'dan seçkisi` | Formdan alınacak bilgiler. Adı yazılmayan alanlar kayda girmez |
+| `["bitti"den "evet"le kayıt-alan]` | Bilgileri kendiniz verirsiniz |
+| `kaydın "ad" alanı`, `kaydın numarası` | Kayıttaki bilgi, kaydın numarası |
+| `kaydın json-hali`, `kayıtların json-listesi` | [JSON](#json) karşılığı |
+
+- **Klasör:** Başka bir klasör için `KAYIT_KLASORU` ortam değişkenine tam yolu yazın. Derlenmiş programda bu gereklidir, yoksa program derlendiği klasöre yazmaya çalışır.
+- **Dosyalar:** Her kayıt ayrı bir dosyadır: `mesajlar-1.txt`, `mesajlar-2.txt`. Bir kaydı elle silmek için dosyayı kaldırmayın, içini boşaltın. Kayıtlar sırayla numaralandığı için eksik dosya sayımı bozar.
+- **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda kayıt eklerse biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekle yapılan iki denemede 1000 kaydın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
+- **Uzun listeler:** Binlerce kaydı bir kerede getirmeyin, `dilim` kullanın. Kip'in `eşlem` gibi liste fonksiyonları Windows'ta 1000, Linux'ta 5000 öğe civarında çöküyor. Sayfa sayfa getirince kayıt sayısı süreyi değiştirmiyor.
+
+Ekleme, bitirme ve silme yapan bir örnek: `python3 araçlar/sunucu.py örnekler/görevler.kip`.
+
 ### Sayfalama
 
 Uzun bir listeyi sayfalara bölmek için `dilim` kullanılır. Hangi sayfanın gösterileceğini adresteki `?sayfa=2` belirler:
@@ -177,7 +223,7 @@ isteği yükle.
 
 Numara yoksa ilk sayfa, fazla büyükse son sayfa gelir. Bağlantılar adresteki öbür alanları korur, `?ara=çay` kaybolmaz.
 
-Liste bir dosyadan ya da başka bir yerden okunuyorsa hepsini okumanız gerekmez: `dilimin baş-sırası` ve `dilimin son-sırası` hangi öğelerin gerektiğini söyler. [örnekler/defter.kip](örnekler/defter.kip) böyle çalışır.
+[Depodaki](#kayıt-saklama) kayıtlar için `"mesajlar"dan dilimi getirmek` yalnızca o sayfanın kayıtlarını okur, [örnekler/defter.kip](örnekler/defter.kip) böyle çalışır. Başka bir kaynaktan okuyorsanız `dilimin baş-sırası` ve `dilimin son-sırası` hangi öğelerin gerektiğini söyler.
 
 ### JSON
 
@@ -292,17 +338,13 @@ Forma gizli bir alan eklemeniz gerekmez, tarayıcının gönderdiği `Sec-Fetch-
 
 ### Örnek uygulama: ziyaretçi defteri
 
-[örnekler/defter.kip](örnekler/defter.kip) rotaları, ara katmanı, formu ve şablonu bir arada kullanır. Denemek için:
+[örnekler/defter.kip](örnekler/defter.kip) rotaları, ara katmanı, form doğrulamayı, şablonu, depoyu ve sayfalamayı 50 satırda bir arada kullanır. Denemek için:
 
 ```bash
 python3 araçlar/sunucu.py örnekler/defter.kip
 ```
 
-Her mesaj `örnekler/kayıtlar/` altında ayrı bir dosyadır: `1.txt`, `2.txt`. Başka bir klasör için `DEFTER_KLASORU` ortam değişkenine tam yolu yazın. Derlenmiş programda bu gereklidir, yoksa program derlendiği klasöre yazmaya çalışır.
-
-- **Mesaj silmek:** Dosyanın içini boşaltın. Dosyayı silmeyin, mesajlar sırayla numaralandığı için sayım bozulur.
-- **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda gönderirse mesajlardan biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekte 500 mesajın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
-- **Yayına almadan önce:** Defterde istenmeyen mesaj koruması yok.
+Yayına almadan önce bilin: defterde istenmeyen mesaj koruması yok.
 
 ### Ara katman
 
@@ -338,7 +380,7 @@ Bütün uygulama da sarılabilir. Katman o zaman hiçbir rotaya uymayan istekler
 
 Kip bazı adları şimdilik karıştırıyor:
 
-- **Ara katman ve işleyici:** `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. `denetlemek`, `hazırlamak` gibi türemiş fiilleri Kip fonksiyon olarak verirken tanımıyor.
+- **Ara katman ve işleyici:** `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. `denetlemek`, `hazırlamak`, `bitirmek` gibi türemiş fiilleri Kip fonksiyon olarak verirken tanımıyor.
 - **Aynı kök:** Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
 - **Aynı ad, iki liste tipi:** Bir adı hem `html listesi` hem `dizge listesi` için tanımlamayın. Liste boşken Kip tipine bakmaz, en son tanımlananı çalıştırır.
 - **Standart fonksiyonların çoğulu:** Kendi listenize `öğeler`, `kelimeler`, `uzunluklar`, `toplamlar`, `birleşimler` ya da `yöntemler` adını verirseniz çatının kullandığı `öğe`, `kelimeler` gibi fonksiyonlar bozulur. `kip check` bunu göstermez, sayfa "Burada bir işlev bekleniyordu" hatası verir.
@@ -357,7 +399,7 @@ kip compile -o uygulamam uygulamam.kip
 
 ```sh
 #!/bin/sh
-export DEFTER_KLASORU=/srv/defter/kayıtlar
+export KAYIT_KLASORU=/srv/defter/kayıtlar
 exec flock /srv/defter/kayıtlar/kilit ./defter
 ```
 
@@ -385,7 +427,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, pagination, JSON responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, a small file-based record store, pagination, JSON responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

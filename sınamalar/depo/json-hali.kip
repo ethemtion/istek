@@ -1,0 +1,11 @@
+isteği yükle.
+
+kayıtlar için "mesajlar"ı getirip, ((kayıtların json-listesinin) json-yanıtını) istek-göndermek.
+
+ilk için ["ad"dan "Ada"yla kayıt-alan, "not"tan "\"a\" & b=c\n"yle kayıt-alan]'ı "mesajlar"a
+  ekleyip,
+  durmak.
+
+ikinci için ["ad"dan "Çağrı"yla kayıt-alan]'ı "mesajlar"a ekleyip, durmak.
+
+kayıtlar için "mesajlar"ı getirip, ((kayıtların json-listesinin) json-yanıtını) istek-göndermek.

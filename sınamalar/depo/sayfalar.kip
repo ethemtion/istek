@@ -1,0 +1,32 @@
+isteği yükle.
+
+(bu kayıt listesinin) (sıralar dizgesi),
+  boşsa, "";
+  ilkin devama ekiyse, [(ilkin numarasının) dizge-hali, " ", devamın sıraları]'nın bütünüdür.
+
+(bu tam-sayıyı) çoğaltmak,
+  (bunla 0'ın eşitliği) doğruysa, durmak;
+  değilse, yeni için ["ad"dan "x"le kayıt-alan]'ı "notlar"a ekleyip,
+  (bunla 1'in farkını) çoğaltmaktır.
+
+(sorgu dizgesiyle) bakmak,
+  adet için "notlar"ı sayıp,
+  (("GET"le "/"ye sorgudan boşla gelişin) adetten 3'le dilimine) parça dersek,
+  kayıtlar için "notlar"dan parçayı getirip,
+  ([sorgu, " / ", adedin dizge-hali, " kayıt: ", kayıtların sıraları]'nın bütününü) yazmaktır.
+
+(bu tam-sayıyı) atmak,
+  silindi için "notlar"dan bunu silip,
+  durmak.
+
+"sayfa=1"le bak.
+8'i çoğalt.
+"sayfa=1"le bak.
+"sayfa=2"yle bak.
+"sayfa=3"le bak.
+8'i at.
+5'i at.
+1'i at.
+"sayfa=1"le bak.
+"sayfa=2"yle bak.
+"sayfa=9"la bak.

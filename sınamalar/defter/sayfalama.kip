@@ -1,10 +1,12 @@
 örnekler/defteri yükle.
 
 (bu tam-sayıdan) (son tam-sayısına) doldurmak,
-  (bunun sondan büyüklüğü) doğruysa, durmak;
-  değilse, klasör için klasör-bulup,
-  oldu için (bunun klasörden dosyasına) (["Ada\n", bunun dizge-hali, ". mesaj"]'ın bütününü) yazıp,
-  (bunla 1'in toplamından) sona doldurmaktır.
+  (bunun sondan büyüklüğü) doğruysa,
+    durmak;
+  değilse,
+    yeni için ["ad"dan "Ada"yla kayıt-alan, "mesaj"dan ((bunun dizge-haliyle) ". mesaj"ın
+      birleşimiyle) kayıt-alan]'ı "mesajlar"a ekleyip,
+    (bunla 1'in toplamından) sona doldurmaktır.
 
 (bu dizgeyi) açmak,
   yanıt için rotaları ("GET"le "/"ye bundan boşla gelişe) dağıtıp,

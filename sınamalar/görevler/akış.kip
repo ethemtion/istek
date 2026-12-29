@@ -1,0 +1,21 @@
+örnekler/görevleri yükle.
+
+(bu dizgeye) (gövde dizgesini) göndermek,
+  yanıt için rotaları (gövdeyi "POST"la buna ""den boşla getirişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, ([bu, " → ", durum]'un bütününü) yazmaktır.
+
+(bu dizgeyi) açmak,
+  yanıt için rotaları ("GET"le buna ""den boşla gelişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
+
+"/görevler.json"u aç.
+"/"ye "iş=S%C3%BCt+al&bitti=evet"i gönder.
+"/"ye "iş=%3Cb%3EKitap%3C%2Fb%3E+%7Bno%7D"yi gönder.
+"/"ye "iş=+"ı gönder.
+"/1/bitir"e ""yi gönder.
+"/görevler.json"u aç.
+"/"yi aç.
+"/1/sil"e ""yi gönder.
+"/1/sil"e ""yi gönder.
+"/x/bitir"e ""yi gönder.
+"/görevler.json"u aç.

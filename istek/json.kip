@@ -54,18 +54,23 @@ Doğruluğun JSON karşılığı: true ya da false.
   bu doğruysa, "true"yla istek-ham-json;
   yanlışsa, "false"la istek-ham-json'dur.
 
-(bu json-veri listesinin) (ayraç dizgesinden) (istek-json-sıra dizgesi),
-  bu boşsa,
-    "";
-  ilkin devama ekiyse,
-    [ayraç, ilkin istek-json-metni, devamın ","den istek-json-sırası]'nin bütünüdür.
+(bu dizgenin) (istek-json-ayracı dizgesi),
+  (bunun boşluğu) doğruysa, "";
+  değilse, ",".
 
-(bu json-alan listesinin) (ayraç dizgesinden) (istek-json-gövde dizgesi),
+(bu json-veri listesinin) (birikim dizgesinden) (istek-json-sıra dizgesi),
   bu boşsa,
-    "";
+    birikim;
+  ilkin devama ekiyse,
+    devamın ([birikim, birikimin istek-json-ayracı, ilkin istek-json-metni]'nin bütününden)
+      istek-json-sırasıdır.
+
+(bu json-alan listesinin) (birikim dizgesinden) (istek-json-gövde dizgesi),
+  bu boşsa,
+    birikim;
   (addan içerikle istek-üyenin) devama ekiyse,
-    [ayraç, (adın json-halinin) istek-json-metni, ":", içeriğin istek-json-metni, devamın ","den
-      istek-json-gövdesi]'nin bütünüdür.
+    devamın ([birikim, birikimin istek-json-ayracı, (adın json-halinin) istek-json-metni, ":",
+      içeriğin istek-json-metni]'nin bütününden) istek-json-gövdesidir.
 
 (*
 JSON listesi, köşeli parantez içinde.

@@ -1,0 +1,56 @@
+isteği yükle.
+
+kurallar, ["iş"in zorunluluğu, "iş"in 1'den 100'e uzunluk-sınırı]'dır.
+
+(bu kaydın) (şablon dizgesi),
+  ((bunun "bitti" alanıyla) "evet"in eşitliği) doğruysa,
+    "<li><s>{iş}</s><form method=\"post\" action=\"/{no}/sil\"><button>Sil</button></form></li>";
+  değilse,
+    "<li>{iş}<form method=\"post\" action=\"/{no}/bitir\"><button>Bitti</button></form></li>".
+
+(bu kaydın) (satır html'i),
+  (bunun şablonunun) ["iş"ten (bunun "iş" alanıyla) değer, "no"dan ((bunun numarasının)
+    dizge-haliyle) değer]'le dolgusudur.
+
+(bu isteği) (sorunlar uyarı listesiyle) (sayfa-açmak yanıtı),
+  işler için "görevler"i getirip,
+  "sayfalar/görevler.html"i ["satırlar"dan (işlerin satırla eşlemiyle) değer, "uyarı"dan (sorunların
+    "iş" iletisiyle) değer]'le göstermektir.
+
+(bu isteği) (listeyi-açmak yanıtı), bunu boşla sayfa-açmaktır.
+
+(bu isteği) (kaydetmek yanıtı),
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  sorunlar boşsa, yeni için (bunun ["iş"]'ten seçkisini) "görevler"e ekleyip,
+  "/"ye yönlendirme;
+  değilse, sayfa için bunu sorunlarla sayfa-açıp,
+  sayfanın "422 Unprocessable Content"le durumlusudur.
+
+görev-yok, ("Böyle bir görev yok."un düz-yanıtının) "404 Not Found"la durumlusudur.
+
+(bu isteği) (bitti-demek yanıtı),
+  bulunan için "görevler"den (bunun "no" parametresini) bulup,
+  bulunan yokluksa,
+    görev-yok;
+  işin varlığıysa,
+    oldu için "görevler"den (işin numarasını) ["bitti"den "evet"le kayıt-alan]'la değiştirip,
+    "/"ye yönlendirmedir.
+
+(bu isteği) (silmek yanıtı),
+  bulunan için "görevler"den (bunun "no" parametresini) bulup,
+  bulunan yokluksa, görev-yok;
+  işin varlığıysa, oldu için "görevler"den (işin numarasını) silip,
+  "/"ye yönlendirmedir.
+
+(bu isteği) (veri-vermek yanıtı),
+  işler için "görevler"i getirip,
+  (işlerin json-listesinin) json-yanıtıdır.
+
+rotalar,
+  ["GET /"dan listeyi-açmakla eşleme, "POST /"dan kaydetmekle eşleme, "POST /{no}/bitir"den
+    bitti-demekle eşleme, "POST /{no}/sil"den silmekle eşleme, "/görevler.json"dan veri-vermekle
+    eşleme]'dir.
+
+(bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
+
+(uygulamakla form-korumakla) sun.
