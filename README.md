@@ -110,6 +110,16 @@ Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük f
 
 Bir şeyi değiştiren formları başka sitelere karşı korumak için uygulamayı [`form-korumak`](#başka-siteden-gelen-formlar) ile sarın.
 
+### CSS, resim ve öbür dosyalar
+
+Uygulamanın yanındaki `statik/` klasöründe duran dosyalar `/statik/` adresinden gelir. `statik/stil.css` için sayfaya şunu yazın:
+
+```html
+<link rel="stylesheet" href="/statik/stil.css">
+```
+
+Bu dosyaları uygulamanız değil sunucu verir. Klasördeki her dosyayı herkes açabilir, gizli bir şey koymayın. Örneklerin ortak stili [örnekler/statik/stil.css](örnekler/statik/stil.css) dosyasında.
+
 ### Form doğrulama
 
 Kurallar bir listedir. `uyarılar` gelen formu kurallarla karşılaştırır, liste boşsa form doğrudur:
@@ -393,9 +403,9 @@ Kip bazı adları şimdilik karıştırıyor:
 kip compile -o uygulamam uygulamam.kip
 ```
 
-Çıkan dosya bir CGI programıdır, onu bir web sunucusu çalıştırır. Şablonlar programın içine girmez, `sayfalar/` klasörünü yanına koyun.
+Çıkan dosya bir CGI programıdır, onu bir web sunucusu çalıştırır. Şablonlar ve statik dosyalar programın içine girmez, `sayfalar/` ve `statik/` klasörlerini yanına koyun.
 
-Örneğin ziyaretçi defterini [lighttpd](https://www.lighttpd.net) ile yayınlamak için `/srv/defter` klasörüne derlenmiş `defter` programını, `örnekler/sayfalar/` klasörünü, boş bir `kayıtlar/` klasörünü ve çalıştırılabilir bir `defter.cgi` dosyası koyun:
+Örneğin ziyaretçi defterini [lighttpd](https://www.lighttpd.net) ile yayınlamak için `/srv/defter` klasörüne derlenmiş `defter` programını, `örnekler/sayfalar/` ve `örnekler/statik/` klasörlerini, boş bir `kayıtlar/` klasörünü ve çalıştırılabilir bir `defter.cgi` dosyası koyun:
 
 ```sh
 #!/bin/sh
@@ -403,13 +413,14 @@ export KAYIT_KLASORU=/srv/defter/kayıtlar
 exec flock /srv/defter/kayıtlar/kilit ./defter
 ```
 
-Web sunucusunun kullanıcısı `kayıtlar/` klasörüne yazabilmeli. `flock` istekleri sıraya sokar, dosyaya yazmayan uygulamalarda gerekmez. Bütün adresleri programa gönderen lighttpd ayarı:
+Web sunucusunun kullanıcısı `kayıtlar/` klasörüne yazabilmeli. `flock` istekleri sıraya sokar, dosyaya yazmayan uygulamalarda gerekmez. `/statik/` dışındaki bütün adresleri programa gönderen lighttpd ayarı:
 
 ```lighttpd
 server.document-root = "/srv/defter"
 server.modules += ( "mod_rewrite", "mod_cgi" )
-url.rewrite-once = ( "^/(.*)$" => "/defter.cgi/$1" )
+url.rewrite-once = ( "^/statik/.*" => "$0", "^/(.*)$" => "/defter.cgi/$1" )
 cgi.assign = ( ".cgi" => "" )
+mimetype.assign = ( ".css" => "text/css", ".js" => "text/javascript", ".png" => "image/png", ".jpg" => "image/jpeg", ".svg" => "image/svg+xml" )
 ```
 
 ## Nasıl çalışıyor

@@ -4,8 +4,10 @@ Kullanım: python3 araçlar/sunucu.py UYGULAMA [KAPI]
 
 UYGULAMA bir .kip dosyasıysa yorumlayıcıyla, değilse derlenmiş program olarak
 her istekte bir kez çalıştırılır. KAPI verilmezse 8080 kullanılır.
+Uygulamanın yanındaki statik/ klasöründeki dosyalar /statik/ adresinden gelir.
 """
 
+import mimetypes
 import os
 import subprocess
 import sys
@@ -14,6 +16,9 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ISTEK_KLASORU = Path(__file__).resolve().parent.parent
+STATIK_ADRESI = "/statik/"
+SURE_SINIRI = 60
+DUZ_METIN = ("Content-Type", "text/plain; charset=utf-8")
 
 
 def calistirma_komutu(uygulama):
@@ -52,6 +57,25 @@ def cgi_ortami(istek):
     return ortam
 
 
+def statik_dosya(klasor, adres):
+    """Adresteki dosya statik klasörünün içindeyse yolunu verir, değilse None."""
+    yol = unquote(adres.partition("?")[0])
+    if not yol.startswith(STATIK_ADRESI):
+        return None
+    try:
+        dosya = (klasor / yol[len(STATIK_ADRESI) :]).resolve()
+        return dosya if klasor in dosya.parents and dosya.is_file() else None
+    except OSError:
+        return None
+
+
+def icerik_turu(dosya):
+    # Windows'ta mimetypes.guess_type kayıt defterine bakar, orada .js düz metin olabilir:
+    # https://docs.python.org/3/library/mimetypes.html#mimetypes.init
+    tur = mimetypes.MimeTypes().guess_type(dosya.name)[0] or "application/octet-stream"
+    return f"{tur}; charset=utf-8" if tur.startswith("text/") else tur
+
+
 class YerelSunucu(ThreadingHTTPServer):
     # Windows'ta SO_REUSEADDR, dolu bir kapının ikinci kez açılmasına izin verir:
     # https://learn.microsoft.com/en-us/windows/win32/winsock/using-so-reuseaddr-and-so-exclusiveaddruse
@@ -61,12 +85,29 @@ class YerelSunucu(ThreadingHTTPServer):
 class Sunucu(BaseHTTPRequestHandler):
     def yanitla(self):
         govde = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        sonuc = subprocess.run(
-            self.server.komut, input=govde, env=cgi_ortami(self), capture_output=True
-        )
+        if "\0" in unquote(self.path):
+            self.gonder(400, [DUZ_METIN], "Geçersiz adres.".encode())
+            return
+        dosya = statik_dosya(self.server.statik, self.path)
+        if dosya and self.command in ("GET", "HEAD"):
+            self.gonder(200, [("Content-Type", icerik_turu(dosya))], dosya.read_bytes())
+            return
+        try:
+            sonuc = subprocess.run(
+                self.server.komut,
+                input=govde,
+                env=cgi_ortami(self),
+                capture_output=True,
+                timeout=self.server.sure_siniri,
+            )
+        except subprocess.TimeoutExpired:
+            ileti = f"Uygulama {self.server.sure_siniri} saniyede yanıt vermedi, durduruldu."
+            print(ileti, file=sys.stderr)
+            self.gonder(500, [DUZ_METIN], ileti.encode())
+            return
         if sonuc.returncode != 0:
             sys.stderr.buffer.write(sonuc.stderr)
-            self.gonder(500, [("Content-Type", "text/plain; charset=utf-8")], sonuc.stderr)
+            self.gonder(500, [DUZ_METIN], sonuc.stderr)
             return
         baslik_bolumu, _, govde = sonuc.stdout.partition(b"\n\n")
         durum, basliklar = 200, []
@@ -79,13 +120,16 @@ class Sunucu(BaseHTTPRequestHandler):
         self.gonder(durum, basliklar, govde)
 
     def gonder(self, durum, basliklar, govde):
-        self.send_response(durum)
-        for ad, deger in basliklar:
-            self.send_header(ad, deger)
-        self.send_header("Content-Length", str(len(govde)))
-        self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(govde)
+        try:
+            self.send_response(durum)
+            for ad, deger in basliklar:
+                self.send_header(ad, deger)
+            self.send_header("Content-Length", str(len(govde)))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(govde)
+        except ConnectionError:
+            self.close_connection = True
 
     do_GET = do_HEAD = do_POST = do_PUT = do_PATCH = do_DELETE = yanitla
 
@@ -109,6 +153,8 @@ def main():
             "Başka bir sunucu açıksa onu kapatın ya da sona başka bir kapı yazın, örneğin 8081."
         )
     sunucu.komut = calistirma_komutu(uygulama)
+    sunucu.statik = uygulama.parent / "statik"
+    sunucu.sure_siniri = SURE_SINIRI
     if uygulama.suffix == ".kip":
         catiyi_onbellege_al()
     print(f"http://127.0.0.1:{sunucu.server_port} adresinde çalışıyor, durdurmak için Ctrl+C", flush=True)

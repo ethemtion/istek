@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Testleri koşar: sınamalar/ altındaki her X.kip programının çıktısını X.out ile
 # bayt bayt karşılaştırır, sonra Kip dosyalarının biçimini, yorumlarını ve
-# belgelerdeki örnekleri denetler.
+# belgelerdeki örnekleri denetler. Süzgeç verilmezse sunucu.py'yi de sınar.
 #
 #   araçlar/sına.sh            yorumlayıcıyla
 #   araçlar/sına.sh --derle    yorumlayıcıyla ve derlenmiş hâlde (yalnızca x86-64 Linux)
@@ -126,7 +126,19 @@ if ! kip check -I "$kok" "$gecici/belge.kip"; then
   cat -n "$gecici/belge.kip"
 fi
 
+sunucu=temiz
+if [ -n "$suzgec" ]; then
+  sunucu=atlandı
+else
+  for python in python3 python; do "$python" -c '' 2>/dev/null && break; done
+  if ! "$python" "$kok/sınamalar/sunucu.py" >"$gecici/sunucu.txt" 2>&1; then
+    sunucu=bozuk
+    cat "$gecici/sunucu.txt"
+  fi
+fi
+
 durum() { [ "$1" -eq 0 ] && echo temiz || echo bozuk; }
-printf '%s koşu, %s düştü. Biçim: %s. Yorumlar: %s. Belgeler: %s\n' "$sayi" "$dusen" \
-  "$(durum "$bicim")" "$(durum "$yorum")" "$(durum "$belge")"
-[ "$dusen" -eq 0 ] && [ "$bicim" -eq 0 ] && [ "$yorum" -eq 0 ] && [ "$belge" -eq 0 ]
+printf '%s koşu, %s düştü. Biçim: %s. Yorumlar: %s. Belgeler: %s. Sunucu: %s\n' "$sayi" "$dusen" \
+  "$(durum "$bicim")" "$(durum "$yorum")" "$(durum "$belge")" "$sunucu"
+[ "$dusen" -eq 0 ] && [ "$bicim" -eq 0 ] && [ "$yorum" -eq 0 ] && [ "$belge" -eq 0 ] \
+  && [ "$sunucu" != bozuk ]

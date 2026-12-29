@@ -1,0 +1,45 @@
+body {
+  max-width: 32rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font: 1.1rem/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+.dar { max-width: 20rem; }
+.koyu { background: #1c1c1c; color: #eee; }
+
+label { display: block; }
+input, textarea, button { padding: 0.5rem; font: inherit; }
+button { padding-inline: 1.5rem; white-space: nowrap; }
+label + input, label + textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.25rem 0 1rem;
+}
+
+[role="alert"] { margin: 0.25rem 0 1rem; color: #b00020; }
+[role="alert"]:empty { display: none; }
+input + [role="alert"], textarea + [role="alert"] { margin-top: -0.75rem; }
+
+article { margin-top: 1.5rem; border-top: 1px solid #ccc; }
+article h2 { margin: 1rem 0 0; font-size: 1.1rem; }
+article p { margin: 0; white-space: pre-line; }
+nav { display: flex; gap: 1rem; margin-top: 1.5rem; }
+
+.satır-form { display: flex; gap: 0.5rem; }
+.satır-form input { flex: 1; min-width: 0; }
+.görevler { padding: 0; }
+.görevler li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #ccc;
+}
+.görevler s { color: #666; }
+
+.yan-yana { display: flex; gap: 0.5rem; }
+.sayı { width: 7rem; }
+output { font-weight: bold; }

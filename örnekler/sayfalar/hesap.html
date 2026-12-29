@@ -4,17 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toplama</title>
-<style>
-  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem }
-  input { font: inherit; width: 7rem; padding: .3rem .5rem }
-  output { font-weight: bold }
-</style>
+<link rel="stylesheet" href="/statik/stil.css">
 </head>
 <body>
 <h1>Toplama</h1>
 <form onsubmit="return false">
-  <input name="a" type="number" value="3" aria-label="Birinci sayı"> +
-  <input name="b" type="number" value="4" aria-label="İkinci sayı"> =
+  <input class="sayı" name="a" type="number" value="3" aria-label="Birinci sayı"> +
+  <input class="sayı" name="b" type="number" value="4" aria-label="İkinci sayı"> =
   <output></output>
 </form>
 <script>
