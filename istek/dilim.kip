@@ -1,0 +1,74 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+istek/formu yükle.
+istek/sayfayı yükle.
+
+Bir dilim ya bir tam-sayıdan bir tam-sayıya bir tam-sayıyla bir dizgede istek-dilim olabilir.
+
+(bu tam-sayının) (boy tam-sayısıyla) (istek-sayfa-sayısı tam-sayısı),
+  1'le ((bunla (boyla 1'in farkının) toplamının) boya bölümünün) büyüğüdür.
+
+(bu tam-sayının olasılığının) (son tam-sayısına) (istek-sayfa-numarası tam-sayısı),
+  bu yokluksa, 1;
+  sayı'nın varlığıysa, (sayı'yla 1'in büyüğüyle) sonun küçüğüdür.
+
+(*
+Uzun bir listenin gösterilecek sayfası: toplam kaç öğe olduğunu ve bir sayfaya kaç öğe sığacağını alır. Sayfa numarası adresteki sayfa alanından okunur, numara yoksa ilk sayfadır, fazla büyükse son sayfadır.
+Örnek kullanım: (("GET"le "/"ye "sayfa=2"den boşla gelişin) 57'den 20'yle dilimi)
+*)
+(bu isteğin) (adet tam-sayısından) (boy tam-sayısıyla) (dilim dilimi),
+  (boyla 1'in büyüğüne) sığan dersek,
+  (((bunun "sayfa" alanının) tam-sayı-halinin) (adedin sığanla istek-sayfa-sayısına)
+    istek-sayfa-numarasına) no dersek,
+  nodan adede sığanla ((bunun sorgusunun) "sayfa"dan istek-ayıklanmışında) istek-dilimdir.
+
+(*
+Sayfadaki ilk öğenin bütün listedeki sırası. Sıralar 1'den başlar.
+Örnek kullanım: ((("GET"le "/"ye "sayfa=2"den boşla gelişin) 57'den 20'yle diliminin) baş-sırası)
+*)
+(bu dilimin) (baş-sıra tam-sayısı),
+  bu nodan adede boyla sorguda istek-dilimse,
+    ((noyla 1'in farkıyla) boyun çarpımıyla) 1'in toplamıdır.
+
+(*
+Sayfadaki son öğenin bütün listedeki sırası. Liste boşsa 0 gelir.
+Örnek kullanım: ((("GET"le "/"ye "sayfa=2"den boşla gelişin) 57'den 20'yle diliminin) son-sırası)
+*)
+(bu dilimin) (son-sıra tam-sayısı),
+  bu nodan adede boyla sorguda istek-dilimse, (noyla boyun çarpımıyla) adedin küçüğüdür.
+
+(*
+Listenin gösterilecek sayfaya düşen parçası.
+Örnek kullanım: ([1, 2, 3, 4, 5]'in (("GET"le "/"ye "sayfa=2"den boşla gelişin) 5'ten 2'yle dilimiyle) kesiti)
+*)
+(bu a listesinin) (parça dilimiyle) (kesit a listesi),
+  (parçanın baş-sırasına) ilk-sıra dersek,
+  (bundan (ilk-sırayla 1'in farkı) bırakıştan) (((parçanın son-sırasıyla) ilk-sıranın farkıyla) 1'in
+    toplamı) alıştır.
+
+(bu dizgeye) (no tam-sayısıyla) (istek-sayfa-adresi dizgesi),
+  (bunun boşluğu) doğruysa, "?sayfa="yle (nonun dizge-halinin) birleşimi;
+  değilse, ["?", bu, "&sayfa=", nonun dizge-hali]'nin bütünüdür.
+
+(bu dizgeye) (no tam-sayısıyla) (metin dizgesinden) (istek-sayfa-bağlantısı html'i),
+  "<a href=\"{adres}\">{metin}</a>"nın ["adres"ten (buna noyla istek-sayfa-adresiyle) değer,
+    "metin"den metinle değer]'le dolgusudur.
+
+(bu tam-sayının) (sorgu dizgesinden) (istek-önceki-bağlantı html'i),
+  (bunla 1'in eşitliği) doğruysa, ""yle ham-html;
+  değilse, sorguya (bunla 1'in farkıyla) "Önceki"den istek-sayfa-bağlantısıdır.
+
+(bu tam-sayının) (son tam-sayısına) (sorgu dizgesinden) (istek-sonraki-bağlantı html'i),
+  (bunla sonun eşitliği) doğruysa, ""yle ham-html;
+  değilse, sorguya (bunla 1'in toplamıyla) "Sonraki"den istek-sayfa-bağlantısıdır.
+
+(*
+Önceki ve sonraki sayfanın bağlantıları. Adresteki öbür alanları korur. Tek sayfa varsa boş gelir.
+Örnek kullanım: ((("GET"le "/"ye "sayfa=2"den boşla gelişin) 57'den 20'yle diliminin) bağlantıları)
+*)
+(bu dilimin) (bağlantılar html'i),
+  bu nodan adede boyla sorguda istek-dilimse,
+    (adedin boyla istek-sayfa-sayısına) son dersek,
+    (sonla 1'in eşitliği) doğruysa, ""yle ham-html;
+    değilse,
+      "<nav aria-label=\"Sayfalar\">{önceki} <span>{no} / {son}</span> {sonraki}</nav>"in ["önceki"den (nonun sorgudan istek-önceki-bağlantısıyla) değer, "no"dan (nonun dizge-haliyle) değer, "son"dan (sonun dizge-haliyle) değer, "sonraki"den (nonun sona sorgudan istek-sonraki-bağlantısıyla) değer]'le dolgusudur.

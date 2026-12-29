@@ -1,0 +1,16 @@
+örnekler/defteri yükle.
+
+(bu tam-sayıdan) (son tam-sayısına) doldurmak,
+  (bunun sondan büyüklüğü) doğruysa, durmak;
+  değilse, klasör için klasör-bulup,
+  oldu için (bunun klasörden dosyasına) (["Ada\n", bunun dizge-hali, ". mesaj"]'ın bütününü) yazıp,
+  (bunla 1'in toplamından) sona doldurmaktır.
+
+(bu dizgeyi) açmak,
+  yanıt için rotaları ("GET"le "/"ye bundan boşla gelişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
+
+1'den 45'e doldur.
+"sayfa=3"ü aç.
+46'dan 46'ya doldur.
+"sayfa=3"ü aç.

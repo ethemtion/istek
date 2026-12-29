@@ -1,0 +1,5 @@
+isteği yükle.
+
+(("GET"le "/"ye "sayfa=3"ten boşla gelişin) 0'dan 20'yle dilimine) parça dersek,
+  ([(parçanın baş-sırasının) dizge-hali, "-", (parçanın son-sırasının) dizge-hali, "[", (parçanın
+    bağlantılarının) istek-kaynağı, "]"]'nin bütününü) yaz.

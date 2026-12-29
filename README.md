@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, sayfalama, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -66,6 +66,8 @@ Uygulamanızda kullanabilecekleriniz:
 | `uyarıların "ad" iletisi`, `uyarıların dökümü` | Bir alanın uyarısı, bütün uyarıların HTML listesi |
 | `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
 | `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
+| `isteğin 57'den 20'yle dilimi` | 57 öğelik listenin gösterilecek sayfası, sayfada 20 öğe |
+| `listenin dilimle kesiti`, `dilimin bağlantıları` | Listenin o sayfaya düşen parçası, önceki ve sonraki sayfanın bağlantıları |
 | `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
 | `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
 | `isteğin "tema" çerezi` | Tarayıcının gönderdiği çerez, yoksa boş |
@@ -152,6 +154,29 @@ rotaları sun.
 - **Kendi uyarınız:** `("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi`.
 - **Uyarıyı alanın yanında göstermek** ve yazılanları formda tutmak için [örnekler/defter.kip](örnekler/defter.kip) dosyasına bakın.
 
+### Sayfalama
+
+Uzun bir listeyi sayfalara bölmek için `dilim` kullanılır. Hangi sayfanın gösterileceğini adresteki `?sayfa=2` belirler:
+
+```
+isteği yükle.
+
+şehirler, ["Adana", "Ankara", "Bursa", "İzmir", "Van"]'dır.
+
+(bu dizgenin) (satır html'i), "<li>{şehir}</li>"in ["şehir"den bunla değer]'le dolgusudur.
+
+(bu isteğin) (liste yanıtı),
+  (bunun (şehirlerin uzunluğundan) 2'yle dilimine) parça dersek,
+  ("<ul>{satırlar}</ul>{bağlantılar}"ın ["satırlar"dan ((şehirlerin parçayla kesitinin) satırla
+    eşlemiyle) değer, "bağlantılar"dan (parçanın bağlantılarıyla) değer]'le dolgusunun) sayfasıdır.
+
+["/"dan listeyle eşleme]'yi sun.
+```
+
+Numara yoksa ilk sayfa, fazla büyükse son sayfa gelir. Bağlantılar adresteki öbür alanları korur, `?ara=çay` kaybolmaz.
+
+Liste bir dosyadan ya da başka bir yerden okunuyorsa hepsini okumanız gerekmez: `dilimin baş-sırası` ve `dilimin son-sırası` hangi öğelerin gerektiğini söyler. [örnekler/defter.kip](örnekler/defter.kip) böyle çalışır.
+
 ### Çerez
 
 Çerez, döndürdüğünüz yanıta eklenir ve sonraki isteklerde geri gelir:
@@ -226,7 +251,7 @@ python3 araçlar/sunucu.py örnekler/defter.kip
 
 Her mesaj `örnekler/kayıtlar/` altında ayrı bir dosyadır: `1.txt`, `2.txt`. Başka bir klasör için `DEFTER_KLASORU` ortam değişkenine tam yolu yazın. Derlenmiş programda bu gereklidir, yoksa program derlendiği klasöre yazmaya çalışır.
 
-- **Mesaj silmek:** Dosyanın içini boşaltın. Dosyayı silerseniz ondan sonraki mesajlar görünmez.
+- **Mesaj silmek:** Dosyanın içini boşaltın. Dosyayı silmeyin, mesajlar sırayla numaralandığı için sayım bozulur.
 - **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda gönderirse mesajlardan biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekte 500 mesajın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
 - **Yayına almadan önce:** Defterde istenmeyen mesaj koruması yok.
 
@@ -264,6 +289,8 @@ Katman adında `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. Kip şimdi
 
 Aynı kökten türeyen adları da birlikte kullanmayın. Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
 
+Bu, standart fonksiyonlar için de geçerli. Kendi listenize `öğeler`, `kelimeler`, `uzunluklar`, `toplamlar`, `birleşimler` ya da `yöntemler` adını verirseniz çatının kullandığı `öğe`, `kelimeler` gibi fonksiyonlar bozulur. `kip check` bunu göstermez, sayfa "Burada bir işlev bekleniyordu" hatası verir.
+
 ### Web sunucusunda çalıştırmak
 
 `sunucu.py` yalnızca geliştirme içindir. Gerçek bir web sunucusu için uygulamayı x86-64 Linux'ta tek dosyaya derleyin:
@@ -297,7 +324,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- Defterde sayfalama
+- JSON yanıtı
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
@@ -306,7 +333,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, pagination, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

@@ -45,17 +45,6 @@ Oturumu ve içindeki bütün bilgileri siler.
 *)
 (bu yanıtın) (oturum-silinmiş yanıtı), bunun istek-oturum-kapanışıyla istek-satırlısıdır.
 
-(bu dizgenin) (ad dizgesinden) (istek-ayıklanmış dizgesi),
-  (bunun boşluğu) doğruysa, "";
-  değilse,
-    (bunda '&'ın 0'dan istek-konumuna) son dersek,
-    (bundan son alışa) çift dersek,
-    ((bundan (sonla 1'in toplamı) bırakışın) addan istek-ayıklanmışına) devam dersek,
-    ((çiftten (çiftte '='in 0'dan istek-konumu) alışla) adın eşitliği) doğruysa, devam;
-    değilse,
-      (devamın boşluğu) doğruysa, çift;
-      değilse, [çift, "&", devam]'ın bütünüdür.
-
 (bu dizgenin) (ad dizgesinden) (içerik dizgesiyle) (istek-değiştirilmiş dizgesi),
   (adın ""den istek-kodlusuna) anahtar dersek,
   (bunun anahtardan istek-ayıklanmışına) kalanlar dersek,

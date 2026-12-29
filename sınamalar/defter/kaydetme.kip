@@ -11,8 +11,9 @@
 
 listelemek,
   klasör için klasör-bulup,
-  kayıtlar için klasörden 1'e boşla toplayıp,
-  (kayıtların 0'dan adedini) yazıp,
+  adet için klasörden 1'e sayıp,
+  kayıtlar için klasörden 1'e adette boşla toplayıp,
+  adedi yazıp,
   kayıtları dökmektir.
 
 "ad=Ada&mesaj=%C3%87ok+g%C3%BCzel%21%0AEline+sa%C4%9Fl%C4%B1k"ı gönder.

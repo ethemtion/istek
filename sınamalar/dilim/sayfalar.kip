@@ -1,0 +1,25 @@
+isteği yükle.
+
+duraklar, 1'den 7'ye aralıktır.
+
+(bu tam-sayı listesinin) (döküntü dizgesi),
+  bu boşsa, "";
+  ilkin devama ekiyse, [ilkin dizge-hali, " ", devamın döküntüsü]'nün bütünüdür.
+
+(bu dizgeyi) (boy tam-sayısına) denemek,
+  (("GET"le "/"ye bundan boşla gelişin) (durakların uzunluğundan) boyla dilimine) parça dersek,
+  ([bu, " (", boyun dizge-hali, "): ", (parçanın baş-sırasının) dizge-hali, "-", (parçanın
+    son-sırasının) dizge-hali, " | ", (durakların parçayla kesitinin) döküntüsü, "| ", (parçanın
+      bağlantılarının) istek-kaynağı]'nın bütününü) yazmaktır.
+
+""yi 3'e dene.
+"sayfa=2"yi 3'e dene.
+"sayfa=3"ü 3'e dene.
+"sayfa=4"ü 3'e dene.
+"sayfa=0"ı 3'e dene.
+"sayfa=-5"i 3'e dene.
+"sayfa=iki"yi 3'e dene.
+"ara=%C3%A7ay&sayfa=2&renk=mavi"yi 3'e dene.
+"a=\"><script>&sayfa=2"yi 3'e dene.
+""yi 7'ye dene.
+""yi 0'a dene.
