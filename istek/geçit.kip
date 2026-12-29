@@ -1,5 +1,7 @@
 istek/metni yükle.
 istek/rotayı yükle.
+istek/çerezi yükle.
+istek/oturumu yükle.
 
 (bu dizgeyi) (istek-çevreden-okumak dizgesi),
   bulunan için bunu çevreden-okuyup,
@@ -23,13 +25,91 @@ Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabili
   değilse,
     ""yle istek-okunandır.
 
+(bu dizgenin) (istek-rakamlık doğruluğu),
+  (bunun başı) yokluksa,
+    doğru;
+  harfin varlığıysa,
+    (("0123456789"da harfin 0'dan istek-konumuyla) 10'un eşitliği) doğruysa, yanlış;
+    değilse, (bundan 1 bırakışın) istek-rakamlığıdır.
+
+(bu dizgenin) (istek-oturum-uygunluğu doğruluğu),
+  ((bunun boşluğuyla) ((bunun uzunluğunun) 80'den büyüklüğünün) birleşimi) doğruysa, yanlış;
+  değilse, bunun istek-rakamlığıdır.
+
+(bu dizgenin) (istek-oturum-yolunu-bulmak dizgesi),
+  yer için "OTURUM_KLASORU"nu istek-çevreden-okuyup,
+  (yerin boşluğu) doğruysa, ["oturumlar/", bu, ".txt"]'nin bütünü;
+  değilse, [yer, "/", bu, ".txt"]'nin bütünüdür.
+
+(bu dizgeyi) (istek-oturum-okumak istek-saklananı),
+  (bunda "oturum"un istek-çerez-değerine) no dersek,
+  (nonun istek-oturum-uygunluğu) doğruysa,
+    yer için nonun istek-oturum-yolunu-bulup,
+    bulunan için yerden okuyup,
+    (bulunanın istek-metnine) veri dersek,
+    (verinin boşluğu) doğruysa, bunla ""den ""de istek-saklama;
+    değilse, bunla veriden noda istek-saklama;
+  değilse,
+    bunla ""den ""de istek-saklamadır.
+
+istek-oturum-hatası,
+  "500 Internal Server Error"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan
+    "Oturum kaydedilemedi. Oturum klasörü var mı, yazılabiliyor mu?"ya cevaptır.
+
+(bu dizgeyi) (istek-oturumu-boşaltmak doğruluğu),
+  (bunun boşluğu) doğruysa, doğru;
+  değilse, yer için bunun istek-oturum-yolunu-bulup,
+  yere ""yi yazmaktır.
+
+(bu yanıtı) (no dizgesinden) (istek-oturumu-kapatmak yanıtı),
+  oldu için noyu istek-oturumu-boşaltıp,
+  oldu doğruysa, bunun "oturum"dan çerez-silinmişi;
+  değilse, istek-oturum-hatasıdır.
+
+(bu yanıtı) (veri dizgesiyle) (istek-oturumu-başlatmak yanıtı),
+  sıra için 0'dan 115792089237316195423570985008687907853269984665640564039457584007913129639935'e
+    sayı-çekip,
+  (sıranın dizge-haline) no dersek,
+  yer için nonun istek-oturum-yolunu-bulup,
+  oldu için yere veriyi yazıp,
+  oldu doğruysa,
+    bunun "oturum"dan noyla çerezlisi;
+  değilse,
+    istek-oturum-hatasıdır.
+
+(bu yanıtı) (veri dizgesiyle) (no dizgesinden) (istek-oturumu-yazmak yanıtı),
+  yer için nonun istek-oturum-yolunu-bulup,
+  oldu için yere veriyi yazıp,
+  oldu doğruysa, bu;
+  değilse, istek-oturum-hatasıdır.
+
+(bu yanıtı) (veri dizgesiyle) (no dizgesinden) (istek-oturumu-saklamak yanıtı),
+  (verinin boşluğu) doğruysa, bunu nodan istek-oturumu-kapatmak;
+  değilse,
+    (nonun boşluğu) doğruysa, bunu veriyle istek-oturumu-başlatmak;
+    değilse, bunu veriyle nodan istek-oturumu-yazmaktır.
+
+(bu yanıtı) (veri dizgesiyle) (no dizgesinden) (istek-oturumu-yenilemek yanıtı),
+  oldu için noyu istek-oturumu-boşaltıp,
+  oldu doğruysa, bunu veriyle ""den istek-oturumu-saklamak;
+  değilse, istek-oturum-hatasıdır.
+
+(bu yanıtı) (saklanan istek-saklananından) (istek-oturumu-işlemek yanıtı),
+  (saklananın istek-oturum-numarasına) no dersek,
+  bu durumla başlıklardan gövdeye cevapsa,
+    (başlıkların (saklananın istek-oturum-verisinden) istek-oturum-sonucu) istek-aynılıksa, bu;
+    veriyle istek-yazılışsa, bunu veriyle nodan istek-oturumu-saklamak;
+    veriyle istek-yenilenişse, bunu veriyle nodan istek-oturumu-yenilemek;
+    istek-silinişse, bunu nodan istek-oturumu-kapatmaktır.
+
 (bu dizgeyi) (istek-okumak isteği),
   biçim için "REQUEST_METHOD"u istek-çevreden-okuyup,
   adres için "PATH_INFO"yu istek-çevreden-okuyup,
   arama için "QUERY_STRING"i istek-çevreden-okuyup,
   çerezler için "HTTP_COOKIE"yi istek-çevreden-okuyup,
-  (adresin boşluğu) doğruysa, bunu biçimle "/"ye aramadan boşla çerezlerde istek-toplanış;
-  değilse, bunu biçimle adrese aramadan boşla çerezlerde istek-toplanıştır.
+  saklanan için çerezleri istek-oturum-okuyup,
+  (adresin boşluğu) doğruysa, bunu biçimle "/"ye aramadan boşla saklananda istek-toplanış;
+  değilse, bunu biçimle adrese aramadan boşla saklananda istek-toplanıştır.
 
 (bu karakterin) (istek-satır-sonu doğruluğu),
   (bunla '\n'in eşitliğiyle) (bunla '\r'nin eşitliğinin) birleşimidir.
@@ -53,6 +133,8 @@ Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabili
   (addan değerle başlık-satırının) devama ekiyse,
     ([ad, ": ", değerin ""den istek-tek-satırı, adın güvenlikle istek-başlık-eki]'nin bütününü)
       yazıp,
+    devamı güvenlikle istek-başlıkları-yazmak;
+  ilkin devama ekiyse,
     devamı güvenlikle istek-başlıkları-yazmaktır.
 
 (istek-güvenlik-okumak dizgesi),
@@ -80,7 +162,8 @@ Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sun
   gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
   metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için bunu gelene dağıtıp,
-  sonucu istek-göndermektir.
+  son için sonucu (gelenin istek-saklanmışından) istek-oturumu-işleyip,
+  sonu istek-göndermektir.
 
 (*
 Gelen isteği tek bir işleyiciye verir ve yanıtını web sunucusuna yazar. Bütün uygulamayı bir ara katmanla sarmak için kullanılır.
@@ -91,4 +174,5 @@ Gelen isteği tek bir işleyiciye verir ve yanıtını web sunucusuna yazar. Bü
   gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
   metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için geleni işleyip,
-  sonucu istek-göndermektir.
+  son için sonucu (gelenin istek-saklanmışından) istek-oturumu-işleyip,
+  sonu istek-göndermektir.

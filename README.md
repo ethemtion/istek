@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar ve çerezler çalışıyor. Oturum ve dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -70,6 +70,11 @@ Uygulamanızda kullanabilecekleriniz:
 | `yanıtın "tema"dan "koyu"yla 2592000'e çerezlisi` | Yanıta 2592000 saniye (30 gün) saklanan bir çerez ekler |
 | `yanıtın "tema"dan "koyu"yla çerezlisi` | Yanıta, tarayıcı kapanınca silinen bir çerez ekler |
 | `yanıtın "tema"dan çerez-silinmişi` | Tarayıcıdaki çerezi siler |
+| `isteğin "kullanıcı" oturumu` | Ziyaretçinin oturumunda saklanan bilgi, yoksa boş |
+| `yanıtın "sepet"ten "3"le oturumlusu` | Oturuma bir bilgi yazar, boş metin yazmak bilgiyi siler |
+| `yanıtın "kullanıcı"dan "Ada"yla oturum-açılmışı` | Giriş yapınca kullanılır: bilgiyi yazar, oturumun numarasını değiştirir |
+| `yanıtın oturum-silinmişi` | Çıkış yapınca kullanılır: oturumu siler |
+| `(uygulamakla form-korumakla) sun` | Başka sitelerden gönderilen formları 403 ile reddeder |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Durumu ve başlıkları kendiniz seçersiniz |
@@ -105,7 +110,7 @@ Metnin kaçışlanmadan konması gerekiyorsa `"<b>Yeni</b>"yle ham-html` yazıl�
 
 Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük formlara 413 döner. Çalışan bir örnek için: `python3 araçlar/sunucu.py örnekler/form.kip`.
 
-Çatıda henüz CSRF koruması yok. Giriş yapılan ya da önemli bir şeyi değiştiren formlarda kullanmayın.
+Bir şeyi değiştiren formları başka sitelere karşı korumak için uygulamayı [`form-korumak`](#başka-siteden-gelen-formlar) ile sarın.
 
 ### Çerez
 
@@ -126,10 +131,50 @@ rotaları sun.
 
 `/seç?tema=koyu` adresini açınca ana sayfa artık "Tema: koyu" der. Çalışan bir örnek: `python3 araçlar/sunucu.py örnekler/tema.kip`.
 
-- **Güvenmeyin:** Ziyaretçi çerezi görebilir ve değiştirebilir. "Yönetici mi" gibi bir bilgiyi çereze koymayın.
+- **Güvenmeyin:** Ziyaretçi çerezi görebilir ve değiştirebilir. "Yönetici mi" gibi bir bilgiyi çereze değil [oturuma](#oturum) koyun.
 - **Kendiliğinden gelen ayarlar:** `Path=/`, `HttpOnly` (sayfadaki JavaScript okuyamaz) ve `SameSite=Lax`. Web sunucusu `HTTPS=on` bildirirse `Secure` de eklenir. HTTPS'i öndeki başka bir sunucu karşılıyorsa bu bildirim gelmeyebilir.
 - **Başka ayar gerekiyorsa** `Set-Cookie` başlığını `cevap` ile kendiniz yazın.
 - **Sınır:** Tarayıcılar 4 KB'tan büyük çerezi saklamaz.
+
+### Oturum
+
+Oturumda bilgi sunucuda durur, tarayıcıya yalnızca tahmin edilemeyen bir numara gider. Yazımı çerezle aynıdır: işleyici oturumu istekten okur, değişikliği yanıta ekler.
+
+```
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı),
+  (["Merhaba ", bunun "kullanıcı" oturumu]'nun bütününün) düz-yanıtıdır.
+
+(bu isteğin) (giriş yanıtı),
+  ("/"ye yönlendirmenin) "kullanıcı"dan (bunun "ad" alanıyla) oturum-açılmışıdır.
+
+(bu isteğin) (çıkış yanıtı), ("/"ye yönlendirmenin) oturum-silinmişidir.
+
+rotalar,
+  ["/"dan karşılamayla eşleme, "POST /giriş"ten girişle eşleme, "POST /çıkış"tan çıkışla
+    eşleme]'dir.
+
+rotaları sun.
+```
+
+Her oturum bir dosyadır. Dosyalar uygulamanın yanındaki `oturumlar/` klasöründe durur, bu klasörü siz oluşturun. Klasör yoksa oturuma yazan sayfa 500 döner. Başka bir klasör için `OTURUM_KLASORU` ortam değişkenine tam yolu yazın, derlenmiş programda bu gereklidir.
+
+Parola soran çalışan bir örnek: `PAROLA=deneme python3 araçlar/sunucu.py örnekler/giriş.kip`.
+
+- **Klasörü koruyun:** Dosya adları oturum numaralarıdır, numarayı bilen o kişinin yerine geçer. Klasörü web sunucusunun kullanıcısından başkası okuyamasın (`chmod 700`) ve web sunucusu onu sayfa olarak açmasın.
+- **Süre:** Oturum, tarayıcı kapanınca unutulur. Kip'te saat olmadığı için sunucu eski oturumları kendisi silemez. Bunu günlük bir komuta bırakın: `find oturumlar -name '*.txt' -mtime +7 -delete`.
+- **Parola:** Örnekte tek bir parola var. Kip'te parola özetleme (bcrypt gibi) olmadığı için kullanıcı parolalarını dosyada saklamayın.
+
+### Başka siteden gelen formlar
+
+Kötü niyetli bir site, sizin sitenize giriş yapmış birinin tarayıcısına form göndertebilir (CSRF). Oturum çerezi `SameSite=Lax` olduğu için başka siteden gelen formda gitmez. `form-korumak` buna ikinci bir kapı ekler: form başka bir adresten geliyorsa işleyiciniz hiç çalışmaz, 403 döner.
+
+```
+(uygulamakla form-korumakla) sun.
+```
+
+Forma gizli bir alan eklemeniz gerekmez, tarayıcının gönderdiği `Sec-Fetch-Site` ve `Origin` başlıklarına bakılır. GET istekleri denetlenmez, o yüzden bir şeyi değiştiren rotaların başına `POST` yazın. Banka gibi başka bir sitenin form gönderdiği bir rotanız varsa bütün uygulamayı değil, öbür rotaları tek tek sarın.
 
 ### Örnek uygulama: ziyaretçi defteri
 
@@ -143,7 +188,7 @@ Her mesaj `örnekler/kayıtlar/` altında ayrı bir dosyadır: `1.txt`, `2.txt`.
 
 - **Mesaj silmek:** Dosyanın içini boşaltın. Dosyayı silerseniz ondan sonraki mesajlar görünmez.
 - **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda gönderirse mesajlardan biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekte 500 mesajın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
-- **Yayına almadan önce:** Defterde giriş, CSRF ve istenmeyen mesaj koruması yok.
+- **Yayına almadan önce:** Defterde istenmeyen mesaj koruması yok.
 
 ### Ara katman
 
@@ -212,7 +257,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- Oturum ve CSRF koruması
+- Form doğrulama
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
@@ -221,7 +266,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms and cookies work; sessions and file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

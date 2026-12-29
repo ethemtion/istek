@@ -1,0 +1,5 @@
+Status: 302 Found
+Set-Cookie: oturum=87628868; Path=/; HttpOnly; SameSite=Lax
+Location: /panel
+
+

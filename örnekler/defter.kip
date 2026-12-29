@@ -93,4 +93,4 @@ rotalar, ["GET /"dan defteri-açmakla eşleme, "POST /"dan kaydetmekle eşleme]'
 
 (bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
 
-(uygulamakla hata-göstermekle) sun.
+((uygulamakla hata-göstermekle) form-korumakla) sun.

@@ -56,13 +56,16 @@ istek/formu yükle.
     değilse,
       (bundan (sonla 1'in toplamı) bırakışta) arananın istek-çerez-değeridir.
 
+(bu istek-saklananın) (istek-çerezler dizgesi),
+  bu çerezlerle oturumdan noda istek-saklamaysa, çerezlerdir.
+
 (*
 Tarayıcının gönderdiği çerez. O adda bir çerez yoksa boş metin gelir. Ziyaretçi çerezi değiştirebilir, içindekine güvenmeyin.
 Örnek kullanım: (("GET"le "/"ye ""den boşla gelişin) "tema" çerezi)
 *)
 (bu isteğin) (ad dizge) (çerez dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa,
-    çerezlerde (adın ""den istek-kodlusunun) istek-çerez-değeridir.
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa,
+    (saklananın istek-çerezlerinde) (adın ""den istek-kodlusunun) istek-çerez-değeridir.
 
 (bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (ek-bilgi dizgesinde) (istek-çerez-eklenmiş
   yanıtı),

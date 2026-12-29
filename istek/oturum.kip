@@ -1,0 +1,88 @@
+istek/metni yükle.
+istek/formu yükle.
+istek/çerezi yükle.
+
+Bir istek-oturum-durumu ya istek-aynılık ya bir dizgeyle istek-yazılış ya bir dizgeyle
+  istek-yenileniş ya da istek-siliniş olabilir.
+
+(bu istek-saklananın) (istek-oturum-verisi dizgesi),
+  bu çerezlerle oturumdan noda istek-saklamaysa, oturumdur.
+
+(bu istek-saklananın) (istek-oturum-numarası dizgesi),
+  bu çerezlerle oturumdan noda istek-saklamaysa, nodur.
+
+(bu isteğin) (istek-saklanmış istek-saklananı),
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa, saklanandır.
+
+(*
+Ziyaretçinin oturumunda saklanan bilgi. O adda bir bilgi yoksa boş metin gelir.
+Örnek kullanım: (("GET"le "/"ye ""den boşla gelişin) "kullanıcı" oturumu)
+*)
+(bu isteğin) (ad dizge) (oturum dizgesi),
+  (((bunun istek-saklanmışının) istek-oturum-verisinde) adın istek-bulgusunun) istek-metnidir.
+
+(bu yanıtın) (satır başlığıyla) (istek-satırlı yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa, durumla (satırın başlıklara ekinden) gövdeye cevaptır.
+
+(*
+Oturuma bir bilgi yazar, bilgi sonraki isteklerde oturumdan okunur. Boş metin yazmak bilgiyi siler. Giriş yaparken bunun yerine oturum-açılmış kullanın.
+Örnek kullanım: (("/"ye yönlendirmenin) "sepet"ten "3"le oturumlusu)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (oturumlu yanıtı),
+  bunun (addan içerikle istek-oturum-değişimiyle) istek-satırlısıdır.
+
+(*
+Oturuma bir bilgi yazar ve oturumun numarasını değiştirir. Giriş yapan ziyaretçi için kullanılır: eski numarayı bilen biri girişten yararlanamaz.
+Örnek kullanım: (("/"ye yönlendirmenin) "kullanıcı"dan "Ada"yla oturum-açılmışı)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (oturum-açılmış yanıtı),
+  (bunun istek-oturum-yenilenişiyle istek-satırlısının) (addan içerikle istek-oturum-değişimiyle)
+    istek-satırlısıdır.
+
+(*
+Oturumu ve içindeki bütün bilgileri siler.
+Örnek kullanım: (("/"ye yönlendirmenin) oturum-silinmişi)
+*)
+(bu yanıtın) (oturum-silinmiş yanıtı), bunun istek-oturum-kapanışıyla istek-satırlısıdır.
+
+(bu dizgenin) (ad dizgesinden) (istek-ayıklanmış dizgesi),
+  (bunun boşluğu) doğruysa, "";
+  değilse,
+    (bunda '&'ın 0'dan istek-konumuna) son dersek,
+    (bundan son alışa) çift dersek,
+    ((bundan (sonla 1'in toplamı) bırakışın) addan istek-ayıklanmışına) devam dersek,
+    ((çiftten (çiftte '='in 0'dan istek-konumu) alışla) adın eşitliği) doğruysa, devam;
+    değilse,
+      (devamın boşluğu) doğruysa, çift;
+      değilse, [çift, "&", devam]'ın bütünüdür.
+
+(bu dizgenin) (ad dizgesinden) (içerik dizgesiyle) (istek-değiştirilmiş dizgesi),
+  (adın ""den istek-kodlusuna) anahtar dersek,
+  (bunun anahtardan istek-ayıklanmışına) kalanlar dersek,
+  (içeriğin boşluğu) doğruysa, kalanlar;
+  değilse,
+    ([anahtar, "=", içeriğin ""den istek-kodlusu]'nun bütününe) çift dersek,
+    (kalanların boşluğu) doğruysa, çift;
+    değilse, [çift, "&", kalanlar]'ın bütünüdür.
+
+(bu istek-oturum-durumunun) (eski dizgesinden) (ad dizgesine) (içerik dizgesiyle) (istek-işlenmiş istek-oturum-durumu),
+  bu istek-aynılıksa, (eskinin addan içerikle istek-değiştirilmişiyle) istek-yazılış;
+  veriyle istek-yazılışsa, (verinin addan içerikle istek-değiştirilmişiyle) istek-yazılış;
+  veriyle istek-yenilenişse, (verinin addan içerikle istek-değiştirilmişiyle) istek-yenileniş;
+  istek-silinişse, (""nin addan içerikle istek-değiştirilmişiyle) istek-yenileniştir.
+
+(bu istek-oturum-durumunun) (eski dizgesinden) (istek-yenilenmiş istek-oturum-durumu),
+  bu istek-aynılıksa, eskiyle istek-yenileniş;
+  veriyle istek-yazılışsa, veriyle istek-yenileniş;
+  veriyle istek-yenilenişse, bu;
+  istek-silinişse, ""yle istek-yenileniştir.
+
+(bu başlık listesinin) (eski dizgesinden) (istek-oturum-sonucu istek-oturum-durumu),
+  bu boşsa,
+    istek-aynılık;
+  ilkin devama ekiyse,
+    (devamın eskiden istek-oturum-sonucuna) durum dersek,
+    ilk addan değerle başlık-satırıysa, durum;
+    addan içerikle istek-oturum-değişimiyse, durumun eskiden ada içerikle istek-işlenmişi;
+    istek-oturum-yenilenişiyse, durumun eskiden istek-yenilenmişi;
+    istek-oturum-kapanışıysa, istek-siliniştir.

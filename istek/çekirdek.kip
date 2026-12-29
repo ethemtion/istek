@@ -4,8 +4,10 @@ Yoldaki bir parametre: rotada verilen adı ve gelen değeri.
 *)
 Bir parametre ya bir dizgeden bir dizgeyle parametre-değeri olabilir.
 
-Bir istek ya bir dizgeyi bir dizgeyle bir dizgeye bir dizgeden bir parametre listesiyle bir dizgede
-  istek-toplanış olabilir.
+Bir istek-saklanan ya bir dizgeyle bir dizgeden bir dizgede istek-saklama olabilir.
+
+Bir istek ya bir dizgeyi bir dizgeyle bir dizgeye bir dizgeden bir parametre listesiyle bir
+  istek-saklananda istek-toplanış olabilir.
 
 (*
 Web sunucusundan gelen istek: form gövdesi, yöntemi, yolu, sorgusu ve yolundaki parametreler.
@@ -13,7 +15,8 @@ Web sunucusundan gelen istek: form gövdesi, yöntemi, yolu, sorgusu ve yolundak
 *)
 (gövde dizgesini) (biçim dizgesiyle) (adres dizgesine) (arama dizgesinden) (parametreler parametre
   listesiyle) (getiriş isteği),
-  gövdeyi biçimle adrese aramadan parametrelerle ""de istek-toplanıştır.
+  gövdeyi biçimle adrese aramadan parametrelerle (""yle ""den ""de istek-saklamada)
+    istek-toplanıştır.
 
 (*
 Form taşımayan istek.
@@ -28,21 +31,21 @@ Form taşımayan istek.
 Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) yöntemi)
 *)
 (bu isteğin) (yöntem dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa, biçimdir.
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa, biçimdir.
 
 (*
 İstenen yol, soru işaretinden öncesi.
 Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) yolu)
 *)
 (bu isteğin) (yol dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa, adrestir.
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa, adrestir.
 
 (*
 Adresin soru işaretinden sonrası, çözülmemiş hâliyle.
 Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) sorgusu)
 *)
 (bu isteğin) (sorgu dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa, aramadır.
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa, aramadır.
 
 (bu parametre listesinde) (ad dizgesinin) (istek-karşılık dizgesi),
   bu boşsa, "";
@@ -55,14 +58,15 @@ Rotanın yolunda {ad} diye ayrılan parçaya gelen metin. Rotada o ad yoksa boş
 Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) "isim" parametresi)
 *)
 (bu isteğin) (ad dizge) (parametre dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa,
+  bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa,
     parametrelerde adın istek-karşılığıdır.
 
 (*
 Yanıtın bir başlığı: adı ve değeri.
 Örnek kullanım: ("Cache-Control"den "no-store"la başlık-satırı)
 *)
-Bir başlık ya bir dizgeden bir dizgeyle başlık-satırı olabilir.
+Bir başlık ya bir dizgeden bir dizgeyle başlık-satırı ya bir dizgeden bir dizgeyle
+  istek-oturum-değişimi ya istek-oturum-yenilenişi ya da istek-oturum-kapanışı olabilir.
 
 (*
 Tarayıcıya dönen yanıt: durumu, başlıkları ve gövdesi.

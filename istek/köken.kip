@@ -1,0 +1,40 @@
+istek/geçidi yükle.
+
+(bu dizgenin) (istek-okuyan-yöntem doğruluğu),
+  bu,
+  "GET"'se, doğru;
+  "HEAD"'se, doğru;
+  "OPTIONS"'sa, doğru;
+  değilse, yanlıştır.
+
+(bu dizgenin) (istek-makine dizgesi),
+  bundan ((bunda '/'ın 0'dan istek-konumuyla) 2'nin toplamı) bırakıştır.
+
+(bu dizgenin) (makine dizgesiyle) (istek-köken-uygunluğu doğruluğu),
+  (bunun boşluğu) doğruysa, doğru;
+  değilse, (bunun istek-makinesiyle) makinenin eşitliğidir.
+
+(bu dizgenin) (köken dizgesinden) (makine dizgesiyle) (istek-yerlilik doğruluğu),
+  bu,
+  ""'ysa, kökenin makineyle istek-köken-uygunluğu;
+  "same-origin"'se, doğru;
+  "none"'sa, doğru;
+  değilse, yanlıştır.
+
+istek-yabancı-reddi,
+  "403 Forbidden"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan
+    "Bu form başka bir siteden gönderilmiş."e cevaptır.
+
+(*
+Başka sitelerden gönderilen formları işleyiciye ulaştırmadan 403 ile reddeden ara katman. GET istekleri geçer, o yüzden veri değiştiren rotalar GET olmasın.
+Örnek kullanım: ("GET"le "/"ye ""den boşla gelişi) karşılamayla form-korumak
+*)
+(bu isteği) (isteği (işlemek yanıtıyla)) (form-korumak yanıtı),
+  kaynak için "HTTP_SEC_FETCH_SITE"ı istek-çevreden-okuyup,
+  köken için "HTTP_ORIGIN"i istek-çevreden-okuyup,
+  makine için "HTTP_HOST"u istek-çevreden-okuyup,
+  (((bunun yönteminin) istek-okuyan-yöntemiyle) (kaynağın kökenden makineyle istek-yerliliğinin)
+    birleşimi) doğruysa,
+    bunu işlemek;
+  değilse,
+    istek-yabancı-reddidir.

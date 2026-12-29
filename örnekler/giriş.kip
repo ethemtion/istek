@@ -1,0 +1,37 @@
+isteği yükle.
+
+(bu dizgeyle) (form-açmak yanıtı), "sayfalar/giriş.html"i ["uyarı"dan bunla değer]'le göstermektir.
+
+(bu isteği) (ana-sayfayı-açmak yanıtı),
+  ((bunun "kullanıcı" oturumunun) boşluğu) doğruysa, ""yle form-açmak;
+  değilse, "/panel"e yönlendirmedir.
+
+(verilen dizgesiyle) (beklenen dizge olasılığının) (parola-uygunluğu doğruluğu),
+  beklenen yokluksa, yanlış;
+  asıl'ın varlığıysa, (((asılın boşluğunun) tersiyle) (verilenle asılın eşitliğinin) kesişimi).
+
+(bu isteği) (giriş-yapmak yanıtı),
+  parola için "PAROLA"yı çevreden-okuyup,
+  (bunun "ad" alanına) ad dersek,
+  (((adın boşluğunun) tersiyle) ((bunun "parola" alanıyla) parolanın parola-uygunluğunun) kesişimi)
+    doğruysa,
+    ("/panel"e yönlendirmenin) "kullanıcı"dan adla oturum-açılmışı;
+  değilse,
+    "Ad ya da parola yanlış."la form-açmaktır.
+
+(bu isteğin) (çıkış yanıtı), ("/"ye yönlendirmenin) oturum-silinmişidir.
+
+(bu isteği) (paneli-açmak yanıtı),
+  "sayfalar/panel.html"i ["ad"dan (bunun "kullanıcı" oturumuyla) değer]'le göstermektir.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (giriş-istemek yanıtı),
+  ((bunun "kullanıcı" oturumunun) boşluğu) doğruysa, "/"ye yönlendirme;
+  değilse, bunu işlemektir.
+
+rotalar,
+  ["GET /"dan ana-sayfayı-açmakla eşleme, "POST /giriş"ten giriş-yapmakla eşleme, "POST /çıkış"tan
+    çıkışla eşleme, "GET /panel"den (paneli-açmakla giriş-istemekle) eşleme]'dir.
+
+(bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
+
+(uygulamakla form-korumakla) sun.

@@ -4,9 +4,8 @@ isteği yükle.
   ("/"ye yönlendirmenin) "a;b=c\n"den "x; Domain=.com\r\nSet-Cookie: y=1, \"é\""yle çerezlisidir.
 
 (bu dizgeyi) denemek,
-  (""yi "GET"le "/"ye ""den boşla ("ad="le (bunun ""den istek-kodlusunun) birleşiminde)
-    istek-toplanışa) gelen dersek,
-  (["[", gelenin "ad" çerezi, "]"]'nin bütününü) yazmaktır.
+  (("ad="le (bunun ""den istek-kodlusunun) birleşiminde) "ad"ın istek-çerez-değerine) gelen dersek,
+  (["[", gelen, "]"]'nin bütününü) yazmaktır.
 
 ["/"dan saldırıyla eşleme]'yi sun.
 "Çağrı + 100% ; = \" € 😀 ~._-"yi dene.

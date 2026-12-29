@@ -1,0 +1,47 @@
+isteği yükle.
+
+(bu isteğin) (ana yanıtı),
+  ([bunun "kullanıcı" oturumu, "|", bunun "sepet" oturumu]'nun bütününün) düz-yanıtıdır.
+
+(bu isteğin) (sepet yanıtı), ("/"ye yönlendirmenin) "sepet"ten (bunun "n" alanıyla) oturumlusudur.
+
+(bu isteğin) (giriş yanıtı),
+  ("/"ye yönlendirmenin) "kullanıcı"dan (bunun "ad" alanıyla) oturum-açılmışıdır.
+
+(bu isteğin) (çıkış yanıtı), ("/"ye yönlendirmenin) oturum-silinmişidir.
+
+rotalar,
+  ["/"dan anayla eşleme, "/sepet"ten sepetle eşleme, "/giriş"ten girişle eşleme, "/çıkış"tan çıkışla
+    eşleme]'dir.
+
+(bu yanıtın) (sonraki dizgesinden) (yeni-çerez dizgesi),
+  bu durumla başlıklardan gövdeye cevapsa,
+    başlıklar,
+    (addan değerle başlık-satırının) devama ekiyse,
+      (adla "Set-Cookie"nin eşitliği) doğruysa, değer;
+      değilse, sonraki;
+    değilse, sonrakidir.
+
+(bu dizgeye) (sorgu dizgesinden) (çerezler dizgesiyle) (gezmek dizgesi),
+  saklanan için çerezleri istek-oturum-okuyup,
+  (""yi "GET"le buna sorgudan boşla saklananda istek-toplanışa) gelen dersek,
+  yanıt için rotaları gelene dağıtıp,
+  sonuç için yanıtı saklanandan istek-oturumu-işleyip,
+  sonuç durumla başlıklardan gövdeye cevapsa, ([bu, " ", durum, " ", gövde]'nin bütününü) yazıp,
+  (sonucun çerezlerden yeni-çerezi).
+
+denemek,
+  ilk için "/sepet"e "n=3"ten ""yle gezip,
+  a için "/"ye ""den ilkle gezip,
+  ikinci için "/giriş"e "ad=Ada%26%C3%87"den ilkle gezip,
+  b için "/"ye ""den ikinciyle gezip,
+  c için "/"ye ""den ilkle gezip,
+  d için "/sepet"e "n=4"ten ikinciyle gezip,
+  e için "/"ye ""den ikinciyle gezip,
+  f için "/sepet"e "n="den ikinciyle gezip,
+  g için "/"ye ""den ikinciyle gezip,
+  h için "/çıkış"a ""den ikinciyle gezip,
+  i için "/"ye ""den ikinciyle gezip,
+  durmaktır.
+
+dene.

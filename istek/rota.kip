@@ -42,8 +42,8 @@ istek-bulunamadı,
   değilse, [bu, ", ", yöntemin istek-izin-adı]'nın bütünüdür.
 
 (bu isteğin) (parametreler parametre listesiyle) (istek-parametreli isteği),
-  bu gövdeyi biçimle adrese aramadan eskilerle çerezlerde istek-toplanışsa,
-    gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanıştır.
+  bu gövdeyi biçimle adrese aramadan eskilerle saklananda istek-toplanışsa,
+    gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanıştır.
 
 (bu rota listesini) (şu isteğe) (parçalar dizge listesiyle) (izinliler dizgesinden) (istek-aramak yanıtı),
   bu boşsa,
