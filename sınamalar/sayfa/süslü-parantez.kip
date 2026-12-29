@@ -1,0 +1,11 @@
+isteği yükle.
+
+(bu html'i) göstermek,
+  (bunun sayfası) durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
+
+değerler, ["renk"ten "teal"la değer, "isim"den "Ada"yla değer]'dir.
+
+("h1 { color: {renk}; } p { margin: 0 }"ın değerlerle dolgusunu) göster.
+("{isim}{isim} {ism} {} {{isim}} }"ın değerlerle dolgusunu) göster.
+("Selam {isim"in değerlerle dolgusunu) göster.
+("Selam {"in değerlerle dolgusunu) göster.

@@ -1,0 +1,69 @@
+istek/çekirdeği yükle.
+istek/yolu yükle.
+
+(bu karakterin olasılığının) (istek-onaltılık tam-sayısı),
+  bu yokluksa, 16;
+  harfin varlığıysa, "0123456789abcdef"te (harfin küçüğünün) 0'dan istek-konumudur.
+
+(bu tam-sayının) (istek-harf dizgesi),
+  (bunun karakter-hali) yokluksa, "";
+  harfin varlığıysa, harfin dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (kod tam-sayısıyla) (kalan tam-sayısına) (istek-çözülmüş dizgesi),
+  (bunun başı) yokluksa, birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışa) geri dersek,
+    (harfle '+'nın eşitliği) doğruysa, gerinin (birikimle " "ın birleşiminden) 0'la 0'a istek-çözülmüşü;
+    değilse,
+      (harfle '%'nin eşitliği) doğruysa,
+        ((bunun 1'de öğesinin) istek-onaltılığına) üst dersek,
+        ((bunun 2'de öğesinin) istek-onaltılığına) alt dersek,
+        ((üstle 16'nın eşitliğiyle) (altla 16'nın eşitliğinin) birleşimi) doğruysa,
+          gerinin (birikimle "%"nin birleşiminden) 0'la 0'a istek-çözülmüşü;
+        değilse,
+          (bundan 3 bırakışın) birikimden kodla kalana ((üstle 16'nın çarpımıyla) altın toplamında) istek-eklenmişi;
+      değilse,
+        gerinin (birikimle (harfin dizge-halinin) birleşiminden) 0'la 0'a istek-çözülmüşüdür.
+
+(bu dizgenin) (birikim dizgesinden) (kod tam-sayısıyla) (kalan tam-sayısına) (parça tam-sayısında) (istek-eklenmiş dizgesi),
+  (parçanın 128'den küçüklüğü) doğruysa,
+    bunun (birikimle (parçanın istek-harfinin) birleşiminden) 0'la 0'a istek-çözülmüşü;
+  değilse,
+    (parçanın 192'den küçüklüğü) doğruysa,
+      ((kodla 64'ün çarpımıyla) (parçayla 128'in farkının) toplamına) yeni dersek,
+      (kalanla 1'in eşitliği) doğruysa,
+        bunun (birikimle (yeninin istek-harfinin) birleşiminden) 0'la 0'a istek-çözülmüşü;
+      değilse,
+        bunun birikimden yeniyle (kalanla 1'in farkına) istek-çözülmüşü;
+    değilse,
+      (parçanın 224'ten küçüklüğü) doğruysa,
+        bunun birikimden (parçayla 192'nin farkıyla) 1'e istek-çözülmüşü;
+      değilse,
+        (parçanın 240'tan küçüklüğü) doğruysa,
+          bunun birikimden (parçayla 224'ün farkıyla) 2'ye istek-çözülmüşü;
+        değilse,
+          bunun birikimden (parçayla 240'ın farkıyla) 3'e istek-çözülmüşüdür.
+
+(bu dizgede) (aranan dizgesinin) (istek-bulgu dizgenin olasılığı),
+  (bunun boşluğu) doğruysa, yokluk;
+  değilse,
+    (bunda '&'ın 0'dan istek-konumuna) son dersek,
+    (bundan son alışa) çift dersek,
+    (çiftte '='in 0'dan istek-konumuna) orta dersek,
+    (((çiftten orta alışın) ""den 0'la 0'a istek-çözülmüşüyle) arananın eşitliği) doğruysa,
+      ((çiftten (ortayla 1'in toplamı) bırakışın) ""den 0'la 0'a istek-çözülmüşünün) varlığı;
+    değilse,
+      (bundan (sonla 1'in toplamı) bırakışta) arananın istek-bulgusudur.
+
+(bu dizgenin olasılığının) (istek-metin dizgesi),
+  bu yokluksa, "";
+  metnin varlığıysa, metindir.
+
+(*
+Formdan ya da adresteki sorgudan gelen alan. İkisinde de varsa formdaki, hiçbirinde yoksa boş metin gelir.
+Örnek kullanım: (("ad=Ada"yı "POST"la "/kayıt"a ""den boşla getirişin) "ad" alanı)
+*)
+(bu isteğin) (ad dizge) (alan dizgesi),
+  bu gövdeyi biçimle adrese aramadan parametrelerle getirişse,
+    (gövdede adın istek-bulgusu) yokluksa, (aramada adın istek-bulgusunun) istek-metni;
+    metnin varlığıysa, metindir.

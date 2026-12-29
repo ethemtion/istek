@@ -1,0 +1,13 @@
+isteği yükle.
+
+(bu isteği) (açmak yanıtı), "sayfalar/selam.html"i ["isim"den "A & B"yle değer]'le göstermektir.
+
+(bu isteği) (aramak yanıtı), "sayfalar/yok.html"i boşla göstermektir.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) denemek,
+  yanıt için bunu işleyip,
+  yanıt durumla başlıklardan gövdeye cevapsa, durumu yazıp,
+  gövdeyi yazmaktır.
+
+("GET"le "/"ye ""den boşla gelişi) açmakla dene.
+("GET"le "/"ye ""den boşla gelişi) aramakla dene.

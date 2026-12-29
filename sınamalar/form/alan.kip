@@ -1,0 +1,17 @@
+isteği yükle.
+
+gelen,
+  "ad=%C3%87a%C4%9Fr%C4%B1+%C3%96z&not=a%26b%3Dc&bo%C5%9F=&duygu=%e2%82%ac+%F0%9F%98%80&ad=ikinci&yalın&satır=bir%0Aiki"yi
+    "POST"la "/"ye "ad=sorgudan&renk=mavi&boş=dolu"dan boşla getiriştir.
+
+(bu dizgeyi) denemek, (["[", gelenin bu alanı, "]"]'nin bütününü) yazmaktır.
+
+"ad"ı dene.
+"not"u dene.
+"boş"u dene.
+"duygu"yu dene.
+"yalın"ı dene.
+"satır"ı dene.
+"renk"i dene.
+"yok"u dene.
+""yi dene.

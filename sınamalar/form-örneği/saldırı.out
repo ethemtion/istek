@@ -1,0 +1,24 @@
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanışma</title>
+<style>
+body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; }
+</style>
+</head>
+<body>
+<h1>Tanışalım</h1>
+<p>Merhaba <b>&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;</b>!</p>
+<form method="post">
+<label for="ad">Adın</label>
+<input id="ad" name="ad" value="&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;">
+<button>Gönder</button>
+</form>
+</body>
+</html>
+

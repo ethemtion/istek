@@ -1,0 +1,11 @@
+isteği yükle.
+
+(bu html'i) göstermek,
+  (bunun sayfası) durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
+
+(bu dizgenin) (satır html'i), "<li>{yazı}</li>"nin ["yazı"dan bunla değer]'le dolgusudur.
+
+("<ul>{satırlar}</ul>"nin ["satırlar"dan ["süt"ün satırı, "<b>ekmek</b>"in satırı]'yla değer]'le
+  dolgusunu) göster.
+("<main>{içerik}</main>"nin ["içerik"ten ("Ada"nın satırıyla) değer]'le dolgusunu) göster.
+("<b>{ham}</b>"nin ["ham"dan ("<i>olduğu gibi</i>"yle ham-html'le) değer]'le dolgusunu) göster.

@@ -1,0 +1,11 @@
+isteği yükle.
+
+(bu tam-sayının) (parça dizgesiyle) (birikim dizgesinden) (dolgu dizgesi),
+  (bunla 0'ın eşitliği) doğruysa, birikim;
+  değilse, (bunla 1'in farkının) parçayla (birikimle parçanın birleşiminden) dolgusudur.
+
+(bu dizgeyi) denemek,
+  (((bunu "POST"la "/"ye ""den boşla getirişin) "ad" alanının) uzunluğunu) yazmaktır.
+
+(16000'in "%C5%9F"yle "ad="den dolgusunu) dene.
+(16000'in "a=b&"yle ""den dolgusunu) dene.

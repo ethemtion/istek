@@ -1,0 +1,15 @@
+isteği yükle.
+
+(bu dizgeyi) denemek,
+  (["[", ("GET"le "/"ye ("a="yla bunun birleşiminden) boşla gelişin) "a" alanı, "]"]'nin bütününü)
+    yazmaktır.
+
+"100%"ü dene.
+"%4"ü dene.
+"%zz1"i dene.
+"%%41"i dene.
+"x%C3y"yi dene.
+"x%FFy"yi dene.
+"x%80y"yi dene.
+"x%ED%A0%80y"yi dene.
+"1=2"yi dene.

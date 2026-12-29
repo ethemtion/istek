@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman ve düz metin yanıtları çalışıyor. HTML ve form henüz yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları ve formlar çalışıyor. Çerez, oturum ve dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -61,9 +61,47 @@ Uygulamanızda kullanabilecekleriniz:
 | `rotaları isteğe dağıtmak` | Yolu uyan rotanın yanıtını döndürür, uyan yoksa 404 ya da 405 |
 | `isteğin yolu`, `isteğin yöntemi`, `isteğin sorgusu` | İsteğin parçaları |
 | `"metin"in düz-yanıtı` | 200 ile düz metin döner |
+| `isteğin "ad" alanı` | Formdan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. İkisinde de yoksa boş |
+| `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
+| `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
+| `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
+| `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Durumu ve başlıkları kendiniz seçersiniz |
+
+### HTML ve form
+
+Sayfanın HTML'i ayrı bir dosyada durur. `sayfalar/selam.html`:
+
+```html
+<h1>Selam {isim}</h1>
+<form method="post">
+  <input name="isim" value="{isim}">
+  <button>Gönder</button>
+</form>
+```
+
+İşleyici `{isim}` yerlerini doldurur:
+
+```
+isteği yükle.
+
+(bu isteği) (karşılamak yanıtı),
+  "sayfalar/selam.html"i ["isim"den (bunun "isim" alanıyla) değer]'le göstermektir.
+
+rotalar, ["/"dan karşılamakla eşleme]'dir.
+
+rotaları sun.
+```
+
+`değer` ile verilen metin kaçışlanır: ziyaretçi `<script>` yazarsa kod olarak çalışmaz, yazı olarak görünür. Kaçışlama, metnin etiketlerin arasında ya da tırnak içindeki bir özellikte durduğunu varsayar. `<script>` ve `<style>` içine ya da `href` gibi adres bekleyen bir özelliğe ziyaretçiden gelen metni koymayın.
+
+Metnin kaçışlanmadan konması gerekiyorsa `"<b>Yeni</b>"yle ham-html` yazılır. Bunu yalnızca kendi yazdığınız HTML için kullanın.
+
+Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük formlara 413 döner. Çalışan bir örnek için: `python3 araçlar/sunucu.py örnekler/form.kip`.
+
+Çatıda henüz CSRF koruması yok. Giriş yapılan ya da önemli bir şeyi değiştiren formlarda kullanmayın.
 
 ### Ara katman
 
@@ -103,15 +141,16 @@ x86-64 Linux'ta uygulamayı tek dosyaya derleyebilirsiniz. Çıkan program bir C
 kip compile -o uygulamam uygulamam.kip
 ```
 
+Şablon dosyaları programın içine girmez. Programı başka bir yere taşırsanız `sayfalar/` klasörünü de taşıyın ve programı o klasörün yanında çalıştırın.
+
 ## Nasıl çalışıyor
 
-Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istekte programı bir kez çalıştırır. İsteğin yöntemi, yolu ve sorgusu ortam değişkenlerinden okunur, programın standart çıktıya yazdığı metin yanıt olur.
+Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istekte programı bir kez çalıştırır. İsteğin yöntemi, yolu ve sorgusu ortam değişkenlerinden, form standart girdiden okunur. Programın standart çıktıya yazdığı metin yanıt olur.
 
 ## Sırada ne var
 
-1. HTML üretimi, otomatik kaçışlama ve form çözme
-2. Örnek uygulama olarak bir ziyaretçi defteri
-3. Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
+1. Örnek uygulama olarak bir ziyaretçi defteri
+2. Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
 
@@ -119,7 +158,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware and plain-text responses work; HTML and forms do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, and forms work; cookies, sessions and file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`. The documentation is in Turkish.
 
 ## Lisans
 

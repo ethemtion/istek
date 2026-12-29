@@ -1,0 +1,100 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+istek/yolu yükle.
+
+(*
+Sayfaya olduğu gibi konacak HTML. İçine ziyaretçiden gelen metni koymayın, o metin kod olarak çalışabilir.
+Örnek kullanım: ("<b>Yeni</b>"yle ham-html)
+*)
+Bir html ya bir dizgeyle ham-html olabilir.
+
+Bir şablon-değeri ya bir dizgeden bir html'le istek-yerleşim olabilir.
+
+(bu karakterin) (istek-kaçış dizgesi),
+  bu,
+  '<''se, "&lt;";
+  '>''se, "&gt;";
+  '&''se, "&amp;";
+  '"''se, "&quot;";
+  '\'''se, "&#39;";
+  değilse, bunun dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-kaçışlı dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışın) (birikimle (harfin istek-kaçışının) birleşiminden) istek-kaçışlısıdır.
+
+(bu html'in) (istek-kaynak dizgesi),
+  bu metinle ham-html'se, metindir.
+
+(bu html listesinin) (birikim dizgesinden) (istek-toplu-kaynak dizgesi),
+  bu boşsa,
+    birikim;
+  ilkin devama ekiyse,
+    devamın (birikimle (ilkin istek-kaynağının) birleşiminden) istek-toplu-kaynağıdır.
+
+(*
+Şablondaki {ad} yerine metin koyar. Metin kaçışlanır, yani içindeki HTML kod olarak çalışmaz.
+Örnek kullanım: ("isim"den "Ada"yla değer)
+*)
+(bu dizgeden) (şu dizgeyle) (değer şablon-değeri),
+  bundan ((şunun ""den istek-kaçışlısıyla) ham-html'le) istek-yerleşimdir.
+
+(*
+Şablondaki {ad} yerine hazır HTML koyar.
+Örnek kullanım: ("içerik"ten ("<b>{isim}</b>"nin ["isim"den "Ada"yla değer]'le dolgusuyla) değer)
+*)
+(bu dizgeden) (şu html'le) (değer şablon-değeri), bundan şunla istek-yerleşimdir.
+
+(*
+Şablondaki {ad} yerine HTML listesini sırayla koyar.
+Örnek kullanım: ("satırlar"dan ["<li>{no}</li>"nin ["no"dan "1"le değer]'le dolgusu]'yla değer)
+*)
+(bu dizgeden) (şu html listesiyle) (değer şablon-değeri),
+  bundan ((şunun ""den istek-toplu-kaynağıyla) ham-html'le) istek-yerleşimdir.
+
+(bu şablon-değeri listesinde) (işaret dizgesinin) (istek-içerik html'in olasılığı),
+  bu boşsa, yokluk;
+  (addan parçayla istek-yerleşimin) devama ekiyse,
+    (işaretle (["{", ad, "}"]'nin bütününün) eşitliği) doğruysa, parçanın varlığı;
+    değilse, devamda işaretin istek-içeriğidir.
+
+(bu dizgenin) (değerler şablon-değeri listesiyle) (birikim dizgesinden) (istek-dolu dizgesi),
+  (bunun başı) yokluksa, birikim;
+  harfin varlığıysa,
+    (harfle '{'ın eşitliği) doğruysa,
+      ((bunda '}'ın 1'den istek-konumuyla) 1'in toplamına) uç dersek,
+      (değerlerde (bundan uç alışın) istek-içeriği) yokluksa,
+        (bundan 1 bırakışın) değerlerle (birikimle "{"nin birleşiminden) istek-dolusu;
+      parçanın varlığıysa,
+        (bundan uç bırakışın) değerlerle (birikimle (parçanın istek-kaynağının) birleşiminden) istek-dolusu;
+    değilse,
+      (bundan 1 bırakışın) değerlerle (birikimle (harfin dizge-halinin) birleşiminden) istek-dolusudur.
+
+(*
+Metindeki {ad} yerlerini değerlerle doldurur. Değeri verilmeyen {ad} olduğu gibi kalır.
+Örnek kullanım: ("<h1>Selam {isim}</h1>"in ["isim"den "Ada"yla değer]'le dolgusu)
+*)
+(bu dizgenin) (değerler şablon-değeri listesiyle) (dolgu html'i),
+  (bunun değerlerle ""den istek-dolusuyla) ham-html'dir.
+
+(*
+HTML'i sayfa olarak yanıtlar.
+Örnek kullanım: (("<h1>Selam</h1>"la ham-html'in) sayfası)
+*)
+(bu html'in) (sayfa yanıtı),
+  "200 OK"yle ["Content-Type"tan "text/html; charset=utf-8"le başlık-satırı]'ndan (bunun
+    istek-kaynağına) cevaptır.
+
+(*
+Şablon dosyasını okur, {ad} yerlerini değerlerle doldurur ve sayfa olarak yanıtlar. Dosya, uygulamanın klasöründen başlayıp üst klasörlere doğru aranır.
+Örnek kullanım: "sayfalar/selam.html"i ["isim"den "Ada"yla değer]'le göstermek
+*)
+(dosya dizgesini) (değerler şablon-değeri listesiyle) (göstermek yanıtı),
+  içerik için dosyadan okuyup,
+  içerik yokluksa,
+    "500 Internal Server Error"la ["Content-Type"tan "text/plain; charset=utf-8"le
+      başlık-satırı]'ndan (["Şablon bulunamadı: ", dosya]'nın bütününe) cevap;
+  metnin varlığıysa,
+    (metnin değerlerle dolgusunun) sayfasıdır.

@@ -1,0 +1,14 @@
+isteği yükle.
+
+(bu dizgenin) (selam html'i),
+  (bunun boşluğu) doğruysa, "<p>Adını yazıp gönder.</p>"yle ham-html;
+  değilse, "<p>Merhaba <b>{ad}</b>!</p>"nin ["ad"dan bunla değer]'le dolgusudur.
+
+(bu isteği) (tanışmak yanıtı),
+  (bunun "ad" alanına) gelen dersek,
+  "sayfalar/form.html"i ["ad"dan gelenle değer, "selam"dan (gelenin selamıyla) değer]'le
+    göstermektir.
+
+rotalar, ["/"dan tanışmakla eşleme]'dir.
+
+rotaları sun.

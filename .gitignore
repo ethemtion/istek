@@ -1,4 +1,6 @@
 /derleme/
+*.iz
+*.iz.lock
 /uygulamam
 /uygulamam.kip
 *.exe

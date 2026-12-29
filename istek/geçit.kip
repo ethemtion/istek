@@ -6,12 +6,29 @@ istek/rotayı yükle.
   bulunan yokluksa, "";
   değerin varlığıysa, değerdir.
 
-(istek-okumak isteği),
+(bu tam-sayının olasılığının) (istek-uzunluk tam-sayısı),
+  bu yokluksa, 0;
+  sınanan'ın varlığıysa, sınanandır.
+
+Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabilir.
+
+(istek-gövde-okumak istek-gövdesi),
+  tür için "CONTENT_TYPE"ı istek-çevreden-okuyup,
+  uzunluk için "CONTENT_LENGTH"i istek-çevreden-okuyup,
+  ((türden 33 alışla) "application/x-www-form-urlencoded"ın eşitliği) doğruysa,
+    (((uzunluğun tam-sayı-halinin) istek-uzunluğunun) 100000'den büyüklüğü) doğruysa, istek-aşırılık;
+    değilse,
+      gövde için okuyup,
+      gövdeyle istek-okunan;
+  değilse,
+    ""yle istek-okunandır.
+
+(bu dizgeyi) (istek-okumak isteği),
   biçim için "REQUEST_METHOD"u istek-çevreden-okuyup,
   adres için "PATH_INFO"yu istek-çevreden-okuyup,
   arama için "QUERY_STRING"i istek-çevreden-okuyup,
-  (adresin boşluğu) doğruysa, biçimle "/"ye aramadan boşla geliş;
-  değilse, biçimle adrese aramadan boşla geliştir.
+  (adresin boşluğu) doğruysa, bunu biçimle "/"ye aramadan boşla getiriş;
+  değilse, bunu biçimle adrese aramadan boşla getiriştir.
 
 (bu karakterin) (istek-satır-sonu doğruluğu),
   (bunla '\n'in eşitliğiyle) (bunla '\r'nin eşitliğinin) birleşimidir.
@@ -38,12 +55,18 @@ istek/rotayı yükle.
   ""yi yazıp,
   gövdeyi yazmaktır.
 
+istek-çok-büyük,
+  "413 Content Too Large"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan
+    "Gönderilen form çok büyük."e cevaptır.
+
 (*
-Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sunucusuna yazar.
+Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sunucusuna yazar. 100.000 bayttan büyük formlar okunmaz, 413 döner.
 Örnek kullanım: rotaları sunmak
 *)
 (bu rota listesini) sunmak,
-  gelen için istek-okuyup,
+  gövde için istek-gövde-okuyup,
+  gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
+  metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için bunu gelene dağıtıp,
   sonucu istek-göndermektir.
 
@@ -52,6 +75,8 @@ Gelen isteği tek bir işleyiciye verir ve yanıtını web sunucusuna yazar. Bü
 Örnek kullanım: karşılamayla sunmak
 *)
 (isteği (işlemek yanıtıyla)) sunmak,
-  gelen için istek-okuyup,
+  gövde için istek-gövde-okuyup,
+  gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
+  metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için geleni işleyip,
   sonucu istek-göndermektir.

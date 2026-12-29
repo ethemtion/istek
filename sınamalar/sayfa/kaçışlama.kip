@@ -1,0 +1,8 @@
+isteği yükle.
+
+(bu html'i) göstermek,
+  (bunun sayfası) durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
+
+("<p title=\"{ad}\">{ad}</p>"nin ["ad"dan "<script>alert('1')</script> & \"Ada\""yla değer]'le
+  dolgusunu) göster.
+("{ad}"ın ["ad"dan "{başka} &amp;"yla değer, "başka"dan "SIZDI"yla değer]'le dolgusunu) göster.

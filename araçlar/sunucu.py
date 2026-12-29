@@ -22,6 +22,17 @@ def calistirma_komutu(uygulama):
     return [str(uygulama)]
 
 
+def catiyi_onbellege_al():
+    """Kip'in her istekte çatıyı baştan çözümlemesini önler, sayfalar hızlanır.
+
+    Sonuç istek.iz dosyasına yazılır. Çatı değişince Kip onu kendiliğinden yok sayar.
+    """
+    subprocess.run(
+        ["kip", "-I", str(ISTEK_KLASORU), "--build", str(ISTEK_KLASORU / "istek.kip")],
+        stdout=subprocess.DEVNULL,
+    )
+
+
 def cgi_ortami(istek):
     yol, _, sorgu = istek.path.partition("?")
     ortam = {
@@ -94,6 +105,8 @@ def main():
             "Başka bir sunucu açıksa onu kapatın ya da sona başka bir kapı yazın, örneğin 8081."
         )
     sunucu.komut = calistirma_komutu(uygulama)
+    if uygulama.suffix == ".kip":
+        catiyi_onbellege_al()
     print(f"http://127.0.0.1:{sunucu.server_port} adresinde çalışıyor, durdurmak için Ctrl+C", flush=True)
     try:
         sunucu.serve_forever()
