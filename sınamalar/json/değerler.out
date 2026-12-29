@@ -1,0 +1,17 @@
+"Ada \"alıntı\" \\ \u003C/script>\n\u000D\u0009 Çağrı 👋"
+""
+-36
+3.5
+false
+[{"sayı":1,"kare":1},{"sayı":2,"kare":4},{"sayı":3,"kare":9}]
+[]
+{}
+{}
+Status: 200 OK
+Content-Type: application/json
+
+["Ada",1,true]
+Status: 200 OK
+Content-Type: application/json
+
+{"ad \"lı\"":"x","iç":{"üye":true},"telefon":"0555","faks":null}

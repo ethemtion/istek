@@ -3,3 +3,5 @@ Listedeki metinleri sırayla tek metinde birleştirir.
 Örnek kullanım: (["Zar: ", 3'ün dizge-hali, " geldi"]'nin bütünü)
 *)
 (bu dizge listesinin) (bütün dizgesi), bunun birleşimle ""den soldan-katlanışıdır.
+
+(bu tam-sayının) (istek-hane dizgesi), ("0123456789ABCDEF"den bunun bırakışından) 1 alıştır.

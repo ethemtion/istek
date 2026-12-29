@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, sayfalama, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, sayfalama, JSON, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -54,36 +54,21 @@ Uygulamanızda kullanabilecekleriniz:
 |---|---|
 | `"/yol"dan işleyiciyle eşleme` | Bir yolu bir işleyiciye bağlar |
 | `"/selam/{isim}"den işleyiciyle eşleme` | `{isim}` yerine gelen her metne uyar |
-| `isteğin "isim" parametresi` | `{isim}` yerine gelen metin |
 | `"POST /yol"dan işleyiciyle eşleme` | Yalnızca POST kabul eder, öbür yöntemlere 405 döner |
 | `rotaları sun` | Gelen isteği, yolu uyan ilk rotaya verir |
 | `işleyiciyle sun` | Gelen isteği tek bir işleyiciye verir, ara katmanla sarılmış uygulama böyle sunulur |
 | `rotaları isteğe dağıtmak` | Yolu uyan rotanın yanıtını döndürür, uyan yoksa 404 ya da 405 |
+| `isteğin "isim" parametresi` | `{isim}` yerine gelen metin |
+| `isteğin "ad" alanı` | Formdan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. İkisinde de yoksa boş |
 | `isteğin yolu`, `isteğin yöntemi`, `isteğin sorgusu` | İsteğin parçaları |
 | `"metin"in düz-yanıtı` | 200 ile düz metin döner |
-| `isteğin "ad" alanı` | Formdan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. İkisinde de yoksa boş |
-| `isteğin kurallarla uyarıları` | Kurallara uymayan alanların uyarıları, sorun yoksa boş liste |
-| `uyarıların "ad" iletisi`, `uyarıların dökümü` | Bir alanın uyarısı, bütün uyarıların HTML listesi |
-| `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
-| `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
-| `isteğin 57'den 20'yle dilimi` | 57 öğelik listenin gösterilecek sayfası, sayfada 20 öğe |
-| `listenin dilimle kesiti`, `dilimin bağlantıları` | Listenin o sayfaya düşen parçası, önceki ve sonraki sayfanın bağlantıları |
-| `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
-| `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
-| `isteğin "tema" çerezi` | Tarayıcının gönderdiği çerez, yoksa boş |
-| `yanıtın "tema"dan "koyu"yla 2592000'e çerezlisi` | Yanıta 2592000 saniye (30 gün) saklanan bir çerez ekler |
-| `yanıtın "tema"dan "koyu"yla çerezlisi` | Yanıta, tarayıcı kapanınca silinen bir çerez ekler |
-| `yanıtın "tema"dan çerez-silinmişi` | Tarayıcıdaki çerezi siler |
-| `isteğin "kullanıcı" oturumu` | Ziyaretçinin oturumunda saklanan bilgi, yoksa boş |
-| `yanıtın "sepet"ten "3"le oturumlusu` | Oturuma bir bilgi yazar, boş metin yazmak bilgiyi siler |
-| `yanıtın "kullanıcı"dan "Ada"yla oturum-açılmışı` | Giriş yapınca kullanılır: bilgiyi yazar, oturumun numarasını değiştirir |
-| `yanıtın oturum-silinmişi` | Çıkış yapınca kullanılır: oturumu siler |
-| `(uygulamakla form-korumakla) sun` | Başka sitelerden gönderilen formları 403 ile reddeder |
-| `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
 | `yanıtın "404 Not Found"la durumlusu` | Yanıtın durumunu değiştirir |
 | `yanıtın "Cache-Control"den "no-store"la başlıklısı` | Yanıta başlık ekler, aynı adda başlık varsa yerine geçer |
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Yanıtı baştan kendiniz kurarsınız |
+| `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
+
+Öbür özelliklerin yazımı kendi bölümünde: [HTML ve form](#html-ve-form), [form doğrulama](#form-doğrulama), [sayfalama](#sayfalama), [JSON](#json), [çerez](#çerez), [oturum](#oturum), [başka siteden gelen formlar](#başka-siteden-gelen-formlar) ve [ara katman](#ara-katman).
 
 ### HTML ve form
 
@@ -109,6 +94,13 @@ rotalar, ["/"dan karşılamakla eşleme]'dir.
 
 rotaları sun.
 ```
+
+| Yazım | Ne yapar |
+|---|---|
+| `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
+| `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
+| `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
+| `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
 
 `değer` ile verilen metin kaçışlanır: ziyaretçi `<script>` yazarsa kod olarak çalışmaz, yazı olarak görünür. Kaçışlama, metnin etiketlerin arasında ya da tırnak içindeki bir özellikte durduğunu varsayar. `<script>` ve `<style>` içine ya da `href` gibi adres bekleyen bir özelliğe ziyaretçiden gelen metni koymayın.
 
@@ -139,6 +131,11 @@ rotaları sun.
 ```
 
 `/?ad=A&yaş=5` adresi iki uyarı gösterir: "Ad 2 ile 50 karakter arasında olmalı." ve "Yaş 18 ile 120 arasında bir sayı olmalı."
+
+| Yazım | Ne yapar |
+|---|---|
+| `isteğin kurallarla uyarıları` | Kurallara uymayan alanların uyarıları, sorun yoksa boş liste |
+| `uyarıların "ad" iletisi`, `uyarıların dökümü` | Bir alanın uyarısı, bütün uyarıların HTML listesi |
 
 | Kural | Alan ne olmalı |
 |---|---|
@@ -173,9 +170,47 @@ isteği yükle.
 ["/"dan listeyle eşleme]'yi sun.
 ```
 
+| Yazım | Ne yapar |
+|---|---|
+| `isteğin 57'den 20'yle dilimi` | 57 öğelik listenin gösterilecek sayfası, sayfada 20 öğe |
+| `listenin dilimle kesiti`, `dilimin bağlantıları` | Listenin o sayfaya düşen parçası, önceki ve sonraki sayfanın bağlantıları |
+
 Numara yoksa ilk sayfa, fazla büyükse son sayfa gelir. Bağlantılar adresteki öbür alanları korur, `?ara=çay` kaybolmaz.
 
 Liste bir dosyadan ya da başka bir yerden okunuyorsa hepsini okumanız gerekmez: `dilimin baş-sırası` ve `dilimin son-sırası` hangi öğelerin gerektiğini söyler. [örnekler/defter.kip](örnekler/defter.kip) böyle çalışır.
+
+### JSON
+
+Sayfadaki JavaScript'e ya da başka bir programa veri döndürmek için:
+
+```
+isteği yükle.
+
+(bu isteğin) (kişi yanıtı),
+  (["ad"dan "Ada"yla json-alan, "yaş"tan 36'yla json-alan]'ın json-yanıtı).
+
+rotalar, ["/kişi"den kişiyle eşleme]'dir.
+
+rotaları sun.
+```
+
+`/kişi` adresi `{"ad":"Ada","yaş":36}` döndürür.
+
+| Yazım | Ne yapar |
+|---|---|
+| `"ad"dan "Ada"yla json-alan` | Nesnenin bir alanı: metin, tam sayı, doğruluk ya da hazır JSON alır |
+| `alanların json-yanıtı` | Alanları 200 ile JSON nesnesi olarak döner |
+| `"Ada"nın json-hali` | Metnin, sayının ya da doğruluğun JSON karşılığı |
+| `alanların json-nesnesi`, `uyarıların json-nesnesi` | Alanlardan ya da form uyarılarından bir JSON nesnesi |
+| `verilerin json-listesi` | JSON değerlerinden bir liste |
+| `verinin json-yanıtı` | Hazır JSON'u 200 ile döner |
+
+- **İç içe nesne:** `"adres"ten (["il"den "İzmir"le json-alan]'ın json-nesnesiyle) json-alan`.
+- **Liste:** Her öğeyi JSON'a çeviren bir fonksiyon yazıp `eşlem` ile listeye uygulayın: `((kişilerin kişi-bilgisiyle eşleminin) json-listesi)`.
+- **Olmayabilen değer:** `json-verinin olasılığı` da çevrilir, `yokluk` ise `null` olur.
+- **JSON gönderen istekler okunmaz.** JavaScript'ten form biçiminde gönderin, `alan` ile okunur: `fetch("/kayıt", { method: "POST", body: new URLSearchParams({ ad: "Ada" }) })`.
+
+Sayfa yenilenmeden toplama yapan bir örnek: `python3 araçlar/sunucu.py örnekler/hesap.kip`.
 
 ### Çerez
 
@@ -195,6 +230,13 @@ rotaları sun.
 ```
 
 `/seç?tema=koyu` adresini açınca ana sayfa artık "Tema: koyu" der. Çalışan bir örnek: `python3 araçlar/sunucu.py örnekler/tema.kip`.
+
+| Yazım | Ne yapar |
+|---|---|
+| `isteğin "tema" çerezi` | Tarayıcının gönderdiği çerez, yoksa boş |
+| `yanıtın "tema"dan "koyu"yla 2592000'e çerezlisi` | Yanıta 2592000 saniye (30 gün) saklanan bir çerez ekler |
+| `yanıtın "tema"dan "koyu"yla çerezlisi` | Yanıta, tarayıcı kapanınca silinen bir çerez ekler |
+| `yanıtın "tema"dan çerez-silinmişi` | Tarayıcıdaki çerezi siler |
 
 - **Güvenmeyin:** Ziyaretçi çerezi görebilir ve değiştirebilir. "Yönetici mi" gibi bir bilgiyi çereze değil [oturuma](#oturum) koyun.
 - **Kendiliğinden gelen ayarlar:** `Path=/`, `HttpOnly` (sayfadaki JavaScript okuyamaz) ve `SameSite=Lax`. Web sunucusu `HTTPS=on` bildirirse `Secure` de eklenir. HTTPS'i öndeki başka bir sunucu karşılıyorsa bu bildirim gelmeyebilir.
@@ -222,6 +264,13 @@ rotalar,
 
 rotaları sun.
 ```
+
+| Yazım | Ne yapar |
+|---|---|
+| `isteğin "kullanıcı" oturumu` | Ziyaretçinin oturumunda saklanan bilgi, yoksa boş |
+| `yanıtın "sepet"ten "3"le oturumlusu` | Oturuma bir bilgi yazar, boş metin yazmak bilgiyi siler |
+| `yanıtın "kullanıcı"dan "Ada"yla oturum-açılmışı` | Giriş yapınca kullanılır: bilgiyi yazar, oturumun numarasını değiştirir |
+| `yanıtın oturum-silinmişi` | Çıkış yapınca kullanılır: oturumu siler |
 
 Her oturum bir dosyadır. Dosyalar uygulamanın yanındaki `oturumlar/` klasöründe durur, bu klasörü siz oluşturun. Klasör yoksa oturuma yazan sayfa 500 döner. Başka bir klasör için `OTURUM_KLASORU` ortam değişkenine tam yolu yazın, derlenmiş programda bu gereklidir.
 
@@ -285,11 +334,14 @@ Bütün uygulama da sarılabilir. Katman o zaman hiçbir rotaya uymayan istekler
 
 İki katman `((uygulamakla içtekiyle) dıştakiyle) sun` biçiminde iç içe geçer, dıştaki önce çalışır.
 
-Katman adında `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. Kip şimdilik `denetlemek`, `hazırlamak` gibi türemiş fiilleri fonksiyon olarak verirken tanımıyor.
+### Ad seçerken
 
-Aynı kökten türeyen adları da birlikte kullanmayın. Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
+Kip bazı adları şimdilik karıştırıyor:
 
-Bu, standart fonksiyonlar için de geçerli. Kendi listenize `öğeler`, `kelimeler`, `uzunluklar`, `toplamlar`, `birleşimler` ya da `yöntemler` adını verirseniz çatının kullandığı `öğe`, `kelimeler` gibi fonksiyonlar bozulur. `kip check` bunu göstermez, sayfa "Burada bir işlev bekleniyordu" hatası verir.
+- **Ara katman ve işleyici:** `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. `denetlemek`, `hazırlamak` gibi türemiş fiilleri Kip fonksiyon olarak verirken tanımıyor.
+- **Aynı kök:** Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
+- **Aynı ad, iki liste tipi:** Bir adı hem `html listesi` hem `dizge listesi` için tanımlamayın. Liste boşken Kip tipine bakmaz, en son tanımlananı çalıştırır.
+- **Standart fonksiyonların çoğulu:** Kendi listenize `öğeler`, `kelimeler`, `uzunluklar`, `toplamlar`, `birleşimler` ya da `yöntemler` adını verirseniz çatının kullandığı `öğe`, `kelimeler` gibi fonksiyonlar bozulur. `kip check` bunu göstermez, sayfa "Burada bir işlev bekleniyordu" hatası verir.
 
 ### Web sunucusunda çalıştırmak
 
@@ -324,7 +376,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- JSON yanıtı
+- JSON gönderen istekleri okumak
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
@@ -333,7 +385,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, pagination, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, pagination, JSON responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

@@ -3,6 +3,7 @@ istek/çekirdeği yükle.
 istek/yolu yükle.
 istek/formu yükle.
 istek/sayfayı yükle.
+istek/json'u yükle.
 
 Bir istek-ölçüt ya istek-doluluk ya bir tam-sayıdan bir tam-sayıya istek-boy ya bir tam-sayıdan bir
   tam-sayıya istek-erim ya istek-mektupluk ya bir dizge listesinden istek-seçenek ya bir dizgeyle
@@ -196,3 +197,17 @@ Bütün uyarıları bir HTML listesi yapar. Uyarı yoksa boş gelir.
 (bu uyarı listesinin) (döküm html'i),
   bu boşsa, ""yle ham-html;
   değilse, "<ul>{satırlar}</ul>"nin ["satırlar"dan (bunun istek-satırlarıyla) değer]'le dolgusudur.
+
+(bu uyarı listesinin) (istek-uyarı-alanları json-alan listesi),
+  bu boşsa,
+    boş;
+  (addan metinle istek-uyarının) devama ekiyse,
+    (addan metinle json-alanın) (devamın istek-uyarı-alanlarına) ekidir.
+
+(*
+Uyarıların JSON nesnesi: her alanın adı ve uyarısı.
+Örnek kullanım: ((("GET"le "/"ye ""den boşla gelişin) ["ad"ın zorunluluğu]'yla uyarılarının) json-nesnesi)
+*)
+(bu uyarı listesinin) (json-nesne json-verisi),
+  (["{", (bunun istek-uyarı-alanlarının) ""den istek-json-gövdesi, "}"]'nin bütünüyle)
+    istek-ham-json'dur.

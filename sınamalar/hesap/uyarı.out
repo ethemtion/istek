@@ -1,0 +1,4 @@
+Status: 422 Unprocessable Content
+Content-Type: application/json
+
+{"uyarılar":{"a":"A boş bırakılamaz.","b":"B -1000000 ile 1000000 arasında bir sayı olmalı."}}

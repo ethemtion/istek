@@ -1,0 +1,128 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+
+Bir json-veri ya bir dizgeyle istek-ham-json olabilir.
+
+Bir json-alan ya bir dizgeden bir json-veriyle istek-üye olabilir.
+
+(bu karakterin) (istek-json-harfi dizgesi),
+  bu,
+  '"''se, "\\\"";
+  '\\''se, "\\\\";
+  '\n''se, "\\n";
+  '<''se, "\\u003C";
+  değilse,
+    ((bunun tam-sayı-halinin) 32'den küçüklüğü) doğruysa,
+      ["\\u00", ((bunun tam-sayı-halinin) 16'ya bölümünün) istek-hanesi, ((bunun tam-sayı-halinin) 16'yla kalanının) istek-hanesi]'nin bütünü;
+    değilse,
+      bunun dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-json-kaçışlı dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışın) (birikimle (harfin istek-json-harfinin) birleşiminden)
+      istek-json-kaçışlısıdır.
+
+(bu json-verinin) (istek-json-metni dizgesi),
+  bu metinle istek-ham-json'sa, metindir.
+
+(*
+Metnin JSON karşılığı.
+Örnek kullanım: ("Ada"nın json-hali)
+*)
+(bu dizgenin) (json-hal json-verisi),
+  (["\"", bunun ""den istek-json-kaçışlısı, "\""]'nin bütünüyle) istek-ham-json'dur.
+
+(*
+Tam sayının JSON karşılığı.
+Örnek kullanım: (36'nın json-hali)
+*)
+(bu tam-sayının) (json-hal json-verisi), (bunun dizge-haliyle) istek-ham-json'dur.
+
+(*
+Ondalık sayının JSON karşılığı.
+Örnek kullanım: (3.5'in json-hali)
+*)
+(bu ondalık-sayının) (json-hal json-verisi), (bunun dizge-haliyle) istek-ham-json'dur.
+
+(*
+Doğruluğun JSON karşılığı: true ya da false.
+Örnek kullanım: (doğrunun json-hali)
+*)
+(bu doğruluğun) (json-hal json-verisi),
+  bu doğruysa, "true"yla istek-ham-json;
+  yanlışsa, "false"la istek-ham-json'dur.
+
+(bu json-veri listesinin) (ayraç dizgesinden) (istek-json-sıra dizgesi),
+  bu boşsa,
+    "";
+  ilkin devama ekiyse,
+    [ayraç, ilkin istek-json-metni, devamın ","den istek-json-sırası]'nin bütünüdür.
+
+(bu json-alan listesinin) (ayraç dizgesinden) (istek-json-gövde dizgesi),
+  bu boşsa,
+    "";
+  (addan içerikle istek-üyenin) devama ekiyse,
+    [ayraç, (adın json-halinin) istek-json-metni, ":", içeriğin istek-json-metni, devamın ","den
+      istek-json-gövdesi]'nin bütünüdür.
+
+(*
+JSON listesi, köşeli parantez içinde.
+Örnek kullanım: ([1'in json-hali, "iki"nin json-hali]'nin json-listesi)
+*)
+(bu json-veri listesinin) (json-liste json-verisi),
+  (["[", bunun ""den istek-json-sırası, "]"]'nin bütünüyle) istek-ham-json'dur.
+
+(*
+Alanlardan oluşan bir JSON nesnesi.
+Örnek kullanım: (["ad"dan "Ada"yla json-alan, "yaş"tan 36'yla json-alan]'ın json-nesnesi)
+*)
+(bu json-alan listesinin) (json-nesne json-verisi),
+  (["{", bunun ""den istek-json-gövdesi, "}"]'nin bütünüyle) istek-ham-json'dur.
+
+(*
+Olmayabilen bir değerin JSON karşılığı: değer yoksa null.
+Örnek kullanım: ((3'ün json-halinin) varlığının json-hali)
+*)
+(bu json-verinin olasılığının) (json-hal json-verisi),
+  bu yokluksa, "null"la istek-ham-json;
+  içeriğin varlığıysa, içeriktir.
+
+(*
+JSON nesnesinin metin taşıyan alanı.
+Örnek kullanım: ("ad"dan "Ada"yla json-alan)
+*)
+(bu dizgeden) (şu dizgeyle) (json-alan json-alanı), bundan (şunun json-haliyle) istek-üyedir.
+
+(*
+JSON nesnesinin tam sayı taşıyan alanı.
+Örnek kullanım: ("yaş"tan 36'yla json-alan)
+*)
+(bu dizgeden) (şu tam-sayıyla) (json-alan json-alanı), bundan (şunun json-haliyle) istek-üyedir.
+
+(*
+JSON nesnesinin doğru ya da yanlış taşıyan alanı.
+Örnek kullanım: ("üye"den doğruyla json-alan)
+*)
+(bu dizgeden) (şu doğrulukla) (json-alan json-alanı), bundan (şunun json-haliyle) istek-üyedir.
+
+(*
+JSON nesnesinin liste, nesne ya da hazır bir JSON taşıyan alanı.
+Örnek kullanım: ("notlar"dan ([5'in json-hali, 4'ün json-hali]'nin json-listesiyle) json-alan)
+*)
+(bu dizgeden) (şu json-veriyle) (json-alan json-alanı), bundan şunla istek-üyedir.
+
+(*
+JSON verisini yanıtlar.
+Örnek kullanım: (([1'in json-hali, 2'nin json-hali]'nin json-listesinin) json-yanıtı)
+*)
+(bu json-verinin) (json-yanıt yanıtı),
+  "200 OK"yle ["Content-Type"tan "application/json"la başlık-satırı]'ndan (bunun istek-json-metnine)
+    cevaptır.
+
+(*
+Alanları bir JSON nesnesi olarak yanıtlar.
+Örnek kullanım: (["ad"dan "Ada"yla json-alan, "yaş"tan 36'yla json-alan]'ın json-yanıtı)
+*)
+(bu json-alan listesinin) (json-yanıt yanıtı), (bunun json-nesnesinin) json-yanıtıdır.

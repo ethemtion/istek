@@ -1,0 +1,22 @@
+isteği yükle.
+
+kurallar,
+  ["a"nın zorunluluğu, "a"nın -1000000'dan 1000000'a sayı-sınırı, "b"nin zorunluluğu, "b"nin
+    -1000000'dan 1000000'a sayı-sınırı]'dır.
+
+(bu dizgenin) (sayılık tam-sayısı),
+  (bunun tam-sayı-hali) yokluksa, 0;
+  sayı'nın varlığıysa, sayı'dır.
+
+(bu isteğin) (sonuç yanıtı),
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  sorunlar boşsa,
+    (["toplam"dan (((bunun "a" alanının) sayılığıyla) ((bunun "b" alanının) sayılığının) toplamıyla)
+      json-alan]'ın json-yanıtı);
+  değilse,
+    ((["uyarılar"dan (sorunların json-nesnesiyle) json-alan]'ın json-yanıtının)
+      "422 Unprocessable Content"le durumlusu).
+
+(bu isteği) (açmak yanıtı), "sayfalar/hesap.html"i boşla göstermektir.
+
+["/"dan açmakla eşleme, "/toplam"dan sonuçla eşleme]'yi sun.

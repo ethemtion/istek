@@ -1,8 +1,6 @@
 istek/metni yükle.
 istek/formu yükle.
 
-(bu tam-sayının) (istek-hane dizgesi), ("0123456789ABCDEF"den bunun bırakışından) 1 alıştır.
-
 (bu tam-sayının) (istek-çift dizgesi),
   ["%", (bunun 16'ya bölümünün) istek-hanesi, (bunun 16'yla kalanının) istek-hanesi]'nin bütünüdür.
 
