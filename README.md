@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları ve formlar çalışıyor. Çerez, oturum ve dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar ve çerezler çalışıyor. Oturum ve dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -66,6 +66,10 @@ Uygulamanızda kullanabilecekleriniz:
 | `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
 | `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
 | `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
+| `isteğin "tema" çerezi` | Tarayıcının gönderdiği çerez, yoksa boş |
+| `yanıtın "tema"dan "koyu"yla 2592000'e çerezlisi` | Yanıta 2592000 saniye (30 gün) saklanan bir çerez ekler |
+| `yanıtın "tema"dan "koyu"yla çerezlisi` | Yanıta, tarayıcı kapanınca silinen bir çerez ekler |
+| `yanıtın "tema"dan çerez-silinmişi` | Tarayıcıdaki çerezi siler |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Durumu ve başlıkları kendiniz seçersiniz |
@@ -102,6 +106,30 @@ Metnin kaçışlanmadan konması gerekiyorsa `"<b>Yeni</b>"yle ham-html` yazıl�
 Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük formlara 413 döner. Çalışan bir örnek için: `python3 araçlar/sunucu.py örnekler/form.kip`.
 
 Çatıda henüz CSRF koruması yok. Giriş yapılan ya da önemli bir şeyi değiştiren formlarda kullanmayın.
+
+### Çerez
+
+Çerez, döndürdüğünüz yanıta eklenir ve sonraki isteklerde geri gelir:
+
+```
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı), (["Tema: ", bunun "tema" çerezi]'nin bütününün) düz-yanıtıdır.
+
+(bu isteğin) (seçim yanıtı),
+  ("/"ye yönlendirmenin) "tema"dan (bunun "tema" alanıyla) 2592000'e çerezlisidir.
+
+rotalar, ["/"dan karşılamayla eşleme, "/seç"ten seçimle eşleme]'dir.
+
+rotaları sun.
+```
+
+`/seç?tema=koyu` adresini açınca ana sayfa artık "Tema: koyu" der. Çalışan bir örnek: `python3 araçlar/sunucu.py örnekler/tema.kip`.
+
+- **Güvenmeyin:** Ziyaretçi çerezi görebilir ve değiştirebilir. "Yönetici mi" gibi bir bilgiyi çereze koymayın.
+- **Kendiliğinden gelen ayarlar:** `Path=/`, `HttpOnly` (sayfadaki JavaScript okuyamaz) ve `SameSite=Lax`. Web sunucusu `HTTPS=on` bildirirse `Secure` de eklenir. HTTPS'i öndeki başka bir sunucu karşılıyorsa bu bildirim gelmeyebilir.
+- **Başka ayar gerekiyorsa** `Set-Cookie` başlığını `cevap` ile kendiniz yazın.
+- **Sınır:** Tarayıcılar 4 KB'tan büyük çerezi saklamaz.
 
 ### Örnek uygulama: ziyaretçi defteri
 
@@ -149,6 +177,8 @@ Bütün uygulama da sarılabilir. Katman o zaman hiçbir rotaya uymayan istekler
 
 Katman adında `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. Kip şimdilik `denetlemek`, `hazırlamak` gibi türemiş fiilleri fonksiyon olarak verirken tanımıyor.
 
+Aynı kökten türeyen adları da birlikte kullanmayın. Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
+
 ### Web sunucusunda çalıştırmak
 
 `sunucu.py` yalnızca geliştirme içindir. Gerçek bir web sunucusu için uygulamayı x86-64 Linux'ta tek dosyaya derleyin:
@@ -182,7 +212,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- Çerez, oturum ve CSRF koruması
+- Oturum ve CSRF koruması
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
@@ -191,7 +221,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, and forms work; cookies, sessions and file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms and cookies work; sessions and file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

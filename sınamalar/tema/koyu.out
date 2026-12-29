@@ -1,0 +1,29 @@
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema</title>
+  <style>
+    body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; }
+    .koyu { background: #1c1c1c; color: #eee; }
+    form { display: inline; }
+    button { padding: 0.5rem 1rem; font: inherit; }
+  </style>
+</head>
+<body class="koyu">
+  <h1>Tema: koyu</h1>
+  <p>Seçimin 30 gün hatırlanır.</p>
+  <form method="post">
+    <button name="tema" value="koyu">Koyu</button>
+    <button name="tema" value="açık">Açık</button>
+  </form>
+  <form method="post" action="/unut">
+    <button>Unut</button>
+  </form>
+</body>
+</html>
+

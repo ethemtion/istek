@@ -1,0 +1,7 @@
+Status: 302 Found
+Set-Cookie: eski=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax; Secure
+Set-Cookie: oturum=a%20b; Path=/; HttpOnly; SameSite=Lax; Secure
+Set-Cookie: tema=koyu; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax; Secure
+Location: /
+
+

@@ -1,0 +1,94 @@
+istek/metni yükle.
+istek/formu yükle.
+
+(bu tam-sayının) (istek-hane dizgesi), ("0123456789ABCDEF"den bunun bırakışından) 1 alıştır.
+
+(bu tam-sayının) (istek-çift dizgesi),
+  ["%", (bunun 16'ya bölümünün) istek-hanesi, (bunun 16'yla kalanının) istek-hanesi]'nin bütünüdür.
+
+(bu tam-sayının) (istek-devam-parça dizgesi),
+  ((bunun 64'le kalanıyla) 128'in toplamının) istek-çiftidir.
+
+(bu tam-sayının) (istek-çevrim dizgesi),
+  (bunun 128'den küçüklüğü) doğruysa, bunun istek-çifti;
+  değilse,
+    (bunun 2048'den küçüklüğü) doğruysa,
+      [((bunun 64'e bölümüyle) 192'nin toplamının) istek-çifti, bunun istek-devam-parçası]'nın bütünü;
+    değilse,
+      (bunun 65536'dan küçüklüğü) doğruysa,
+        [((bunun 4096'ya bölümüyle) 224'ün toplamının) istek-çifti, (bunun 64'e bölümünün) istek-devam-parçası,
+          bunun istek-devam-parçası]'nın bütünü;
+      değilse,
+        [((bunun 262144'e bölümüyle) 240'ın toplamının) istek-çifti, (bunun 4096'ya bölümünün) istek-devam-parçası,
+          (bunun 64'e bölümünün) istek-devam-parçası, bunun istek-devam-parçası]'nın bütünüdür.
+
+(bu karakterin) (istek-çerez-harfi dizgesi),
+  (("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"da bunun 0'dan
+    istek-konumuyla) 66'nın eşitliği) doğruysa,
+    (bunun tam-sayı-halinin) istek-çevrimi;
+  değilse,
+    bunun dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-kodlu dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışın) (birikimle (harfin istek-çerez-harfinin) birleşiminden) istek-kodlusudur.
+
+(bu dizgenin) (birikim dizgesinden) (istek-artısız dizgesi),
+  (bunun başı) yokluksa, birikim;
+  harfin varlığıysa,
+    (harfle '+'nın eşitliği) doğruysa, (bundan 1 bırakışın) (birikimle "%2B"nin birleşiminden) istek-artısızı;
+    değilse, (bundan 1 bırakışın) (birikimle (harfin dizge-halinin) birleşiminden) istek-artısızıdır.
+
+(bu dizgenin) (istek-boşluksuz dizgesi),
+  ((bundan 1 alışla) " "ın eşitliği) doğruysa, (bundan 1 bırakışın) istek-boşluksuzu;
+  değilse, budur.
+
+(bu dizgede) (aranan dizgesinin) (istek-çerez-değeri dizgesi),
+  (bunun boşluğu) doğruysa, "";
+  değilse,
+    (bunda ';'nin 0'dan istek-konumuna) son dersek,
+    ((bundan son alışın) istek-boşluksuzuna) çift dersek,
+    (çiftte '='in 0'dan istek-konumuna) orta dersek,
+    ((çiftten orta alışla) arananın eşitliği) doğruysa,
+      (((çiftten (ortayla 1'in toplamı) bırakışın) ""den istek-artısızının) ""den 0'la 0'a istek-çözülmüşü);
+    değilse,
+      (bundan (sonla 1'in toplamı) bırakışta) arananın istek-çerez-değeridir.
+
+(*
+Tarayıcının gönderdiği çerez. O adda bir çerez yoksa boş metin gelir. Ziyaretçi çerezi değiştirebilir, içindekine güvenmeyin.
+Örnek kullanım: (("GET"le "/"ye ""den boşla gelişin) "tema" çerezi)
+*)
+(bu isteğin) (ad dizge) (çerez dizgesi),
+  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa,
+    çerezlerde (adın ""den istek-kodlusunun) istek-çerez-değeridir.
+
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (ek-bilgi dizgesinde) (istek-çerez-eklenmiş
+  yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa,
+    ([adın ""den istek-kodlusu, "=", içeriğin ""den istek-kodlusu, ek-bilgi,
+      "; Path=/; HttpOnly; SameSite=Lax"]'ın bütününe) satır dersek,
+    durumla (("Set-Cookie"den satırla başlık-satırının) başlıklara ekinden) gövdeye cevaptır.
+
+(*
+Yanıta, tarayıcı kapanınca silinen bir çerez ekler.
+Örnek kullanım: (("/"ye yönlendirmenin) "tema"dan "koyu"yla çerezlisi)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (çerezli yanıtı),
+  bunun addan içerikle ""de istek-çerez-eklenmişidir.
+
+(*
+Yanıta, verilen saniye kadar saklanan bir çerez ekler.
+Örnek kullanım: (("/"ye yönlendirmenin) "tema"dan "koyu"yla 2592000'e çerezlisi)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (süre tam-sayısına) (çerezli yanıtı),
+  bunun addan içerikle ("; Max-Age="le (sürenin dizge-halinin) birleşiminde)
+    istek-çerez-eklenmişidir.
+
+(*
+Tarayıcıdaki çerezi siler.
+Örnek kullanım: (("/"ye yönlendirmenin) "tema"dan çerez-silinmişi)
+*)
+(bu yanıtın) (ad dizgesinden) (çerez-silinmiş yanıtı),
+  bunun addan ""yle "; Max-Age=0"da istek-çerez-eklenmişidir.

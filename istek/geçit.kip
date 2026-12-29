@@ -27,8 +27,9 @@ Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabili
   biçim için "REQUEST_METHOD"u istek-çevreden-okuyup,
   adres için "PATH_INFO"yu istek-çevreden-okuyup,
   arama için "QUERY_STRING"i istek-çevreden-okuyup,
-  (adresin boşluğu) doğruysa, bunu biçimle "/"ye aramadan boşla getiriş;
-  değilse, bunu biçimle adrese aramadan boşla getiriştir.
+  çerezler için "HTTP_COOKIE"yi istek-çevreden-okuyup,
+  (adresin boşluğu) doğruysa, bunu biçimle "/"ye aramadan boşla çerezlerde istek-toplanış;
+  değilse, bunu biçimle adrese aramadan boşla çerezlerde istek-toplanıştır.
 
 (bu karakterin) (istek-satır-sonu doğruluğu),
   (bunla '\n'in eşitliğiyle) (bunla '\r'nin eşitliğinin) birleşimidir.
@@ -42,16 +43,27 @@ Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabili
     değilse,
       (bundan 1 bırakışın) (birikimle (harfin dizge-halinin) birleşiminden) istek-tek-satırıdır.
 
-(bu başlık listesini) istek-başlıkları-yazmak,
+(bu dizgenin) (güvenlik dizgesiyle) (istek-başlık-eki dizgesi),
+  (bunla "Set-Cookie"nin eşitliği) doğruysa, güvenlik;
+  değilse, "".
+
+(bu başlık listesini) (güvenlik dizgesiyle) istek-başlıkları-yazmak,
   bu boşsa,
     durmak;
   (addan değerle başlık-satırının) devama ekiyse,
-    ([ad, ": ", değerin ""den istek-tek-satırı]'nın bütününü) yazıp,
-    devamı istek-başlıkları-yazmaktır.
+    ([ad, ": ", değerin ""den istek-tek-satırı, adın güvenlikle istek-başlık-eki]'nin bütününü)
+      yazıp,
+    devamı güvenlikle istek-başlıkları-yazmaktır.
+
+(istek-güvenlik-okumak dizgesi),
+  durum için "HTTPS"i istek-çevreden-okuyup,
+  (durumla "on"un eşitliği) doğruysa, "; Secure";
+  değilse, "".
 
 (bu yanıtı) istek-göndermek,
+  güvenlik için istek-güvenlik-okuyup,
   bu durumla başlıklardan gövdeye cevapsa, ("Status: "le durumun birleşimini) yazıp,
-  başlıkları istek-başlıkları-yazıp,
+  başlıkları güvenlikle istek-başlıkları-yazıp,
   ""yi yazıp,
   gövdeyi yazmaktır.
 

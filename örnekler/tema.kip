@@ -1,0 +1,19 @@
+isteği yükle.
+
+(bu isteğin) (seçili-tema dizgesi),
+  ((bunun "tema" çereziyle) "koyu"nun eşitliği) doğruysa, "koyu";
+  değilse, "açık".
+
+(bu isteği) (sayfayı-açmak yanıtı),
+  "sayfalar/tema.html"i ["tema"dan (bunun seçili-temasıyla) değer]'le göstermektir.
+
+(bu isteğin) (seçim yanıtı),
+  ("/"ye yönlendirmenin) "tema"dan (bunun "tema" alanıyla) 2592000'e çerezlisidir.
+
+(bu isteğin) (unutma yanıtı), ("/"ye yönlendirmenin) "tema"dan çerez-silinmişidir.
+
+rotalar,
+  ["GET /"dan sayfayı-açmakla eşleme, "POST /"dan seçimle eşleme, "POST /unut"tan unutmayla
+    eşleme]'dir.
+
+rotaları sun.

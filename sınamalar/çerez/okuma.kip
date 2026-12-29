@@ -1,0 +1,8 @@
+isteği yükle.
+
+(bu isteğin) (döküm yanıtı),
+  (["[", bunun "tema" çerezi, "][", bunun "artı" çerezi, "][", bunun "boş" çerezi, "][", bunun
+    "tırnak" çerezi, "][", bunun "sade" çerezi, "][", bunun "yok" çerezi, "][", bunun "" çerezi,
+    "]"]'nin bütününün) düz-yanıtıdır.
+
+["/"dan dökümle eşleme]'yi sun.

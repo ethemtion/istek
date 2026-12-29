@@ -64,6 +64,6 @@ Formdan ya da adresteki sorgudan gelen alan. İkisinde de varsa formdaki, hiçbi
 Örnek kullanım: (("ad=Ada"yı "POST"la "/kayıt"a ""den boşla getirişin) "ad" alanı)
 *)
 (bu isteğin) (ad dizge) (alan dizgesi),
-  bu gövdeyi biçimle adrese aramadan parametrelerle getirişse,
+  bu gövdeyi biçimle adrese aramadan parametrelerle çerezlerde istek-toplanışsa,
     (gövdede adın istek-bulgusu) yokluksa, (aramada adın istek-bulgusunun) istek-metni;
     metnin varlığıysa, metindir.

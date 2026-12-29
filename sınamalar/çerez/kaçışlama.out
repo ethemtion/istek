@@ -1,0 +1,6 @@
+Status: 302 Found
+Set-Cookie: a%3Bb%3Dc%0A=x%3B%20Domain%3D.com%0D%0ASet-Cookie%3A%20y%3D1%2C%20%22%C3%A9%22; Path=/; HttpOnly; SameSite=Lax
+Location: /
+
+
+[Çağrı + 100% ; = " € 😀 ~._-]
