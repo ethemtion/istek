@@ -1,0 +1,174 @@
+istek/metni yükle.
+istek/yolu yükle.
+istek/formu yükle.
+
+Bir istek-json-kat ya bir dizgeyle istek-json-süslü ya da bir dizgeyle bir tam-sayıdan
+  istek-json-köşeli olabilir.
+
+Bir istek-json-parça ya bir dizgeyle bir dizgeden istek-json-bölünüş ya da istek-json-bozukluk
+  olabilir.
+
+(bu dizgenin) (istek-json-yalın dizgesi),
+  (bunun başı) yokluksa, "";
+  harfin varlığıysa,
+    (harfin boşlukluğu) doğruysa, (bundan 1 bırakışın) istek-json-yalını;
+    değilse, budur.
+
+(bu karakterin) (istek-json-karşılık dizgesi),
+  bu,
+  'n''se, "\n";
+  'r''se, "\r";
+  't''se, "\t";
+  'b''se, 8'in istek-harfi;
+  'f''se, 12'nin istek-harfi;
+  '"''se, "\"";
+  '\\''se, "\\";
+  '/''se, "/";
+  değilse, "".
+
+(bu dizgenin) (ara tam-sayısından) (sıra tam-sayısına) (istek-json-dörtlük tam-sayısı),
+  (sırayla 4'ün eşitliği) doğruysa, ara;
+  değilse,
+    ((bunun sırada öğesinin) istek-onaltılığına) hane dersek,
+    (haneyle 16'nın eşitliği) doğruysa, 1114112;
+    değilse, bunun ((arayla 16'nın çarpımıyla) hanenin toplamından) (sırayla 1'in toplamına) istek-json-dörtlüğüdür.
+
+(bu dizgenin) (birikim dizgesinden) (harf dizgesiyle) (istek-json-harfli istek-json-parçası),
+  (harfin boşluğu) doğruysa, istek-json-bozukluk;
+  değilse, bunun (birikimle harfin birleşiminden) istek-json-tırnağıdır.
+
+(bu dizgenin) (birikim dizgesinden) (üst tam-sayısıyla) (istek-json-ikili istek-json-parçası),
+  ((bundan 2 bırakışın) 0'dan 0'a istek-json-dörtlüğüne) alt dersek,
+  ((((bundan 2 alışla) "\\u"nun eşitliğiyle) (altın 56319'dan büyüklüğünün) kesişimiyle) (altın
+    57344'ten küçüklüğünün) kesişimi) doğruysa,
+    (bundan 6 bırakışın) birikimden (((((üstle 55296'nın farkıyla) 1024'ün çarpımıyla) (altla
+      56320'nin farkının) toplamıyla) 65536'nın toplamının) istek-harfiyle) istek-json-harflisi;
+  değilse,
+    istek-json-bozukluk.
+
+(bu dizgenin) (birikim dizgesinden) (istek-json-özel istek-json-parçası),
+  (bundan 1 bırakışa) geri dersek,
+  (bunun başı) yokluksa, istek-json-bozukluk;
+  harfin varlığıysa,
+    (harfle 'u'nun eşitliği) doğruysa,
+      (geri'nin 0'dan 0'a istek-json-dörtlüğüne) üst dersek,
+      ((üstün 55295'ten büyüklüğüyle) (üstün 56320'den küçüklüğünün) kesişimi) doğruysa, (geriden 4 bırakışın) birikimden üstle istek-json-ikilisi;
+      değilse, (geriden 4 bırakışın) birikimden (üstün istek-harfiyle) istek-json-harflisi;
+    değilse, geri'nin birikimden (harfin istek-json-karşılığıyla) istek-json-harflisidir.
+
+(bu dizgenin) (sıra tam-sayısından) (istek-json-düz-boy tam-sayısı),
+  (bunun sırada öğesi) yokluksa, sıra;
+  harfin varlığıysa,
+    ((harfle '"'nin eşitliğiyle) (harfle '\\'nin eşitliğinin) birleşimi) doğruysa, sıra;
+    değilse, bunun (sırayla 1'in toplamından) istek-json-düz-boyudur.
+
+(bu dizgenin) (birikim dizgesinden) (istek-json-tırnak istek-json-parçası),
+  (bundan 100 alışa) ön dersek,
+  (önün 0'dan istek-json-düz-boyuna) boy dersek,
+  (önün boyda öğesi) yokluksa,
+    (önün boşluğu) doğruysa, istek-json-bozukluk;
+    değilse, (bundan 100 bırakışın) (birikimle önün birleşiminden) istek-json-tırnağı;
+  harfin varlığıysa,
+    (birikimle (önden boy alışın) birleşimine) metin dersek,
+    (bundan (boyla 1'in toplamı) bırakışa) geri dersek,
+    (harfle '"'nin eşitliği) doğruysa, metinle geriden istek-json-bölünüş;
+    değilse, geri'nin metinden istek-json-özelidir.
+
+(bu dizgeye) (ad dizgesinden) (istek-json-yer dizgesi),
+  (bunun boşluğu) doğruysa, ad;
+  değilse, [bu, ".", ad]'ın bütünüdür.
+
+(bu istek-yığına) (yer dizgesinde) (içerik dizgesiyle) (istek-json-ek istek-yığını),
+  buna ([yerin ""den istek-form-kodu, "=", içeriğin ""den istek-form-kodu, "&"]'nin bütünüyle)
+    istek-ilavedir.
+
+(bu karakterin) (istek-json-sayısallık doğruluğu),
+  (bunun rakamlığı) doğruysa, doğru;
+  değilse, ("+-.Ee"de bunun 0'dan istek-konumunun) 5'ten küçüklüğüdür.
+
+(bu dizgenin) (sıra tam-sayısından) (istek-json-sayı-boyu tam-sayısı),
+  (bunun sırada öğesi) yokluksa, sıra;
+  harfin varlığıysa,
+    (harfin istek-json-sayısallığı) doğruysa, bunun (sırayla 1'in toplamından) istek-json-sayı-boyu;
+    değilse, sıradır.
+
+(bu dizgenin) (istek-json-sade dizgesi),
+  ((bundan 4 alışla) "true"nun eşitliği) doğruysa, "true";
+  değilse,
+    ((bundan 5 alışla) "false"un eşitliği) doğruysa, "false";
+    değilse,
+      (bundan (bunun 0'dan istek-json-sayı-boyu) alışa) sayı dersek,
+      (sayının ondalık-sayı-hali) yokluksa, "";
+      bulunan'ın varlığıysa, sayıdır.
+
+(bu dizgenin) (katlar istek-json-kat listesiyle) (birikim istek-yığınından) (istek-json-ardı dizgenin olasılığı),
+  (bunun istek-json-yalınına) metin dersek,
+  (metinden 1 alışa) işaret dersek,
+  (metinden 1 bırakışa) geri dersek,
+  katlar boşsa,
+    (metnin boşluğu) doğruysa, (birikimin istek-toplusunun) varlığı;
+    değilse, yokluk;
+  (yerle istek-json-süslünün) dışa ekiyse,
+    (işaretle ","ün eşitliği) doğruysa, geri'nin yerde dışla birikimden istek-json-anahtarı;
+    değilse,
+      (işaretle "}"nin eşitliği) doğruysa, geri'nin dışla birikimden istek-json-ardı;
+      değilse, yokluk;
+  (yerle sıradan istek-json-köşelinin) dışa ekiyse,
+    (işaretle ","ün eşitliği) doğruysa,
+      (sırayla 1'in toplamına) yeni dersek,
+      geri'nin (yere (yeninin dizge-halinden) istek-json-yerinde) ((yerle yeniden istek-json-köşelinin) dışa ekiyle) birikimden istek-json-değeri;
+    değilse,
+      (işaretle "]"nin eşitliği) doğruysa, geri'nin dışla birikimden istek-json-ardı;
+      değilse, yokluktur.
+
+(bu dizgenin) (yer dizgesinde) (katlar istek-json-kat listesiyle) (birikim istek-yığınından) (istek-json-anahtar dizgenin olasılığı),
+  (bunun istek-json-yalınına) metin dersek,
+  ((metinden 1 alışla) "\""nin eşitliği) doğruysa,
+    ((metinden 1 bırakışın) ""den istek-json-tırnağı) istek-json-bozukluksa, yokluk;
+    adla uçtan istek-json-bölünüşse,
+      (ucun istek-json-yalınına) devam dersek,
+      ((devamdan 1 alışla) ":"nin eşitliği) doğruysa,
+        (devamdan 1 bırakışın) (yere addan istek-json-yerinde) ((yerle istek-json-süslünün) katlara ekiyle) birikimden istek-json-değeri;
+      değilse, yokluk;
+  değilse, yokluktur.
+
+(bu dizgenin) (yer dizgesinde) (katlar istek-json-kat listesiyle) (birikim istek-yığınından) (istek-json-yalın-değer dizgenin olasılığı),
+  ((bundan 4 alışla) "null"un eşitliği) doğruysa, (bundan 4 bırakışın) katlarla birikimden istek-json-ardı;
+  değilse,
+    (bunun istek-json-sadesine) sade dersek,
+    (sadenin boşluğu) doğruysa, yokluk;
+    değilse, (bundan (sadenin uzunluğu) bırakışın) katlarla (birikime yerde sadeyle istek-json-ekinden) istek-json-ardıdır.
+
+(bu dizgenin) (yer dizgesinde) (katlar istek-json-kat listesiyle) (birikim istek-yığınından) (istek-json-değer dizgenin olasılığı),
+  (bunun istek-json-yalınına) metin dersek,
+  (metinden 1 alışa) işaret dersek,
+  (metinden 1 bırakışa) geri dersek,
+  ((yerin uzunluğunun) 1000'den büyüklüğü) doğruysa, yokluk;
+  değilse,
+    (işaretle "\""nin eşitliği) doğruysa,
+      (geri'nin ""den istek-json-tırnağı) istek-json-bozukluksa, yokluk;
+      içerikle uçtan istek-json-bölünüşse, ucun katlarla (birikime yerde içerikle istek-json-ekinden) istek-json-ardı;
+    değilse,
+      (işaretle "{"nin eşitliği) doğruysa, (geri'nin istek-json-yalınının) yerde katlarla birikimden istek-json-nesnesi;
+      değilse,
+        (işaretle "["nin eşitliği) doğruysa, (geri'nin istek-json-yalınının) yerde katlarla birikimden istek-json-kümesi;
+        değilse, metnin yerde katlarla birikimden istek-json-yalın-değeridir.
+
+(bu dizgenin) (yer dizgesinde) (katlar istek-json-kat listesiyle) (birikim istek-yığınından)
+  (istek-json-nesne dizgenin olasılığı),
+  ((bundan 1 alışla) "}"nin eşitliği) doğruysa,
+    (bundan 1 bırakışın) katlarla birikimden istek-json-ardı;
+  değilse,
+    bunun yerde katlarla birikimden istek-json-anahtarıdır.
+
+(bu dizgenin) (yer dizgesinde) (katlar istek-json-kat listesiyle) (birikim istek-yığınından)
+  (istek-json-küme dizgenin olasılığı),
+  ((bundan 1 alışla) "]"nin eşitliği) doğruysa,
+    (bundan 1 bırakışın) katlarla birikimden istek-json-ardı;
+  değilse,
+    bunun (yere "0"dan istek-json-yerinde) ((yerle 0'dan istek-json-köşelinin) katlara ekiyle)
+      birikimden istek-json-değeridir.
+
+(bu dizgenin) (istek-json-form dizgenin olasılığı),
+  ((bunun istek-json-yalınının) boşluğu) doğruysa, ""nin varlığı;
+  değilse, bunun ""de boşla (""yle boştan istek-yığılıdan) istek-json-değeridir.

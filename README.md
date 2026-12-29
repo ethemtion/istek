@@ -59,7 +59,7 @@ Uygulamanızda kullanabilecekleriniz:
 | `işleyiciyle sun` | Gelen isteği tek bir işleyiciye verir, ara katmanla sarılmış uygulama böyle sunulur |
 | `rotaları isteğe dağıtmak` | Yolu uyan rotanın yanıtını döndürür, uyan yoksa 404 ya da 405 |
 | `isteğin "isim" parametresi` | `{isim}` yerine gelen metin |
-| `isteğin "ad" alanı` | Formdan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. İkisinde de yoksa boş |
+| `isteğin "ad" alanı` | Formdan ya da JSON'dan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. Hiçbirinde yoksa boş |
 | `isteğin yolu`, `isteğin yöntemi`, `isteğin sorgusu` | İsteğin parçaları |
 | `"metin"in düz-yanıtı` | 200 ile düz metin döner |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
@@ -264,9 +264,26 @@ rotaları sun.
 - **İç içe nesne:** `"adres"ten (["il"den "İzmir"le json-alan]'ın json-nesnesiyle) json-alan`.
 - **Liste:** Her öğeyi JSON'a çeviren bir fonksiyon yazıp `eşlem` ile listeye uygulayın: `((kişilerin kişi-bilgisiyle eşleminin) json-listesi)`.
 - **Olmayabilen değer:** `json-verinin olasılığı` da çevrilir, `yokluk` ise `null` olur.
-- **JSON gönderen istekler okunmaz.** JavaScript'ten form biçiminde gönderin, `alan` ile okunur: `fetch("/kayıt", { method: "POST", body: new URLSearchParams({ ad: "Ada" }) })`.
 
 Sayfa yenilenmeden toplama yapan bir örnek: `python3 araçlar/sunucu.py örnekler/hesap.kip`.
+
+**JSON gönderen istekler** form gibi okunur, ayrı bir yazım gerekmez:
+
+```js
+fetch("/kayıt", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ ad: "Ada", adres: { il: "İzmir" }, etiketler: ["yeni", "acil"] })
+})
+```
+
+| Yazım | Gelen |
+|---|---|
+| `isteğin "ad" alanı` | `Ada` |
+| `isteğin "adres.il" alanı` | `İzmir` |
+| `isteğin "etiketler.0" alanı` | `yeni` |
+
+Sayı, `true` ve `false` yazıldığı gibi metin olarak, `null` boş gelir. [Form doğrulama](#form-doğrulama) ve [kayıt saklama](#kayıt-saklama) da aynı çalışır: `örnekler/görevler.kip` formdan geleni de JSON'la geleni de aynı kodla ekler. Bozuk JSON'a 400, 100.000 bayttan büyüğüne 413 döner.
 
 ### Çerez
 
@@ -429,8 +446,8 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- JSON gönderen istekleri okumak
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
+- Dosya yükleme: Kip standart girdiden yalnızca metin okuyabildiği için bekliyor
 
 ## Testler
 
@@ -438,7 +455,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, a small file-based record store, pagination, JSON responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, a small file-based record store, pagination, JSON requests and responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

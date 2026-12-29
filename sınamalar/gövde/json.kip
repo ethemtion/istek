@@ -1,0 +1,8 @@
+isteği yükle.
+
+(bu isteğin) (yazma yanıtı),
+  ([bunun "ad" alanı, " | ", bunun "adres.şehir" alanı, " | ", bunun "etiketler.0" alanı, " | ",
+    bunun "etiketler.1" alanı, " | ", bunun "üye" alanı, " | ", bunun "boş" alanı, " | ", bunun
+    "sayfa" alanı]'nın bütününün) düz-yanıtıdır.
+
+["/"dan yazmayla eşleme]'yi sun.

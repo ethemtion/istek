@@ -23,28 +23,11 @@ Saklanacak bir bilgi: adı ve değeri.
   adlar boşsa, boş;
   ilkin devama ekiyse, (ilkten (bunun ilk alanıyla) kayıt-alanın) (bunun devamdan seçkisine) ekidir.
 
-(bu karakterin) (istek-kayıt-harfi dizgesi),
-  bu,
-  '%''se, "%25";
-  '&''se, "%26";
-  '=''se, "%3D";
-  '+''sa, "%2B";
-  '\n''se, "%0A";
-  '\r''se, "%0D";
-  değilse, bunun dizge-halidir.
-
-(bu dizgenin) (birikim dizgesinden) (istek-kayıt-kodu dizgesi),
-  (bunun başı) yokluksa,
-    birikim;
-  harfin varlığıysa,
-    (bundan 1 bırakışın) (birikimle (harfin istek-kayıt-harfinin) birleşiminden)
-      istek-kayıt-kodudur.
-
 (bu kayıt-alan listesinin) (ayraç dizgesinden) (istek-kayıt-metni dizgesi),
   bu boşsa,
     "";
   (addan içerikle istek-kayıt-parçasının) devama ekiyse,
-    [ayraç, adın ""den istek-kayıt-kodu, "=", içeriğin ""den istek-kayıt-kodu, devamın "&"den
+    [ayraç, adın ""den istek-form-kodu, "=", içeriğin ""den istek-form-kodu, devamın "&"den
       istek-kayıt-metni]'nin bütünüdür.
 
 (*
@@ -150,7 +133,7 @@ Numarası metin olarak gelen kayıt, örneğin yoldaki {no} parçası. Metin say
   alanlar boşsa,
     bu;
   (addan içerikle istek-kayıt-parçasının) devama ekiyse,
-    (bunun (adın ""den istek-kayıt-kodundan) istek-ayıklanmışına) eski dersek,
+    (bunun (adın ""den istek-form-kodundan) istek-ayıklanmışına) eski dersek,
     ((eskiyle ([addan içerikle kayıt-alan]'ın (eskinin istek-kayıt-ayracından) istek-kayıt-metninin)
       birleşiminin) devamla istek-yeni-verisi).
 
@@ -243,8 +226,8 @@ Kaydın JSON karşılığı: numarası no adıyla, bilgileri kendi adlarıyla.
   bu boşsa,
     birikim;
   ilkin devama ekiyse,
-    devamın ([birikim, birikimin istek-json-ayracı, (ilkin json-halinin) istek-json-metni]'nin
-      bütününden) istek-kayıt-sırasıdır.
+    devamın (birikimle (birikimin istek-json-ayracıyla ((ilkin json-halinin) istek-json-metninin)
+      birleşiminin) birleşiminden) istek-kayıt-sırasıdır.
 
 (*
 Kayıtların JSON listesi.

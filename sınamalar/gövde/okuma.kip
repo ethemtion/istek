@@ -1,0 +1,35 @@
+isteği yükle.
+
+(bu dizgeyi) denemek,
+  (bunun istek-json-formu) yokluksa, "bozuk"u yazmak;
+  metnin varlığıysa, metni yazmaktır.
+
+(bu tam-sayının) (parça dizgesiyle) (birikim dizgesinden) (dolgu dizgesi),
+  (bunla 0'ın eşitliği) doğruysa, birikim;
+  değilse, (bunla 1'in farkının) parçayla (birikimle parçanın birleşiminden) dolgusudur.
+
+"{\"ad\":\"Ada\",\"yaş\":36,\"üye\":true,\"boş\":null,\"puan\":-1.5e3}"i dene.
+"{\"adres\":{\"şehir\":\"İzmir\",\"kapı\":{\"no\":5}},\"liste\":[\"a\",[\"b\"],{\"c\":\"d\"}]}"i
+  dene.
+" { \"a\" : 1 ,\n\t\"b\" : [ ] , \"c\" : { } } "i dene.
+"{\"a&b=c\":\"x&y=z+w%41\"}"i dene.
+"{\"a\":\"tır\\\"nak \\\\ ters \\/ \\u00e7 \\ud83d\\ude00\"}"i dene.
+"{\"çok\":\"ğüşiöç 👋\"}"i dene.
+"\"tek\""i dene.
+"[]"i dene.
+""i dene.
+"{\"a\":1,}"i dene.
+"[1 2]"i dene.
+"{\"a\" 1}"i dene.
+"{a:1}"i dene.
+"{\"a\":1} x"i dene.
+"[1]]"i dene.
+"\"açık"i dene.
+"\"\\x\""i dene.
+"\"\\u12G4\""i dene.
+"\"\\ud83d\""i dene.
+"\"\\ud83d\\u0041\""i dene.
+"tru"i dene.
+"1.2.3"i dene.
+"{\"a\":[1}"i dene.
+(600'ün "["yle ""den dolgusunu) dene.

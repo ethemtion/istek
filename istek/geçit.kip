@@ -2,6 +2,7 @@ istek/metni yükle.
 istek/rotayı yükle.
 istek/çerezi yükle.
 istek/oturumu yükle.
+istek/gövdeyi yükle.
 
 (bu dizgeyi) (istek-çevreden-okumak dizgesi),
   bulunan için bunu çevreden-okuyup,
@@ -12,18 +13,56 @@ istek/oturumu yükle.
   bu yokluksa, 0;
   sınanan'ın varlığıysa, sınanandır.
 
-Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da istek-aşırılık olabilir.
+Bir istek-gövdesi ya bir dizgeyle istek-okunan ya da bir yanıtla istek-ret olabilir.
+
+(bu dizgeden) (durum dizgesiyle) (istek-geçit-iletisi yanıtı),
+  durumla ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan buna cevaptır.
+
+(istek-form-okumak istek-gövdesi),
+  metin için okuyup,
+  metinle istek-okunandır.
+
+(bu dizgenin) (birikim tam-sayısından) (istek-ağırlık tam-sayısı),
+  (bunun başı) yokluksa, birikim;
+  harfin varlığıysa,
+    (harfin tam-sayı-haline) kod dersek,
+    (bundan 1 bırakışa) geri dersek,
+    (kodun 128'den küçüklüğü) doğruysa, geri'nin (birikimle 1'in toplamından) istek-ağırlığı;
+    değilse,
+      (kodun 2048'den küçüklüğü) doğruysa, geri'nin (birikimle 2'nin toplamından) istek-ağırlığı;
+      değilse,
+        (kodun 65536'dan küçüklüğü) doğruysa, geri'nin (birikimle 3'ün toplamından) istek-ağırlığı;
+        değilse, geri'nin (birikimle 4'ün toplamından) istek-ağırlığıdır.
+
+(sınır tam-sayısına) (birikim dizgesinden) (istek-satırları-okumak dizgesi),
+  satır için okuyup,
+  (birikimle (satırla "\n"in birleşiminin) birleşimine) metin dersek,
+  ((satırın boşluğuyla) (sınırın (metnin 0'dan istek-ağırlığından) küçük-eşitliğinin) kesişimi)
+    doğruysa,
+    metin;
+  değilse,
+    sınıra metinden istek-satırları-okumaktır.
+
+(bu tam-sayıya) (istek-json-okumak istek-gövdesi),
+  metin için buna ""den istek-satırları-okuyup,
+  (metnin istek-json-formu) yokluksa,
+    ("Gönderilen JSON okunamadı."dan "400 Bad Request"le istek-geçit-iletisiyle) istek-ret;
+  formun varlığıysa,
+    formla istek-okunandır.
 
 (istek-gövde-okumak istek-gövdesi),
   tür için "CONTENT_TYPE"ı istek-çevreden-okuyup,
   uzunluk için "CONTENT_LENGTH"i istek-çevreden-okuyup,
-  ((türden 33 alışla) "application/x-www-form-urlencoded"ın eşitliği) doğruysa,
-    (((uzunluğun tam-sayı-halinin) istek-uzunluğunun) 100000'den büyüklüğü) doğruysa, istek-aşırılık;
-    değilse,
-      gövde için okuyup,
-      gövdeyle istek-okunan;
+  ((uzunluğun tam-sayı-halinin) istek-uzunluğuna) sınır dersek,
+  ((türden 33 alışla) "application/x-www-form-urlencoded"ın eşitliğine) form dersek,
+  ((türden 16 alışla) "application/json"ın eşitliğine) json dersek,
+  ((formla json'un birleşimiyle) (sınırın 100000'den büyüklüğünün) kesişimi) doğruysa,
+    ("Gönderilen veri çok büyük."ten "413 Content Too Large"la istek-geçit-iletisiyle) istek-ret;
   değilse,
-    ""yle istek-okunandır.
+    form doğruysa, istek-form-okumak;
+    değilse,
+      json doğruysa, sınıra istek-json-okumak;
+      değilse, ""yle istek-okunandır.
 
 (bu dizgenin) (istek-rakamlık doğruluğu),
   (bunun başı) yokluksa,
@@ -149,17 +188,13 @@ istek-oturum-hatası,
   ""yi yazıp,
   gövdeyi yazmaktır.
 
-istek-çok-büyük,
-  "413 Content Too Large"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan
-    "Gönderilen form çok büyük."e cevaptır.
-
 (*
-Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sunucusuna yazar. 100.000 bayttan büyük formlar okunmaz, 413 döner.
+Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sunucusuna yazar. 100.000 bayttan büyük gövdeler okunmaz, 413 döner.
 Örnek kullanım: rotaları sunmak
 *)
 (bu rota listesini) sunmak,
   gövde için istek-gövde-okuyup,
-  gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
+  gövde yanıtla istek-retse, yanıtı istek-göndermek;
   metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için bunu gelene dağıtıp,
   son için sonucu (gelenin istek-saklanmışından) istek-oturumu-işleyip,
@@ -171,7 +206,7 @@ Gelen isteği tek bir işleyiciye verir ve yanıtını web sunucusuna yazar. Bü
 *)
 (isteği (işlemek yanıtıyla)) sunmak,
   gövde için istek-gövde-okuyup,
-  gövde istek-aşırılıksa, istek-çok-büyüğü istek-göndermek;
+  gövde yanıtla istek-retse, yanıtı istek-göndermek;
   metinle istek-okunansa, gelen için metni istek-okuyup,
   sonuç için geleni işleyip,
   son için sonucu (gelenin istek-saklanmışından) istek-oturumu-işleyip,

@@ -72,10 +72,26 @@ istek/yolu yükle.
   metnin varlığıysa, metindir.
 
 (*
-Formdan ya da adresteki sorgudan gelen alan. İkisinde de varsa formdaki, hiçbirinde yoksa boş metin gelir.
+Formdan, JSON gövdesinden ya da adresteki sorgudan gelen alan. Gövdede de sorguda da varsa gövdedeki, hiçbirinde yoksa boş metin gelir.
 Örnek kullanım: (("ad=Ada"yı "POST"la "/kayıt"a ""den boşla getirişin) "ad" alanı)
 *)
 (bu isteğin) (ad dizge) (alan dizgesi),
   bu gövdeyi biçimle adrese aramadan parametrelerle saklananda istek-toplanışsa,
     (gövdede adın istek-bulgusu) yokluksa, (aramada adın istek-bulgusunun) istek-metni;
     metnin varlığıysa, metindir.
+
+(bu karakterin) (istek-form-harfi dizgesi),
+  bu,
+  '%''se, "%25";
+  '&''se, "%26";
+  '=''se, "%3D";
+  '+''sa, "%2B";
+  '\n''se, "%0A";
+  '\r''se, "%0D";
+  değilse, bunun dizge-halidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-form-kodu dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (bundan 1 bırakışın) (birikimle (harfin istek-form-harfinin) birleşiminden) istek-form-kodudur.

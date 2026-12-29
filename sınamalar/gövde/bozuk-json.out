@@ -1,0 +1,4 @@
+Status: 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+
+Gönderilen JSON okunamadı.

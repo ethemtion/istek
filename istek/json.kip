@@ -62,15 +62,15 @@ Doğruluğun JSON karşılığı: true ya da false.
   bu boşsa,
     birikim;
   ilkin devama ekiyse,
-    devamın ([birikim, birikimin istek-json-ayracı, ilkin istek-json-metni]'nin bütününden)
-      istek-json-sırasıdır.
+    devamın (birikimle ([birikimin istek-json-ayracı, ilkin istek-json-metni]'nin bütününün)
+      birleşiminden) istek-json-sırasıdır.
 
 (bu json-alan listesinin) (birikim dizgesinden) (istek-json-gövde dizgesi),
   bu boşsa,
     birikim;
   (addan içerikle istek-üyenin) devama ekiyse,
-    devamın ([birikim, birikimin istek-json-ayracı, (adın json-halinin) istek-json-metni, ":",
-      içeriğin istek-json-metni]'nin bütününden) istek-json-gövdesidir.
+    devamın (birikimle ([birikimin istek-json-ayracı, (adın json-halinin) istek-json-metni, ":",
+      içeriğin istek-json-metni]'nin bütününün) birleşiminden) istek-json-gövdesidir.
 
 (*
 JSON listesi, köşeli parantez içinde.

@@ -5,3 +5,17 @@ Listedeki metinleri sırayla tek metinde birleştirir.
 (bu dizge listesinin) (bütün dizgesi), bunun birleşimle ""den soldan-katlanışıdır.
 
 (bu tam-sayının) (istek-hane dizgesi), ("0123456789ABCDEF"den bunun bırakışından) 1 alıştır.
+
+Bir istek-yığın ya bir dizgeyle bir dizge listesinden istek-yığılı olabilir.
+
+(bu istek-yığına) (parça dizgesiyle) (istek-ilave istek-yığını),
+  bu sonla öncekilerden istek-yığılıysa,
+    ((sonun uzunluğunun) 4000'den küçüklüğü) doğruysa, (sonla parçanın birleşimiyle) öncekilerden istek-yığılı;
+    değilse, parçayla (sonun öncekilere ekinden) istek-yığılıdır.
+
+(bu dizge listesinin) (birikim dizgesinden) (istek-geri-ulanmış dizgesi),
+  bu boşsa, birikim;
+  ilkin devama ekiyse, devamın (ilkle birikimin birleşiminden) istek-geri-ulanmışıdır.
+
+(bu istek-yığının) (istek-toplu dizgesi),
+  bu sonla öncekilerden istek-yığılıysa, öncekilerin sondan istek-geri-ulanmışıdır.
