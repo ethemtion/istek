@@ -14,7 +14,7 @@ rotalar,
 
 (bu dizgeyle) (şu dizgeyi) denemek,
   ([bu, " ", şu]'nun bütününü) yazıp,
-  yanıt için rotaları (bunla şuna ""den boşla gelişe) istek-dağıtıp,
+  yanıt için rotaları (bunla şuna ""den boşla gelişe) dağıtıp,
   yanıt durumla başlıklardan gövdeye cevapsa, ([durum, " | ", gövde]'nin bütününü) yazmaktır.
 
 "GET"le "/yazı/yeni"yi dene.

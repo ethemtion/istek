@@ -1,0 +1,4 @@
+/ | 200 OK | Merhaba
+/sil | 302 Found | 
+silindi
+/sil | 200 OK | tamam

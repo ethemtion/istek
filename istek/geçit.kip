@@ -44,5 +44,14 @@ Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sun
 *)
 (bu rota listesini) sunmak,
   gelen için istek-okuyup,
-  sonuç için bunu gelene istek-dağıtıp,
+  sonuç için bunu gelene dağıtıp,
+  sonucu istek-göndermektir.
+
+(*
+Gelen isteği tek bir işleyiciye verir ve yanıtını web sunucusuna yazar. Bütün uygulamayı bir ara katmanla sarmak için kullanılır.
+Örnek kullanım: karşılamayla sunmak
+*)
+(isteği (işlemek yanıtıyla)) sunmak,
+  gelen için istek-okuyup,
+  sonuç için geleni işleyip,
   sonucu istek-göndermektir.

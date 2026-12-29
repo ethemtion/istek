@@ -17,4 +17,17 @@ rotalar,
   ["/"dan karşılamayla eşleme, "/selam/{isim}"den selamla eşleme, "/yankı"dan yankıyla eşleme,
     "/zar"dan zar-atmakla eşleme, "/eski"den eskiyle eşleme]'dir.
 
-rotaları sun.
+(bu yanıtın) (hata-sayfası yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa,
+    ((durumdan 3 alışla) "404"ün eşitliği) doğruysa,
+      durumla başlıklardan "Burada bir sayfa yok. Ana sayfanın adresi: /"ye cevap;
+    değilse,
+      budur.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (hata-göstermek yanıtı),
+  sonuç için bunu işleyip,
+  sonucun hata-sayfasıdır.
+
+(bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
+
+(uygulamakla hata-göstermekle) sun.

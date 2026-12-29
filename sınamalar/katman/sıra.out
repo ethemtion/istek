@@ -1,0 +1,9 @@
+dış, önce
+iç, önce
+işleyici
+iç, sonra
+dış, sonra
+Status: 200 OK
+Content-Type: text/plain; charset=utf-8
+
+tamam

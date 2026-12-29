@@ -1,0 +1,22 @@
+isteği yükle.
+
+(bu isteği) (silmek yanıtı),
+  "silindi"yi yazıp,
+  "tamam"ın düz-yanıtıdır.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"nın düz-yanıtıdır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (giriş-istemek yanıtı),
+  ((bunun sorgusuyla) "anahtar=123"ün eşitliği) doğruysa, bunu işlemek;
+  değilse, "/giriş"e yönlendirmedir.
+
+rotalar, ["/"dan karşılamayla eşleme, "/sil"den (silmekle giriş-istemekle) eşleme]'dir.
+
+(bu dizgeye) (sorgu dizgesinden) denemek,
+  yanıt için rotaları ("GET"le buna sorgudan boşla gelişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa,
+    ([bu, " | ", durum, " | ", gövde]'nin bütününü) yazmaktır.
+
+"/"ye ""den dene.
+"/sil"e ""den dene.
+"/sil"e "anahtar=123"ten dene.

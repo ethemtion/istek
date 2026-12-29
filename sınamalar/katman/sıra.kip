@@ -1,0 +1,19 @@
+isteği yükle.
+
+(bu isteği) (kaydetmek yanıtı),
+  "işleyici"yi yazıp,
+  "tamam"ın düz-yanıtıdır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (iç-sarmak yanıtı),
+  "iç, önce"yi yazıp,
+  sonuç için bunu işleyip,
+  "iç, sonra"yı yazıp,
+  sonuçtur.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (dış-sarmak yanıtı),
+  "dış, önce"yi yazıp,
+  sonuç için bunu işleyip,
+  "dış, sonra"yı yazıp,
+  sonuçtur.
+
+((kaydetmekle iç-sarmakla) dış-sarmakla) sun.

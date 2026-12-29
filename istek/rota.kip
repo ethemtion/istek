@@ -57,5 +57,9 @@ istek-bulunamadı,
       değilse,
         devamı şuna parçalarla (izinlilerle (kalıbın istek-kalıp-yönteminin) istek-izinlerinden) istek-aramaktır.
 
-(bu rota listesini) (şu isteğe) (istek-dağıtmak yanıtı),
+(*
+İsteği, yolu uyan ilk rotanın işleyicisine verir. Uyan rota yoksa 404, yöntem uymuyorsa 405 döner.
+Örnek kullanım: rotaları ("GET"le "/"ye ""den boşla gelişe) dağıtmak
+*)
+(bu rota listesini) (şu isteğe) (dağıtmak yanıtı),
   bunu şuna ((şunun yolunun) istek-ters-parçalarıyla) ""den istek-aramaktır.
