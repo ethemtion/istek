@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -62,6 +62,8 @@ Uygulamanızda kullanabilecekleriniz:
 | `isteğin yolu`, `isteğin yöntemi`, `isteğin sorgusu` | İsteğin parçaları |
 | `"metin"in düz-yanıtı` | 200 ile düz metin döner |
 | `isteğin "ad" alanı` | Formdan, orada yoksa adresteki sorgudan (`?ad=Ada`) gelen metin. İkisinde de yoksa boş |
+| `isteğin kurallarla uyarıları` | Kurallara uymayan alanların uyarıları, sorun yoksa boş liste |
+| `uyarıların "ad" iletisi`, `uyarıların dökümü` | Bir alanın uyarısı, bütün uyarıların HTML listesi |
 | `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
 | `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
 | `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
@@ -77,7 +79,9 @@ Uygulamanızda kullanabilecekleriniz:
 | `(uygulamakla form-korumakla) sun` | Başka sitelerden gönderilen formları 403 ile reddeder |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 | `"/adres"e yönlendirme` | 302 ile başka bir adrese gönderir |
-| `"201 Created"la başlıklardan "gövde"ye cevap` | Durumu ve başlıkları kendiniz seçersiniz |
+| `yanıtın "404 Not Found"la durumlusu` | Yanıtın durumunu değiştirir |
+| `yanıtın "Cache-Control"den "no-store"la başlıklısı` | Yanıta başlık ekler, aynı adda başlık varsa yerine geçer |
+| `"201 Created"la başlıklardan "gövde"ye cevap` | Yanıtı baştan kendiniz kurarsınız |
 
 ### HTML ve form
 
@@ -112,6 +116,42 @@ Değeri verilmeyen `{ad}` sayfada olduğu gibi kalır. 100.000 bayttan büyük f
 
 Bir şeyi değiştiren formları başka sitelere karşı korumak için uygulamayı [`form-korumak`](#başka-siteden-gelen-formlar) ile sarın.
 
+### Form doğrulama
+
+Kurallar bir listedir. `uyarılar` gelen formu kurallarla karşılaştırır, liste boşsa form doğrudur:
+
+```
+isteği yükle.
+
+kurallar,
+  ["ad"ın zorunluluğu, "ad"ın 2'den 50'ye uzunluk-sınırı, "yaş"ın 18'den 120'ye sayı-sınırı]'dır.
+
+(bu isteğin) (kayıt yanıtı),
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  sorunlar boşsa, "Kaydedildi."nin düz-yanıtı;
+  değilse, ((sorunların dökümünün) sayfasının) "422 Unprocessable Content"le durumlusudur.
+
+rotalar, ["/"dan kayıtla eşleme]'dir.
+
+rotaları sun.
+```
+
+`/?ad=A&yaş=5` adresi iki uyarı gösterir: "Ad 2 ile 50 karakter arasında olmalı." ve "Yaş 18 ile 120 arasında bir sayı olmalı."
+
+| Kural | Alan ne olmalı |
+|---|---|
+| `"ad"ın zorunluluğu` | Boş olmamalı, yalnızca boşluk da boş sayılır |
+| `"ad"ın 2'den 50'ye uzunluk-sınırı` | 2 ile 50 karakter arası |
+| `"yaş"ın 18'den 120'ye sayı-sınırı` | 18 ile 120 arasında bir tam sayı |
+| `"e-posta"nın posta-adresliği` | E-posta adresi biçiminde |
+| `"tema"nın ["koyu", "açık"]'tan seçimi` | Listedekilerden biri |
+| `"parola-tekrar"ın "parola"yla aynılığı` | Öbür alanla aynı |
+| `"plaka"nın plaka-uyarısıyla özel-kuralı` | Kendi fonksiyonunuz karar verir: metni alır, uyarıyı ya da boş metni döndürür |
+
+- **Boş alan:** Boş bırakılan alanda yalnızca `zorunluluk` ve `aynılık` denetlenir. İsteğe bağlı bir alana `zorunluluk` koymamanız yeter.
+- **Kendi uyarınız:** `("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi`.
+- **Uyarıyı alanın yanında göstermek** ve yazılanları formda tutmak için [örnekler/defter.kip](örnekler/defter.kip) dosyasına bakın.
+
 ### Çerez
 
 Çerez, döndürdüğünüz yanıta eklenir ve sonraki isteklerde geri gelir:
@@ -133,7 +173,7 @@ rotaları sun.
 
 - **Güvenmeyin:** Ziyaretçi çerezi görebilir ve değiştirebilir. "Yönetici mi" gibi bir bilgiyi çereze değil [oturuma](#oturum) koyun.
 - **Kendiliğinden gelen ayarlar:** `Path=/`, `HttpOnly` (sayfadaki JavaScript okuyamaz) ve `SameSite=Lax`. Web sunucusu `HTTPS=on` bildirirse `Secure` de eklenir. HTTPS'i öndeki başka bir sunucu karşılıyorsa bu bildirim gelmeyebilir.
-- **Başka ayar gerekiyorsa** `Set-Cookie` başlığını `cevap` ile kendiniz yazın.
+- **Başka ayar gerekiyorsa** `Set-Cookie` başlığını `başlıklı` ile kendiniz yazın.
 - **Sınır:** Tarayıcılar 4 KB'tan büyük çerezi saklamaz.
 
 ### Oturum
@@ -257,7 +297,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-- Form doğrulama
+- Defterde sayfalama
 - Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
@@ -266,7 +306,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
 
 ## Lisans
 

@@ -1,0 +1,198 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+istek/yolu yükle.
+istek/formu yükle.
+istek/sayfayı yükle.
+
+Bir istek-ölçüt ya istek-doluluk ya bir tam-sayıdan bir tam-sayıya istek-boy ya bir tam-sayıdan bir
+  tam-sayıya istek-erim ya istek-mektupluk ya bir dizge listesinden istek-seçenek ya bir dizgeyle
+  istek-ikizlik ya da bir dizgenin dizgesiyle istek-özellik olabilir.
+
+Bir kural ya bir dizgeden bir istek-ölçütle bir dizgeye istek-kural olabilir.
+
+Bir uyarı ya bir dizgeden bir dizgeyle istek-uyarı olabilir.
+
+(*
+Alan boş bırakılamaz. Yalnızca boşluk yazmak da boş sayılır.
+Örnek kullanım: ("ad"ın zorunluluğu)
+*)
+(bu dizgenin) (zorunluluk kuralı), bundan istek-dolulukla ""ye istek-kuraldır.
+
+(*
+Alana yazılan metnin en az ve en çok kaç karakter olabileceği.
+Örnek kullanım: ("parola"nın 8'den 100'e uzunluk-sınırı)
+*)
+(bu dizgenin) (az tam-sayısından) (çok tam-sayısına) (uzunluk-sınır kuralı),
+  bundan (azdan çoğa istek-boyla) ""ye istek-kuraldır.
+
+(*
+Alan, iki sınırın arasında ya da sınırda bir tam sayı olmalı.
+Örnek kullanım: ("yaş"ın 18'den 120'ye sayı-sınırı)
+*)
+(bu dizgenin) (az tam-sayısından) (çok tam-sayısına) (sayı-sınır kuralı),
+  bundan (azdan çoğa istek-erimle) ""ye istek-kuraldır.
+
+(*
+Alan bir e-posta adresine benzemeli. Adresin gerçekten var olduğunu göstermez.
+Örnek kullanım: ("e-posta"nın posta-adresliği)
+*)
+(bu dizgenin) (posta-adreslik kuralı), bundan istek-mektuplukla ""ye istek-kuraldır.
+
+(*
+Alan, listedekilerden biri olmalı.
+Örnek kullanım: ("tema"nın ["koyu", "açık"]'tan seçimi)
+*)
+(bu dizgenin) (seçenekler dizge listesinden) (seçim kuralı),
+  bundan (seçeneklerden istek-seçenekle) ""ye istek-kuraldır.
+
+(*
+Alan, başka bir alanla aynı olmalı.
+Örnek kullanım: ("parola-tekrar"ın "parola"yla aynılığı)
+*)
+(bu dizgenin) (öbür dizgesiyle) (aynılık kuralı),
+  bundan (öbürle istek-ikizlikle) ""ye istek-kuraldır.
+
+(*
+Kendi kuralınız: alana yazılan metni alıp uyarıyı, sorun yoksa boş metni döndüren fonksiyon.
+Örnek kullanım: ("plaka"nın plaka-uyarısıyla özel-kuralı)
+*)
+(bu dizgenin) (denetim dizgenin dizgesiyle) (özel-kural kuralı),
+  bundan (denetimle istek-özellikle) ""ye istek-kuraldır.
+
+(*
+Kuralın hazır uyarısı yerine kendi uyarınızı koyar.
+Örnek kullanım: (("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi)
+*)
+(bu kuralın) (metin dizgesiyle) (özel-iletili kuralı),
+  bu alandan ölçütle eskiye istek-kuralsa, alandan ölçütle metne istek-kuraldır.
+
+(bu dizgenin) (istek-etiket dizgesi),
+  (bunun başı) yokluksa, "";
+  harfin varlığıysa, ((harfin büyüğünün) dizge-haliyle) (bundan 1 bırakışın) birleşimidir.
+
+(bu dizgenin) (istek-ıssızlık doğruluğu),
+  (bunun kelimeleri) boşsa, doğru;
+  ilkin devama ekiyse, yanlıştır.
+
+(bu dizgenin) (istek-tek-kelimelik doğruluğu),
+  (bunun kelimeleri) boşsa, yanlış;
+  ilkin devama ekiyse, ilkle bunun eşitliğidir.
+
+(bu dizgenin) (istek-alan-adlık doğruluğu),
+  (bunda '.'nın 0'dan istek-konumuna) nokta dersek,
+  ((noktanın 0'dan büyüklüğüyle) ((noktayla 1'in toplamının) (bunun uzunluğundan) küçüklüğünün)
+    kesişimiyle) ((bunda '@'ın 0'dan istek-konumuyla) (bunun uzunluğunun) eşitliğinin) kesişimidir.
+
+(bu dizgenin) (istek-mektup-uygunluğu doğruluğu),
+  (bunda '@'ın 0'dan istek-konumuna) yer dersek,
+  ((yerin 0'dan büyüklüğüyle) (bunun istek-tek-kelimeliğinin) kesişimiyle) ((bundan (yerle 1'in
+    toplamı) bırakışın) istek-alan-adlığının) kesişimidir.
+
+(bu tam-sayının) (az tam-sayısından) (çok tam-sayısına) (istek-aralık doğruluğu),
+  (bunun azdan küçüklüğü) doğruysa, yanlış;
+  değilse, bunun çoktan küçük-eşitliğidir.
+
+(bu dizgenin) (az tam-sayısından) (çok tam-sayısına) (istek-sayılık doğruluğu),
+  (bunun tam-sayı-hali) yokluksa, yanlış;
+  sayı'nın varlığıysa, sayı'nın azdan çoğa istek-aralığıdır.
+
+(bu dizge listesinde) (aranan dizgesinin) (istek-üyelik doğruluğu),
+  bu boşsa,
+    yanlış;
+  ilkin devama ekiyse,
+    (ilkle arananın eşitliği) doğruysa, doğru;
+    değilse, devamda arananın istek-üyeliğidir.
+
+(bu dizge listesinin) (istek-virgüllü dizgesi),
+  bu boşsa,
+    "";
+  ilkin devama ekiyse,
+    devam boşsa, ilk;
+    değilse, [ilk, ", ", devamın istek-virgüllüsü]'nün bütünüdür.
+
+(bu dizgenin) (denetim dizgenin dizgesiyle) (istek-sonuç dizgesi), bunun denetimidir.
+
+(bu istek-ölçütün) (etiket dizgesiyle) (içerik dizgesinden) (istek-karar dizgesi),
+  bu azdan çoğa istek-boysa,
+    ((içeriğin uzunluğunun) azdan çoğa istek-aralığı) doğruysa, "";
+    değilse,
+      (azın 2'den küçüklüğü) doğruysa, [etiket, " en çok ", çoğun dizge-hali, " karakter olabilir."]'ın bütünü;
+      değilse, [etiket, " ", azın dizge-hali, " ile ", çoğun dizge-hali, " karakter arasında olmalı."]'nın bütünü;
+  azdan çoğa istek-erimse,
+    (içeriğin azdan çoğa istek-sayılığı) doğruysa, "";
+    değilse, [etiket, " ", azın dizge-hali, " ile ", çoğun dizge-hali, " arasında bir sayı olmalı."]'nın bütünü;
+  istek-mektupluksa,
+    (içeriğin istek-mektup-uygunluğu) doğruysa, "";
+    değilse, [etiket, " geçerli bir adres olmalı."]'nın bütünü;
+  seçeneklerden istek-seçenekse,
+    (seçeneklerde içeriğin istek-üyeliği) doğruysa, "";
+    değilse, [etiket, " şunlardan biri olmalı: ", seçeneklerin istek-virgüllüsü, "."]'nın bütünü;
+  denetimle istek-özellikse,
+    içeriğin denetimle istek-sonucu;
+  değilse,
+    "".
+
+(bu istek-ölçütün) (ad dizgesinden) (gelen isteğine) (istek-yargı dizgesi),
+  (gelenin ad alanına) içerik dersek,
+  (adın istek-etiketine) etiket dersek,
+  bu istek-doluluksa,
+    (içeriğin istek-ıssızlığı) doğruysa, [etiket, " boş bırakılamaz."]'ın bütünü;
+    değilse, "";
+  öbürle istek-ikizlikse,
+    (içerikle (gelenin öbür alanının) eşitliği) doğruysa, "";
+    değilse, [etiket, " ile ", öbür, " aynı olmalı."]'nın bütünü;
+  değilse,
+    (içeriğin istek-ıssızlığı) doğruysa, "";
+    değilse, bunun etiketle içerikten istek-kararıdır.
+
+(bu uyarı listesinin) (ad dizgesinden) (istek-alansız uyarı listesi),
+  bu boşsa,
+    boş;
+  (alandan metinle istek-uyarının) devama ekiyse,
+    (alanla adın eşitliği) doğruysa, devamın addan istek-alansızı;
+    değilse, (alandan metinle istek-uyarının) (devamın addan istek-alansızına) ekidir.
+
+(bu kural listesinin) (gelen isteğine) (istek-bulgular uyarı listesi),
+  bu boşsa,
+    boş;
+  (alandan ölçütle iletiye istek-kuralın) devama ekiyse,
+    (devamın gelene istek-bulgularına) kalanlar dersek,
+    (ölçütün alandan gelene istek-yargısına) metin dersek,
+    (metnin boşluğu) doğruysa,
+      kalanlar;
+    değilse,
+      (iletinin boşluğu) doğruysa, (alandan metinle istek-uyarının) (kalanların alandan istek-alansızına) eki;
+      değilse, (alandan iletiyle istek-uyarının) (kalanların alandan istek-alansızına) ekidir.
+
+(*
+Kurallara uymayan alanların uyarıları. Bir alanda birden çok kural bozulursa yalnızca ilki gelir. Boş bırakılan alanda yalnızca zorunluluk ve aynılık denetlenir.
+Örnek kullanım: (("ad="yi "POST"la "/"ye ""den boşla getirişin) ["ad"ın zorunluluğu]'yla uyarıları)
+*)
+(bu isteğin) (kurallar kural listesiyle) (uyarılar uyarı listesi),
+  kuralların buna istek-bulgularıdır.
+
+(*
+Bir alanın uyarısı. Alanda sorun yoksa boş metin gelir.
+Örnek kullanım: ((("ad="yi "POST"la "/"ye ""den boşla getirişin) ["ad"ın zorunluluğu]'yla uyarılarının) "ad" iletisi)
+*)
+(bu uyarı listesinin) (ad dizge) (ileti dizgesi),
+  bu boşsa,
+    "";
+  (alandan metinle istek-uyarının) devama ekiyse,
+    (alanla adın eşitliği) doğruysa, metin;
+    değilse, devamın ad iletisidir.
+
+(bu uyarı listesinin) (istek-satırlar html listesi),
+  bu boşsa,
+    boş;
+  (alandan metinle istek-uyarının) devama ekiyse,
+    ("<li>{metin}</li>"nin ["metin"den metinle değer]'le dolgusunun) (devamın istek-satırlarına)
+      ekidir.
+
+(*
+Bütün uyarıları bir HTML listesi yapar. Uyarı yoksa boş gelir.
+Örnek kullanım: ((("ad="yi "POST"la "/"ye ""den boşla getirişin) ["ad"ın zorunluluğu]'yla uyarılarının) dökümü)
+*)
+(bu uyarı listesinin) (döküm html'i),
+  bu boşsa, ""yle ham-html;
+  değilse, "<ul>{satırlar}</ul>"nin ["satırlar"dan (bunun istek-satırlarıyla) değer]'le dolgusudur.

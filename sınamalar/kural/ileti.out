@@ -1,0 +1,6 @@
+ad: Adını yazmayı unuttun. | kod: Kod en çok 2 karakter olabilir. | yok: 
+<ul><li>Adını yazmayı unuttun.</li><li>Kod en çok 2 karakter olabilir.</li><li>&lt;b&gt; olmaz</li></ul>
+ad:  | kod: ab olmaz | yok: 
+<ul><li>ab olmaz</li></ul>
+ad:  | kod:  | yok: 
+

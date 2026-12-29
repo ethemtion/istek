@@ -1,0 +1,22 @@
+ad=Ada → 
+ → <ul><li>Ad boş bırakılamaz.</li></ul>
+ad=+%0A+ → <ul><li>Ad boş bırakılamaz.</li></ul>
+ad=Al → <ul><li>Ad 3 ile 8 karakter arasında olmalı.</li></ul>
+ad=Abdurrahman → <ul><li>Ad 3 ile 8 karakter arasında olmalı.</li></ul>
+ad=%C3%87a%C4%9Fr%C4%B1%C5%9F%C4%B1%C4%9F → 
+ad=Ada&not=uzunca → <ul><li>Not en çok 5 karakter olabilir.</li></ul>
+ad=Ada&ya%C5%9F=17 → <ul><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li></ul>
+ad=Ada&ya%C5%9F=18 → 
+ad=Ada&ya%C5%9F=120 → 
+ad=Ada&ya%C5%9F=121 → <ul><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li></ul>
+ad=Ada&ya%C5%9F=-20 → <ul><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li></ul>
+ad=Ada&ya%C5%9F=yirmi → <ul><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li></ul>
+ad=Ada&ya%C5%9F=20.5 → <ul><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li></ul>
+ad=Ada&tema=mor → <ul><li>Tema şunlardan biri olmalı: koyu, açık.</li></ul>
+ad=Ada&tema=koyu → 
+ad=Ada&parola=a&parola2=b → <ul><li>Parola2 ile parola aynı olmalı.</li></ul>
+ad=Ada&parola=a → <ul><li>Parola2 ile parola aynı olmalı.</li></ul>
+ad=Ada&parola=a&parola2=a → 
+ad=Ada&plaka=06 → <ul><li>Plaka 34 ile başlamalı.</li></ul>
+ad=Ada&plaka=34ABC → 
+ya%C5%9F=5&tema=x → <ul><li>Ad boş bırakılamaz.</li><li>Yaş 18 ile 120 arasında bir sayı olmalı.</li><li>Tema şunlardan biri olmalı: koyu, açık.</li></ul>

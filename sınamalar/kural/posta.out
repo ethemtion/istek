@@ -1,0 +1,12 @@
+ada@ornek.com → 
+a+b@alt.ornek.com.tr → 
+ada → E geçerli bir adres olmalı.
+@ornek.com → E geçerli bir adres olmalı.
+ada@ → E geçerli bir adres olmalı.
+ada@ornek → E geçerli bir adres olmalı.
+ada@.com → E geçerli bir adres olmalı.
+ada@ornek. → E geçerli bir adres olmalı.
+a@b@c.com → E geçerli bir adres olmalı.
+ada @ornek.com → E geçerli bir adres olmalı.
+ada@ornek.com
+Bcc: x@y.z → E geçerli bir adres olmalı.

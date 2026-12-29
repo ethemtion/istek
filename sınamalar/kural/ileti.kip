@@ -1,0 +1,17 @@
+isteği yükle.
+
+(bu dizgenin) (yankı-uyarısı dizgesi), [bu, " olmaz"]'ın bütünüdür.
+
+kurallar,
+  [("ad"ın zorunluluğunun) "Adını yazmayı unuttun."la özel-iletilisi, "kod"un 1'den 2'ye
+    uzunluk-sınırı, "kod"un yankı-uyarısıyla özel-kuralı, "not"un yankı-uyarısıyla özel-kuralı]'dır.
+
+(bu dizgeyi) denemek,
+  ((bunu "POST"la "/"ye ""den boşla getirişin) kurallarla uyarılarına) sorunlar dersek,
+  (["ad: ", sorunların "ad" iletisi, " | kod: ", sorunların "kod" iletisi, " | yok: ", sorunların
+    "yok" iletisi]'nin bütününü) yazıp,
+  ((sorunların dökümünün) istek-kaynağını) yazmaktır.
+
+"kod=abc&not=%3Cb%3E"yi dene.
+"ad=Ada&kod=ab"yi dene.
+"ad=Ada"yı dene.

@@ -1,17 +1,8 @@
 isteği yükle.
 
-(bu dizge listesinin) (eksiklik doğruluğu),
-  bu boşsa, doğru;
-  kelimenin devama ekiyse, yanlıştır.
-
-(bu dizgenin) (mesaj dizgesiyle) (uyarı dizgesi),
-  (((bunun kelimelerinin) eksikliğiyle) ((mesajın kelimelerinin) eksikliğinin) birleşimi) doğruysa,
-    "Adını ve mesajını yaz.";
-  değilse,
-    (((bunun uzunluğunun) 50'den büyüklüğüyle) ((mesajın uzunluğunun) 1000'den büyüklüğünün) birleşimi) doğruysa,
-      "Ad en çok 50, mesaj en çok 1000 harf olabilir.";
-    değilse,
-      "".
+kurallar,
+  ["ad"ın zorunluluğu, "ad"ın 1'den 50'ye uzunluk-sınırı, "mesaj"ın zorunluluğu, "mesaj"ın 1'den
+    1000'e uzunluk-sınırı]'dır.
 
 (klasör-bulmak dizgesi),
   bulunan için "DEFTER_KLASORU"nu çevreden-okuyup,
@@ -57,26 +48,26 @@ isteği yükle.
   bu boşsa, sayı-kadar;
   ilkin devama ekiyse, devamın (sayı-kadarla 1'in toplamından) adedidir.
 
-(bu isteği) (not dizgesiyle) (sayfa-açmak yanıtı),
+(bu isteği) (sorunlar uyarı listesiyle) (sayfa-açmak yanıtı),
   klasör için klasör-bulup,
   kayıtlar için klasörden 1'e boşla toplayıp,
-  "sayfalar/defter.html"i ["uyarı"dan notla değer, "ad"dan (bunun "ad" alanıyla) değer, "mesaj"dan
-    (bunun "mesaj" alanıyla) değer, "kayıtlar"dan kayıtlarla değer, "mesaj-sayısı"ndan ((kayıtların
-      0'dan adedinin) dizge-haliyle) değer]'le göstermektir.
+  "sayfalar/defter.html"i ["ad-uyarısı"ndan (sorunların "ad" iletisiyle) değer, "mesaj-uyarısı"ndan
+    (sorunların "mesaj" iletisiyle) değer, "ad"dan (bunun "ad" alanıyla) değer, "mesaj"dan (bunun
+      "mesaj" alanıyla) değer, "kayıtlar"dan kayıtlarla değer, "mesaj-sayısı"ndan ((kayıtların 0'dan
+        adedinin) dizge-haliyle) değer]'le göstermektir.
 
-(bu isteği) (defteri-açmak yanıtı), bunu ""yle sayfa-açmaktır.
+(bu isteği) (defteri-açmak yanıtı), bunu boşla sayfa-açmaktır.
 
 (bu isteği) (kaydetmek yanıtı),
-  (bunun "ad" alanına) ad dersek,
-  (bunun "mesaj" alanına) mesaj dersek,
-  (adın mesajla uyarısına) not dersek,
-  (notun boşluğu) doğruysa,
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  sorunlar boşsa,
     klasör için klasör-bulup,
-    oldu için ([ad, "\n", mesaj]'ın bütününü) klasörden 1'e yerleştirip,
+    oldu için ([bunun "ad" alanı, "\n", bunun "mesaj" alanı]'nın bütününü) klasörden 1'e yerleştirip,
     oldu doğruysa, "/"ye yönlendirme;
-    değilse, "500 Internal Server Error"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan "Mesajın kaydedilemedi."ye cevap;
+    değilse, ("Mesajın kaydedilemedi."nin düz-yanıtının) "500 Internal Server Error"la durumlusu;
   değilse,
-    bunu notla sayfa-açmaktır.
+    sayfa için bunu sorunlarla sayfa-açıp,
+    sayfanın "422 Unprocessable Content"le durumlusudur.
 
 rotalar, ["GET /"dan defteri-açmakla eşleme, "POST /"dan kaydetmekle eşleme]'dir.
 

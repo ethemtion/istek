@@ -1,0 +1,18 @@
+isteği yükle.
+
+(bu dizgeyi) denemek,
+  (((["e=", bunun ""den istek-kodlusu]'nun bütününü) "POST"la "/"ye ""den boşla getirişin) ["e"nin
+    posta-adresliği]'yle uyarılarına) sorunlar dersek,
+  ([bu, " → ", sorunların "e" iletisi]'nin bütününü) yazmaktır.
+
+"ada@ornek.com"u dene.
+"a+b@alt.ornek.com.tr"yi dene.
+"ada"yı dene.
+"@ornek.com"u dene.
+"ada@"yı dene.
+"ada@ornek"i dene.
+"ada@.com"u dene.
+"ada@ornek."yı dene.
+"a@b@c.com"u dene.
+"ada @ornek.com"u dene.
+"ada@ornek.com\nBcc: x@y.z"yi dene.

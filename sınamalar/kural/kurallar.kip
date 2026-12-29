@@ -1,0 +1,37 @@
+isteği yükle.
+
+(bu dizgenin) (plaka-uyarısı dizgesi),
+  ((bundan 2 alışla) "34"ün eşitliği) doğruysa, "";
+  değilse, "Plaka 34 ile başlamalı.".
+
+kurallar,
+  ["ad"ın zorunluluğu, "ad"ın 3'ten 8'e uzunluk-sınırı, "not"un 0'dan 5'e uzunluk-sınırı, "yaş"ın
+    18'den 120'ye sayı-sınırı, "e-posta"nın posta-adresliği, "tema"nın ["koyu", "açık"]'tan seçimi,
+    "parola2"nin "parola"yla aynılığı, "plaka"nın plaka-uyarısıyla özel-kuralı]'dir.
+
+(bu dizgeyi) denemek,
+  ((bunu "POST"la "/"ye ""den boşla getirişin) kurallarla uyarılarına) sorunlar dersek,
+  ([bu, " → ", (sorunların dökümünün) istek-kaynağı]'nın bütününü) yazmaktır.
+
+"ad=Ada"yı dene.
+""yi dene.
+"ad=+%0A+"yı dene.
+"ad=Al"yı dene.
+"ad=Abdurrahman"ı dene.
+"ad=%C3%87a%C4%9Fr%C4%B1%C5%9F%C4%B1%C4%9F"ı dene.
+"ad=Ada&not=uzunca"yı dene.
+"ad=Ada&ya%C5%9F=17"yi dene.
+"ad=Ada&ya%C5%9F=18"i dene.
+"ad=Ada&ya%C5%9F=120"yi dene.
+"ad=Ada&ya%C5%9F=121"i dene.
+"ad=Ada&ya%C5%9F=-20"yi dene.
+"ad=Ada&ya%C5%9F=yirmi"yi dene.
+"ad=Ada&ya%C5%9F=20.5"i dene.
+"ad=Ada&tema=mor"u dene.
+"ad=Ada&tema=koyu"yu dene.
+"ad=Ada&parola=a&parola2=b"yi dene.
+"ad=Ada&parola=a"yı dene.
+"ad=Ada&parola=a&parola2=a"yı dene.
+"ad=Ada&plaka=06"yı dene.
+"ad=Ada&plaka=34ABC"yi dene.
+"ya%C5%9F=5&tema=x"i dene.

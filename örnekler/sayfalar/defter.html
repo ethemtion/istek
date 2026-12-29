@@ -12,18 +12,21 @@
     article { border-top: 1px solid #ccc; margin-top: 1.5rem; }
     h2 { font-size: 1.1rem; margin: 1rem 0 0; }
     article p { margin: 0; }
+    [role="alert"] { margin: -0.75rem 0 1rem; color: #b00020; }
+    [role="alert"]:empty { display: none; }
   </style>
 </head>
 <body>
   <h1>Ziyaretçi defteri</h1>
   <p>Defterde {mesaj-sayısı} mesaj var.</p>
-  <p role="status">{uyarı}</p>
   <form method="post">
     <label for="ad">Adın</label>
     <input id="ad" name="ad" maxlength="50" required value="{ad}">
+    <p role="alert">{ad-uyarısı}</p>
     <label for="mesaj">Mesajın</label>
     <textarea id="mesaj" name="mesaj" rows="4" maxlength="1000" required>
 {mesaj}</textarea>
+    <p role="alert">{mesaj-uyarısı}</p>
     <button>Gönder</button>
   </form>
   {kayıtlar}

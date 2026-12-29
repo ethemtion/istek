@@ -87,3 +87,28 @@ Tarayıcıyı başka bir adrese gönderir.
 *)
 (bu dizgeye) (yönlendirme yanıtı),
   "302 Found"la ["Location"dan bunla başlık-satırı]'ndan ""ye cevaptır.
+
+(*
+Yanıtın durumunu değiştirir, başlıkları ve gövdesi aynı kalır.
+Örnek kullanım: (("Bulamadık"ın düz-yanıtının) "404 Not Found"la durumlusu)
+*)
+(bu yanıtın) (yeni dizgesiyle) (durumlu yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa, yeniyle başlıklardan gövdeye cevaptır.
+
+(bu başlık listesinin) (ad dizgesinden) (istek-ayrılmış başlık listesi),
+  bu boşsa,
+    boş;
+  (anahtardan değerle başlık-satırının) devama ekiyse,
+    (anahtarla adın eşitliği) doğruysa, devamın addan istek-ayrılmışı;
+    değilse, (anahtardan değerle başlık-satırının) (devamın addan istek-ayrılmışına) eki;
+  ilkin devama ekiyse,
+    ilkin (devamın addan istek-ayrılmışına) ekidir.
+
+(*
+Yanıta bir başlık ekler. Aynı adda bir başlık varsa yerine geçer, yalnızca Set-Cookie birden çok olabilir.
+Örnek kullanım: (("Merhaba"nın düz-yanıtının) "Cache-Control"den "no-store"la başlıklısı)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (başlıklı yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa,
+    (adla "Set-Cookie"nin eşitliği) doğruysa, durumla ((addan içerikle başlık-satırının) başlıklara ekinden) gövdeye cevap;
+    değilse, durumla ((addan içerikle başlık-satırının) (başlıkların addan istek-ayrılmışına) ekinden) gövdeye cevaptır.

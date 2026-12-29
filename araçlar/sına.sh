@@ -116,7 +116,7 @@ fi
 
 belge=0
 {
-  echo 'örnekler/merhabayı yükle.'
+  printf '%s\n' 'örnekler/merhabayı yükle.' '(bu dizgenin) (plaka-uyarısı dizgesi), "".'
   sed -n 's/.*Örnek kullanım: \(.*\)/\1./p' "$kok"/istek/*.kip
 } >"$gecici/belge.kip"
 if ! kip check -I "$kok" "$gecici/belge.kip"; then
