@@ -13,9 +13,11 @@ kurallar, ["iş"in zorunluluğu, "iş"in 1'den 100'e uzunluk-sınırı]'dır.
     dizge-haliyle) değer]'le dolgusudur.
 
 (bu isteği) (sorunlar uyarı listesiyle) (sayfa-açmak yanıtı),
-  işler için "görevler"i getirip,
-  "sayfalar/görevler.html"i ["satırlar"dan (işlerin satırla eşlemiyle) değer, "uyarı"dan (sorunların
-    "iş" iletisiyle) değer]'le göstermektir.
+  işler için "görevler"den "iş"te (bunun "ara" alanını) arayıp,
+  (bunun işlerden 20'yle dilimine) parça dersek,
+  "sayfalar/görevler.html"i ["satırlar"dan ((işlerin parçayla kesitinin) satırla eşlemiyle) değer,
+    "bağlantılar"dan (parçanın bağlantılarıyla) değer, "ara"dan (bunun "ara" alanıyla) değer,
+    "uyarı"dan (sorunların "iş" iletisiyle) değer]'le göstermektir.
 
 (bu isteği) (listeyi-açmak yanıtı), bunu boşla sayfa-açmaktır.
 

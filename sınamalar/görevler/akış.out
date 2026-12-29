@@ -16,7 +16,12 @@ Content-Type: text/html; charset=utf-8
     <button>Ekle</button>
   </form>
   <p role="alert"></p>
+  <form class="satır-form">
+    <input type="search" name="ara" value="" aria-label="Görevlerde ara" placeholder="Görevlerde ara">
+    <button>Ara</button>
+  </form>
   <ul class="görevler"></ul>
+  
 </body>
 </html>
 
@@ -26,8 +31,17 @@ Content-Type: text/html; charset=utf-8
 / → 422 Unprocessable Content
 /1/bitir → 302 Found
 [{"no":2,"iş":"\u003Cb>Kitap\u003C/b> {no}"},{"no":1,"iş":"Süt al","bitti":"evet"}]
-
+[] 
 <li>&lt;b&gt;Kitap&lt;/b&gt; {no}<form method="post" action="/2/bitir"><button>Bitti</button></form></li><li><s>Süt al</s><form method="post" action="/1/sil"><button>Sil</button></form></li>
+
+
+[kİTAP&quot;] 
+
+
+
+[süt] 
+<li><s>Süt al</s><form method="post" action="/1/sil"><button>Sil</button></form></li>
+
 
 /1/sil → 302 Found
 /1/sil → 404 Not Found

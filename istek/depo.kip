@@ -203,6 +203,48 @@ Depodaki kayıtların o sayfaya düşenleri, en yenisi başta.
   değilse,
     boşu depodan sona atlananda adetle istek-toplamaktır.
 
+(bu dizge listesinde) (aranan dizgesinin) (istek-sözcük-baş doğruluğu),
+  bu boşsa, yanlış;
+  ilkin devama ekiyse,
+    ((ilkten (arananın uzunluğu) alışla) arananın eşitliği) doğruysa, doğru;
+    değilse, devamda arananın istek-sözcük-başıdır.
+
+(bu dizgenin) (istek-yumuşak dizgesi),
+  (bunun tersinden 2 alışa) uç dersek,
+  (bundan ((bunun uzunluğuyla) 1'in farkı) alışa) kök dersek,
+  (uçla "kn"nin eşitliği) doğruysa, (kökle "g"nin birleşimi);
+  değilse,
+    (bunun sonu) yokluksa, "";
+    harfin varlığıysa,
+      harf,
+      'p''yse, (kökle "b"nin birleşimi);
+      'ç''yse, (kökle "c"nin birleşimi);
+      't''yse, (kökle "d"nin birleşimi);
+      'k''yse, (kökle "ğ"nin birleşimi);
+      değilse, budur.
+
+(bu dizge listesinde) (sözcükler dizge listesinin) (istek-tutarlık doğruluğu),
+  sözcükler boşsa, doğru;
+  ilkin devama ekiyse,
+    (bunda ilkin istek-sözcük-başı) doğruysa, bunda devamın istek-tutarlığı;
+    değilse,
+      (bunda (ilkin istek-yumuşağının) istek-sözcük-başı) doğruysa, bunda devamın istek-tutarlığı;
+      değilse, yanlıştır.
+
+(bu kayıt listesinin) (ad dizgesinde) (sözcükler dizge listesiyle) (birikim kayıt listesinden) (istek-tarama kayıt listesi),
+  bu boşsa, birikimin boştan istek-çevrim-sırası;
+  ilkin devama ekiyse,
+    ((((ilkin ad alanının) küçük-halinin) kelimelerinde) sözcüklerin istek-tutarlığı) doğruysa, devamın adda sözcüklerle (ilkin birikime ekinden) istek-taraması;
+    değilse, devamın adda sözcüklerle birikimden istek-taramasıdır.
+
+(*
+Bilgisinde aranan sözcükler geçen kayıtlar, en yenisi başta. Büyük küçük harfe bakılmaz, "kitap" araması "Kitaplar"ı da "kitabı"nı da bulur. Boş arama bütün kayıtları getirir.
+Örnek kullanım: "mesajlar"dan "mesaj"da "güzel"i aramak
+*)
+(depo dizgesinden) (ad dizgesinde) (aranan dizgesini) (aramak kayıt listesi),
+  tümü için depoyu getirip,
+  tümünün adda ((arananın küçük-halinin) kelimeleriyle) boştan istek-taramasıdır.
+
 (bu dizgenin) (istek-kayıt-dökümü json-alan listesi),
   (bunun boşluğu) doğruysa,
     boş;

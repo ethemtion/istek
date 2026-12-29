@@ -192,6 +192,7 @@ Bu işlemler dosya okuyup yazdığı için `için … -ip` biçiminde yazılır:
 | `bulunan için "mesajlar"dan 5'i bulup` | 5 numaralı kayıt, yoksa `yokluk`. Sayı yerine yoldan gelen metin de olur: `(bunun "no" parametresini)` |
 | `bulunanlar için "mesajlar"ı getirip` | Bütün kayıtlar, en yenisi başta |
 | `bulunanlar için "mesajlar"dan dilimi getirip` | Yalnızca o [sayfaya](#sayfalama) düşen kayıtlar |
+| `bulunanlar için "mesajlar"dan "mesaj"da "güzel kitap"ı arayıp` | `mesaj` bilgisinde bu sözcüklerin hepsi geçen kayıtlar |
 | `adet için "mesajlar"ı sayıp` | Kayıt sayısı |
 | `oldu için "mesajlar"dan 5'i bilgilerle değiştirip` | Verilen bilgileri değiştirir, öbürleri kalır. Kayıt yoksa `yanlış` |
 | `oldu için "mesajlar"dan 5'i silip` | Kaydı siler. Kayıt yoksa `yanlış` |
@@ -205,7 +206,9 @@ Bu işlemler dosya okuyup yazdığı için `için … -ip` biçiminde yazılır:
 - **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda kayıt eklerse biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekle yapılan iki denemede 1000 kaydın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
 - **Uzun listeler:** Binlerce kaydı bir kerede getirmeyin, `dilim` kullanın. Kip'in `eşlem` gibi liste fonksiyonları Windows'ta 1000, Linux'ta 5000 öğe civarında çöküyor. Sayfa sayfa getirince kayıt sayısı süreyi değiştirmiyor.
 
-Ekleme, bitirme ve silme yapan bir örnek: `python3 araçlar/sunucu.py örnekler/görevler.kip`.
+Aramada büyük küçük harfe bakılmaz ve sözcüğün başı yeter: "kitap" yazınca "Kitaplar" ve "kitabı" da bulunur, "al" yazınca "masal" bulunmaz. Boş arama bütün kayıtları getirir. Arama bütün kayıtları okur, 1000 kayıtta 0,8 saniye sürdü.
+
+Ekleme, arama, bitirme ve silme yapan bir örnek: `python3 araçlar/sunucu.py örnekler/görevler.kip`.
 
 ### Sayfalama
 
@@ -219,7 +222,7 @@ isteği yükle.
 (bu dizgenin) (satır html'i), "<li>{şehir}</li>"in ["şehir"den bunla değer]'le dolgusudur.
 
 (bu isteğin) (liste yanıtı),
-  (bunun (şehirlerin uzunluğundan) 2'yle dilimine) parça dersek,
+  (bunun şehirlerden 2'yle dilimine) parça dersek,
   ("<ul>{satırlar}</ul>{bağlantılar}"ın ["satırlar"dan ((şehirlerin parçayla kesitinin) satırla
     eşlemiyle) değer, "bağlantılar"dan (parçanın bağlantılarıyla) değer]'le dolgusunun) sayfasıdır.
 
@@ -228,7 +231,8 @@ isteği yükle.
 
 | Yazım | Ne yapar |
 |---|---|
-| `isteğin 57'den 20'yle dilimi` | 57 öğelik listenin gösterilecek sayfası, sayfada 20 öğe |
+| `isteğin listeden 20'yle dilimi` | Listenin gösterilecek sayfası, sayfada 20 öğe |
+| `isteğin 57'den 20'yle dilimi` | Liste elinizde değilse yalnızca kaç öğe olduğunu verirsiniz |
 | `listenin dilimle kesiti`, `dilimin bağlantıları` | Listenin o sayfaya düşen parçası, önceki ve sonraki sayfanın bağlantıları |
 
 Numara yoksa ilk sayfa, fazla büyükse son sayfa gelir. Bağlantılar adresteki öbür alanları korur, `?ara=çay` kaybolmaz.

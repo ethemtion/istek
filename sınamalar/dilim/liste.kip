@@ -1,0 +1,20 @@
+isteği yükle.
+
+(bu tam-sayının) (birikim tam-sayı listesinden) (inişli tam-sayı listesi),
+  (bunla 0'ın eşitliği) doğruysa, birikim;
+  değilse, (bunla 1'in farkının) (bunun birikime ekinden) inişlisidir.
+
+(bu tam-sayı listesinin) (döküm dizgesi),
+  bu boşsa, "";
+  ilkin devama ekiyse, [ilkin dizge-hali, " ", devamın dökümü]'nün bütünüdür.
+
+numaralar, (3000'in boştan inişlisi).
+
+(arama dizgesini) denemek,
+  (("GET"le "/"ye aramadan boşla gelişin) numaralardan 4'le dilimine) parça dersek,
+  ([arama, " → ", (numaraların parçayla kesitinin) dökümü]'nün bütününü) yazmaktır.
+
+""yi dene.
+"sayfa=2"yi dene.
+"sayfa=750"yi dene.
+"sayfa=9999"u dene.

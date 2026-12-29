@@ -4,18 +4,20 @@
   yanıt için rotaları (gövdeyi "POST"la buna ""den boşla getirişe) dağıtıp,
   yanıt durumla başlıklardan gövdeye cevapsa, ([bu, " → ", durum]'un bütününü) yazmaktır.
 
-(bu dizgeyi) açmak,
-  yanıt için rotaları ("GET"le buna ""den boşla gelişe) dağıtıp,
+(bu dizgeyi) (sorgu dizgesiyle) açmak,
+  yanıt için rotaları ("GET"le buna sorgudan boşla gelişe) dağıtıp,
   yanıt durumla başlıklardan gövdeye cevapsa, gövdeyi yazmaktır.
 
-"/görevler.json"u aç.
+"/görevler.json"u ""yle aç.
 "/"ye "iş=S%C3%BCt+al&bitti=evet"i gönder.
 "/"ye "iş=%3Cb%3EKitap%3C%2Fb%3E+%7Bno%7D"yi gönder.
 "/"ye "iş=+"ı gönder.
 "/1/bitir"e ""yi gönder.
-"/görevler.json"u aç.
-"/"yi aç.
+"/görevler.json"u ""yle aç.
+"/"yi ""yle aç.
+"/"yi "ara=k%C4%B0TAP%22"la aç.
+"/"yi "ara=s%C3%BCt"le aç.
 "/1/sil"e ""yi gönder.
 "/1/sil"e ""yi gönder.
 "/x/bitir"e ""yi gönder.
-"/görevler.json"u aç.
+"/görevler.json"u ""yle aç.

@@ -1,0 +1,38 @@
+isteği yükle.
+
+(bu kayıt listesinin) (döküm dizgesi),
+  bu boşsa,
+    "";
+  ilkin devama ekiyse,
+    [(ilkin numarasının) dizge-hali, "=", ilkin "başlık" alanı, "; ", devamın dökümü]'nün bütünüdür.
+
+(aranan dizgesini) denemek,
+  bulunanlar için "kitaplar"dan "başlık"ta arananı arayıp,
+  (["[", aranan, "] ", bulunanların dökümü]'nün bütününü) yazmaktır.
+
+(başlık dizgesini) kaydetmek,
+  yeni için ["başlık"tan başlıkla kayıt-alan, "tür"den "roman"la kayıt-alan]'ı "kitaplar"a ekleyip,
+  durmaktır.
+
+"İnce Memed"i kaydet.
+"Kitaplar ve Işık"ı kaydet.
+"Masal   kitabı"nı kaydet.
+"ALTI KİTAP & 100% Şeker"i kaydet.
+""yi kaydet.
+"Gölge ağacı"nı kaydet.
+"Rengi ve kanadı"nı kaydet.
+"kitap"ı dene.
+"KİTAP"ı dene.
+"kitap al"ı dene.
+"al"ı dene.
+"ışık kitap"ı dene.
+"ince"yi dene.
+"100% şek"i dene.
+"roman"ı dene.
+"yok"u dene.
+"ağaç"ı dene.
+"renk kanat"ı dene.
+"gölgek"i dene.
+"p"yi dene.
+""yi dene.
+"  "yi dene.
