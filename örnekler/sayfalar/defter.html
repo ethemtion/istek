@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ziyaretçi defteri</title>
+  <style>
+    body { max-width: 32rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; overflow-wrap: anywhere; }
+    label, input, textarea { display: block; font: inherit; }
+    input, textarea { box-sizing: border-box; width: 100%; margin: 0.25rem 0 1rem; padding: 0.5rem; }
+    button { padding: 0.5rem 1.5rem; font: inherit; }
+    article { border-top: 1px solid #ccc; margin-top: 1.5rem; }
+    h2 { font-size: 1.1rem; margin: 1rem 0 0; }
+    article p { margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>Ziyaretçi defteri</h1>
+  <p>Defterde {mesaj-sayısı} mesaj var.</p>
+  <p role="status">{uyarı}</p>
+  <form method="post">
+    <label for="ad">Adın</label>
+    <input id="ad" name="ad" maxlength="50" required value="{ad}">
+    <label for="mesaj">Mesajın</label>
+    <textarea id="mesaj" name="mesaj" rows="4" maxlength="1000" required>
+{mesaj}</textarea>
+    <button>Gönder</button>
+  </form>
+  {kayıtlar}
+</body>
+</html>

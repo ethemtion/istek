@@ -9,7 +9,7 @@
 #
 # X.kip'in yanına, gerekiyorsa şunlar konur:
 #   X.in      standart girdi
-#   X.env     ortam değişkenleri, her satırda AD=değer
+#   X.env     ortam değişkenleri, her satırda AD=değer; {geçici} yerine o koşuya özel boş bir klasör gelir
 #   X.yollar  -I ile verilecek klasörler, her satırda bir tane, X.kip'in klasörüne göre
 set -uo pipefail
 export LC_ALL=C.UTF-8
@@ -36,8 +36,14 @@ trap 'rm -rf "$gecici"' EXIT
 calistir() {
   local dosya="$1" tur="$2" program="$3" temel="${1%.kip}" girdi=/dev/null yol
   local -a ortam=() yollar=()
+  local bos_klasor
   [ -f "$temel.in" ] && girdi="$temel.in"
   [ -f "$temel.env" ] && mapfile -t ortam <"$temel.env"
+  if [[ "${ortam[*]}" == *'{geçici}'* ]]; then
+    bos_klasor="$(mktemp -d -p "$gecici")"
+    command -v cygpath >/dev/null && bos_klasor="$(cygpath -m "$bos_klasor")"
+    ortam=("${ortam[@]//'{geçici}'/$bos_klasor}")
+  fi
   if [ -f "$temel.yollar" ]; then
     while IFS= read -r yol; do yollar+=(-I "${dosya%/*}/$yol"); done <"$temel.yollar"
   fi

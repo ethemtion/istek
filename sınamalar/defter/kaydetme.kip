@@ -1,0 +1,20 @@
+örnekler/defteri yükle.
+
+(bu dizgeyi) göndermek,
+  yanıt için rotaları (bunu "POST"la "/"ye ""den boşla getirişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, durumu yazmaktır.
+
+(bu html listesini) dökmek,
+  bu boşsa, durmak;
+  ilkin devama ekiyse, (ilkin sayfası) durumla başlıklardan gövdeye cevapsa, gövdeyi yazıp,
+  devamı dökmektir.
+
+listelemek,
+  klasör için klasör-bulup,
+  kayıtlar için klasörden 1'e boşla toplayıp,
+  (kayıtların 0'dan adedini) yazıp,
+  kayıtları dökmektir.
+
+"ad=Ada&mesaj=%C3%87ok+g%C3%BCzel%21%0AEline+sa%C4%9Fl%C4%B1k"ı gönder.
+"ad=%3Cscript%3E&mesaj=%3Cimg+src%3Dx%3E+%7Bad%7D"yi gönder.
+listele.

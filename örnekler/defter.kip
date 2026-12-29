@@ -1,0 +1,96 @@
+isteği yükle.
+
+(bu dizge listesinin) (eksiklik doğruluğu),
+  bu boşsa, doğru;
+  kelimenin devama ekiyse, yanlıştır.
+
+(bu dizgenin) (mesaj dizgesiyle) (uyarı dizgesi),
+  (((bunun kelimelerinin) eksikliğiyle) ((mesajın kelimelerinin) eksikliğinin) birleşimi) doğruysa,
+    "Adını ve mesajını yaz.";
+  değilse,
+    (((bunun uzunluğunun) 50'den büyüklüğüyle) ((mesajın uzunluğunun) 1000'den büyüklüğünün) birleşimi) doğruysa,
+      "Ad en çok 50, mesaj en çok 1000 harf olabilir.";
+    değilse,
+      "".
+
+(klasör-bulmak dizgesi),
+  bulunan için "DEFTER_KLASORU"nu çevreden-okuyup,
+  bulunan yokluksa, "kayıtlar";
+  yerin varlığıysa, yerdir.
+
+(bu tam-sayının) (klasör dizgesinden) (dosya dizgesi),
+  [klasör, "/", bunun dizge-hali, ".txt"]'nin bütünüdür.
+
+(bu dizge listesinin) (satır-listesi html listesi),
+  bu boşsa,
+    boş;
+  ilkin devama ekiyse,
+    ("{satır}<br>"nin ["satır"dan ilkle değer]'le dolgusunun) (devamın satır-listesine) ekidir.
+
+(bu dizge listesinin) (kayıt html'i),
+  bu boşsa,
+    ""yle ham-html;
+  adın mesaja ekiyse,
+    "<article><h2>{ad}</h2><p>{mesaj}</p></article>"nin ["ad"dan adla değer, "mesaj"dan (mesajın
+      satır-listesiyle) değer]'le dolgusudur.
+
+(klasör dizgesinden) (no tam-sayısına) (birikim html listesiyle) (toplamak html listesi),
+  bulunan için (nonun klasörden dosyasından) okuyup,
+  bulunan yokluksa,
+    birikim;
+  metnin varlığıysa,
+    klasörden (noyla 1'in toplamına) (((metnin satırlarının) kaydının) birikime ekiyle) toplamaktır.
+
+(bu dizgeyi) (klasör dizgesinden) (no tam-sayısına) (yerleştirmek doğruluğu),
+  eski için (nonun klasörden dosyasından) okuyup,
+  eski yokluksa,
+    yazıldı için (nonun klasörden dosyasına) bunu yazıp,
+    son için (nonun klasörden dosyasından) okuyup,
+    son yokluksa, yanlış;
+    metnin varlığıysa,
+      (metinle bunun eşitliği) doğruysa, yazıldı;
+      değilse, bunu klasörden (noyla 1'in toplamına) yerleştirmek;
+  metnin varlığıysa,
+    bunu klasörden (noyla 1'in toplamına) yerleştirmektir.
+
+(bu html listesinin) (sayı-kadar tam-sayısından) (adet tam-sayısı),
+  bu boşsa, sayı-kadar;
+  ilkin devama ekiyse, devamın (sayı-kadarla 1'in toplamından) adedidir.
+
+(bu isteği) (not dizgesiyle) (sayfa-açmak yanıtı),
+  klasör için klasör-bulup,
+  kayıtlar için klasörden 1'e boşla toplayıp,
+  "sayfalar/defter.html"i ["uyarı"dan notla değer, "ad"dan (bunun "ad" alanıyla) değer, "mesaj"dan
+    (bunun "mesaj" alanıyla) değer, "kayıtlar"dan kayıtlarla değer, "mesaj-sayısı"ndan ((kayıtların
+      0'dan adedinin) dizge-haliyle) değer]'le göstermektir.
+
+(bu isteği) (defteri-açmak yanıtı), bunu ""yle sayfa-açmaktır.
+
+(bu isteği) (kaydetmek yanıtı),
+  (bunun "ad" alanına) ad dersek,
+  (bunun "mesaj" alanına) mesaj dersek,
+  (adın mesajla uyarısına) not dersek,
+  (notun boşluğu) doğruysa,
+    klasör için klasör-bulup,
+    oldu için ([ad, "\n", mesaj]'ın bütününü) klasörden 1'e yerleştirip,
+    oldu doğruysa, "/"ye yönlendirme;
+    değilse, "500 Internal Server Error"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan "Mesajın kaydedilemedi."ye cevap;
+  değilse,
+    bunu notla sayfa-açmaktır.
+
+rotalar, ["GET /"dan defteri-açmakla eşleme, "POST /"dan kaydetmekle eşleme]'dir.
+
+(bu yanıtın) (hata-sayfası yanıtı),
+  bu durumla başlıklardan gövdeye cevapsa,
+    ((durumdan 3 alışla) "404"ün eşitliği) doğruysa,
+      durumla başlıklardan "Burada bir sayfa yok. Defterin adresi: /"ye cevap;
+    değilse,
+      budur.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (hata-göstermek yanıtı),
+  sonuç için bunu işleyip,
+  sonucun hata-sayfasıdır.
+
+(bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
+
+(uygulamakla hata-göstermekle) sun.
