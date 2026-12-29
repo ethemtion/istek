@@ -1,0 +1,14 @@
+/ekle 302 Found 
+/ 200 OK |Eklendi & çalıştı|
+/ 200 OK ||
+/giriş 302 Found 
+/ekle 302 Found 
+/ 200 OK Ada|Yeni|
+/ 200 OK Ada||
+/uyar 200 OK Olmadı
+/uyar 200 OK Olmadı
+/ 200 OK Ada||Dolu
+/çıkış 302 Found 
+/ 200 OK ||
+/ 200 OK |Güle güle|
+/ 200 OK ||

@@ -32,6 +32,19 @@ Oturuma bir bilgi yazar, bilgi sonraki isteklerde oturumdan okunur. Boş metin y
   bunun (addan içerikle istek-oturum-değişimiyle) istek-satırlısıdır.
 
 (*
+Ziyaretçiye yalnızca bir sonraki istekte görünen haber. Okunduğu isteğin yanıtıyla birlikte silinir, haber yoksa boş metin gelir.
+Örnek kullanım: (("GET"le "/"ye ""den boşla gelişin) "durum" haberi)
+*)
+(bu isteğin) (ad dizge) (haber dizgesi), (bunun ("!"yle adın birleşimi) oturumu).
+
+(*
+Yönlendirmeden sonra açılacak sayfaya bir kez görünecek bir haber bırakır.
+Örnek kullanım: (("/"ye yönlendirmenin) "durum"dan "Kaydedildi."yle haberlisi)
+*)
+(bu yanıtın) (ad dizgesinden) (içerik dizgesiyle) (haberli yanıtı),
+  bunun ("!"yle adın birleşiminden) içerikle oturumlusudur.
+
+(*
 Oturuma bir bilgi yazar ve oturumun numarasını değiştirir. Giriş yapan ziyaretçi için kullanılır: eski numarayı bilen biri girişten yararlanamaz.
 Örnek kullanım: (("/"ye yönlendirmenin) "kullanıcı"dan "Ada"yla oturum-açılmışı)
 *)
@@ -75,3 +88,22 @@ Oturumu ve içindeki bütün bilgileri siler.
     addan içerikle istek-oturum-değişimiyse, durumun eskiden ada içerikle istek-işlenmişi;
     istek-oturum-yenilenişiyse, durumun eskiden istek-yenilenmişi;
     istek-oturum-kapanışıysa, istek-siliniştir.
+
+(bu dizgenin) (istek-kalıcı dizgesi),
+  (bunun boşluğu) doğruysa, "";
+  değilse,
+    (bunda '&'ın 0'dan istek-konumuna) son dersek,
+    (bundan son alışa) çift dersek,
+    ((bundan (sonla 1'in toplamı) bırakışın) istek-kalıcısına) devam dersek,
+    ((çiftten 3 alışla) "%21"in eşitliği) doğruysa, devam;
+    değilse,
+      (devamın boşluğu) doğruysa, çift;
+      değilse, [çift, "&", devam]'ın bütünüdür.
+
+(bu başlık listesinin) (eski dizgesinden) (istek-oturum-kararı istek-oturum-durumu),
+  (eskinin istek-kalıcısına) kalıcı dersek,
+  (bunun kalıcıdan istek-oturum-sonucuna) sonuç dersek,
+  (kalıcıyla eskinin eşitliği) doğruysa, sonuç;
+  değilse,
+    sonuç istek-aynılıksa, kalıcıyla istek-yazılış;
+    değilse, sonuçtur.

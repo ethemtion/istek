@@ -1,0 +1,55 @@
+isteği yükle.
+
+(bu isteğin) (ana yanıtı),
+  ([bunun "kullanıcı" oturumu, "|", bunun "durum" haberi, "|", bunun "hata" haberi]'nin bütününün)
+    düz-yanıtıdır.
+
+(bu isteğin) (ekleme yanıtı), ("/"ye yönlendirmenin) "durum"dan (bunun "n" alanıyla) haberlisidir.
+
+(bu isteğin) (uyarma yanıtı), ("Olmadı"nın düz-yanıtının) "hata"dan "Dolu"yla haberlisidir.
+
+(bu isteğin) (giriş yanıtı),
+  (("/"ye yönlendirmenin) "kullanıcı"dan "Ada"yla oturum-açılmışının) "durum"dan "Hoş geldin"le
+    haberlisidir.
+
+(bu isteğin) (çıkış yanıtı),
+  (("/"ye yönlendirmenin) oturum-silinmişinin) "durum"dan "Güle güle"yle haberlisidir.
+
+rotalar,
+  ["/"dan anayla eşleme, "/ekle"den eklemeyle eşleme, "/uyar"dan uyarmayla eşleme, "/giriş"ten
+    girişle eşleme, "/çıkış"tan çıkışla eşleme]'dir.
+
+(bu yanıtın) (sonraki dizgesinden) (yeni-çerez dizgesi),
+  bu durumla başlıklardan gövdeye cevapsa,
+    başlıklar,
+    (addan değerle başlık-satırının) devama ekiyse,
+      (adla "Set-Cookie"nin eşitliği) doğruysa, değer;
+      değilse, sonraki;
+    değilse, sonrakidir.
+
+(bu dizgeye) (sorgu dizgesinden) (çerezler dizgesiyle) (gezmek dizgesi),
+  saklanan için çerezleri istek-oturum-okuyup,
+  (""yi "GET"le buna sorgudan boşla saklananda istek-toplanışa) gelen dersek,
+  yanıt için rotaları gelene dağıtıp,
+  sonuç için yanıtı saklanandan istek-oturumu-işleyip,
+  sonuç durumla başlıklardan gövdeye cevapsa, ([bu, " ", durum, " ", gövde]'nin bütününü) yazıp,
+  (sonucun çerezlerden yeni-çerezi).
+
+denemek,
+  ilk için "/ekle"ye "n=Eklendi%20%26%20%C3%A7al%C4%B1%C5%9Ft%C4%B1"den ""yle gezip,
+  ikinci için "/"ye ""den ilkle gezip,
+  a için "/"ye ""den ikinciyle gezip,
+  üçüncü için "/giriş"e ""den ikinciyle gezip,
+  b için "/ekle"ye "n=Yeni"den üçüncüyle gezip,
+  c için "/"ye ""den üçüncüyle gezip,
+  d için "/"ye ""den üçüncüyle gezip,
+  e için "/uyar"a ""den üçüncüyle gezip,
+  f için "/uyar"a ""den üçüncüyle gezip,
+  g için "/"ye ""den üçüncüyle gezip,
+  dördüncü için "/çıkış"a ""den üçüncüyle gezip,
+  h için "/"ye ""den üçüncüyle gezip,
+  i için "/"ye ""den dördüncüyle gezip,
+  j için "/"ye ""den dördüncüyle gezip,
+  durmaktır.
+
+dene.

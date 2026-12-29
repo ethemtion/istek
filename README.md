@@ -344,6 +344,8 @@ rotaları sun.
 | `yanıtın "sepet"ten "3"le oturumlusu` | Oturuma bir bilgi yazar, boş metin yazmak bilgiyi siler |
 | `yanıtın "kullanıcı"dan "Ada"yla oturum-açılmışı` | Giriş yapınca kullanılır: bilgiyi yazar, oturumun numarasını değiştirir |
 | `yanıtın oturum-silinmişi` | Çıkış yapınca kullanılır: oturumu siler |
+| `yanıtın "durum"dan "Kaydedildi."yle haberlisi` | Yönlendirilen sayfada bir kez görünecek bir haber bırakır |
+| `isteğin "durum" haberi` | O haber. Okunduğu istekten sonra silinir, yoksa boş |
 
 Her oturum bir dosyadır. Dosyalar uygulamanın yanındaki `oturumlar/` klasöründe durur, bu klasörü siz oluşturun. Klasör yoksa oturuma yazan sayfa 500 döner. Başka bir klasör için `OTURUM_KLASORU` ortam değişkenine tam yolu yazın, derlenmiş programda bu gereklidir.
 

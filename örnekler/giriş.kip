@@ -3,7 +3,7 @@ isteği yükle.
 (bu dizgeyle) (form-açmak yanıtı), "sayfalar/giriş.html"i ["uyarı"dan bunla değer]'le göstermektir.
 
 (bu isteği) (ana-sayfayı-açmak yanıtı),
-  ((bunun "kullanıcı" oturumunun) boşluğu) doğruysa, ""yle form-açmak;
+  ((bunun "kullanıcı" oturumunun) boşluğu) doğruysa, (bunun "uyarı" haberiyle) form-açmak;
   değilse, "/panel"e yönlendirmedir.
 
 (verilen dizgesiyle) (beklenen dizge olasılığının) (parola-uygunluğu doğruluğu),
@@ -19,7 +19,8 @@ isteği yükle.
   değilse,
     "Ad ya da parola yanlış."la form-açmaktır.
 
-(bu isteğin) (çıkış yanıtı), ("/"ye yönlendirmenin) oturum-silinmişidir.
+(bu isteğin) (çıkış yanıtı),
+  (("/"ye yönlendirmenin) oturum-silinmişinin) "uyarı"dan "Çıkış yaptın."la haberlisidir.
 
 (bu isteği) (paneli-açmak yanıtı),
   "sayfalar/panel.html"i ["ad"dan (bunun "kullanıcı" oturumuyla) değer]'le göstermektir.

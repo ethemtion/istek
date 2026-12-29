@@ -136,7 +136,7 @@ istek-oturum-hatası,
 (bu yanıtı) (saklanan istek-saklananından) (istek-oturumu-işlemek yanıtı),
   (saklananın istek-oturum-numarasına) no dersek,
   bu durumla başlıklardan gövdeye cevapsa,
-    (başlıkların (saklananın istek-oturum-verisinden) istek-oturum-sonucu) istek-aynılıksa, bu;
+    (başlıkların (saklananın istek-oturum-verisinden) istek-oturum-kararı) istek-aynılıksa, bu;
     veriyle istek-yazılışsa, bunu veriyle nodan istek-oturumu-saklamak;
     veriyle istek-yenilenişse, bunu veriyle nodan istek-oturumu-yenilemek;
     istek-silinişse, bunu nodan istek-oturumu-kapatmaktır.
