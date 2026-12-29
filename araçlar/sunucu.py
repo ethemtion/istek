@@ -91,6 +91,10 @@ class Sunucu(BaseHTTPRequestHandler):
 
 
 def main():
+    # Git Bash penceresi UTF-8 gösterir, Python ise oraya Windows'un yerel kodlamasıyla yazar:
+    # https://docs.python.org/3/library/sys.html#sys.stdout
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__.strip())
     uygulama = Path(sys.argv[1]).resolve()

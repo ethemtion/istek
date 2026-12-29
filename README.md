@@ -114,7 +114,7 @@ python3 araçlar/sunucu.py örnekler/defter.kip
 Her mesaj `örnekler/kayıtlar/` altında ayrı bir dosyadır: `1.txt`, `2.txt`. Başka bir klasör için `DEFTER_KLASORU` ortam değişkenine tam yolu yazın. Derlenmiş programda bu gereklidir, yoksa program derlendiği klasöre yazmaya çalışır.
 
 - **Mesaj silmek:** Dosyanın içini boşaltın. Dosyayı silerseniz ondan sonraki mesajlar görünmez.
-- **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda gönderirse mesajlardan biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekte 500 mesajın 3'ü kayboldu. Linux'ta derlenmiş programı `flock /tam/yol/kilit ./defter` ile çalıştırınca hiçbiri kaybolmadı.
+- **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda gönderirse mesajlardan biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekte 500 mesajın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
 - **Yayına almadan önce:** Defterde giriş, CSRF ve istenmeyen mesaj koruması yok.
 
 ### Ara katman
@@ -149,13 +149,32 @@ Bütün uygulama da sarılabilir. Katman o zaman hiçbir rotaya uymayan istekler
 
 Katman adında `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. Kip şimdilik `denetlemek`, `hazırlamak` gibi türemiş fiilleri fonksiyon olarak verirken tanımıyor.
 
-x86-64 Linux'ta uygulamayı tek dosyaya derleyebilirsiniz. Çıkan program bir CGI programıdır, `sunucu.py` onu da çalıştırır:
+### Web sunucusunda çalıştırmak
+
+`sunucu.py` yalnızca geliştirme içindir. Gerçek bir web sunucusu için uygulamayı x86-64 Linux'ta tek dosyaya derleyin:
 
 ```bash
 kip compile -o uygulamam uygulamam.kip
 ```
 
-Şablon dosyaları programın içine girmez. Programı başka bir yere taşırsanız `sayfalar/` klasörünü de taşıyın ve programı o klasörün yanında çalıştırın.
+Çıkan dosya bir CGI programıdır, onu bir web sunucusu çalıştırır. Şablonlar programın içine girmez, `sayfalar/` klasörünü yanına koyun.
+
+Örneğin ziyaretçi defterini [lighttpd](https://www.lighttpd.net) ile yayınlamak için `/srv/defter` klasörüne derlenmiş `defter` programını, `örnekler/sayfalar/` klasörünü, boş bir `kayıtlar/` klasörünü ve çalıştırılabilir bir `defter.cgi` dosyası koyun:
+
+```sh
+#!/bin/sh
+export DEFTER_KLASORU=/srv/defter/kayıtlar
+exec flock /srv/defter/kayıtlar/kilit ./defter
+```
+
+Web sunucusunun kullanıcısı `kayıtlar/` klasörüne yazabilmeli. `flock` istekleri sıraya sokar, dosyaya yazmayan uygulamalarda gerekmez. Bütün adresleri programa gönderen lighttpd ayarı:
+
+```lighttpd
+server.document-root = "/srv/defter"
+server.modules += ( "mod_rewrite", "mod_cgi" )
+url.rewrite-once = ( "^/(.*)$" => "/defter.cgi/$1" )
+cgi.assign = ( ".cgi" => "" )
+```
 
 ## Nasıl çalışıyor
 
@@ -163,8 +182,8 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## Sırada ne var
 
-1. İlk sürüm
-2. Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
+- Çerez, oturum ve CSRF koruması
+- Kayıt tutma: Kip'te standart hataya yazma olmadığı için bekliyor
 
 ## Testler
 
