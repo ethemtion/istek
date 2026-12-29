@@ -1,0 +1,11 @@
+/dosya/a → 200 OK, dosya [a]
+/dosya/a/b/c.txt → 200 OK, dosya [a/b/c.txt]
+/dosya/a/ → 200 OK, dosya [a/]
+/dosya/ → 200 OK, dosya []
+/dosya → 200 OK, dosya []
+/dosyalar/a → 404 Not Found, yok [dosyalar/a]
+/istek/sürüm/v1/0/indir → 200 OK, istek sürümü [v1/0]
+/istek/sürüm/indir → 200 OK, istek sürümü []
+/selam/{isim} → 200 OK, selam {isim}
+/selam/ → 404 Not Found, yok [selam/]
+/ → 404 Not Found, yok []

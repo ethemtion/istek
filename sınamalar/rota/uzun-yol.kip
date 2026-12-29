@@ -10,8 +10,10 @@ isteği yükle.
   bu durumla başlıklardan gövdeye cevapsa, durumu yazmaktır.
 
 (bu dizgeyi) denemek,
-  yanıt için ["/git/{yer}"den gitle eşleme]'yi ("GET"le buna ""den boşla gelişe) dağıtıp,
+  yanıt için ["/git/{yer}"den gitle eşleme, "/al/{yer...}"den gitle eşleme]'yi ("GET"le buna ""den
+    boşla gelişe) dağıtıp,
   yanıtı ölçmektir.
 
 (8000'in "a"yla "/git/"den dolgusunu) dene.
 (8000'in "/"yle ""den dolgusunu) dene.
+(8000'in "/"yle "/al"dan dolgusunu) dene.

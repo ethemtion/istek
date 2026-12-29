@@ -1,0 +1,35 @@
+isteği yükle.
+
+(bu isteğin) (dosya-sayfası yanıtı),
+  (["dosya [", bunun "yol" parametresi, "]"]'nın bütününün) düz-yanıtıdır.
+
+(bu isteğin) (sürüm-sayfası yanıtı),
+  ([bunun "proje" parametresi, " sürümü [", bunun "sürüm" parametresi, "]"]'nın bütününün)
+    düz-yanıtıdır.
+
+(bu isteğin) (selam yanıtı), (["selam ", bunun "isim" parametresi]'nin bütününün) düz-yanıtıdır.
+
+(bu isteğin) (yedek yanıtı),
+  ((["yok [", bunun "yol" parametresi, "]"]'nın bütününün) düz-yanıtının) "404 Not Found"la
+    durumlusudur.
+
+rotalar,
+  ["/dosya/{yol...}"dan dosya-sayfasıyla eşleme, "/{proje}/sürüm/{sürüm...}/indir"den
+    sürüm-sayfasıyla eşleme, "/selam/{isim}"den selamla eşleme, "/{yol...}"dan yedekle eşleme]'dir.
+
+(bu dizgeyi) denemek,
+  yanıt için rotaları ("GET"le buna ""den boşla gelişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa,
+    ([bu, " → ", durum, ", ", gövde]'nin bütününü) yazmaktır.
+
+"/dosya/a"yı dene.
+"/dosya/a/b/c.txt"yi dene.
+"/dosya/a/"yı dene.
+"/dosya/"yı dene.
+"/dosya"yı dene.
+"/dosyalar/a"yı dene.
+"/istek/sürüm/v1/0/indir"i dene.
+"/istek/sürüm/indir"i dene.
+"/selam/{isim}"i dene.
+"/selam/"yı dene.
+"/"yı dene.

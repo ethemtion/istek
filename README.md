@@ -54,6 +54,7 @@ Uygulamanızda kullanabilecekleriniz:
 |---|---|
 | `"/yol"dan işleyiciyle eşleme` | Bir yolu bir işleyiciye bağlar |
 | `"/selam/{isim}"den işleyiciyle eşleme` | `{isim}` yerine gelen her metne uyar |
+| `"/dosya/{yol...}"dan işleyiciyle eşleme` | `{yol...}` yolun geri kalanının tamamına uyar, boş da olabilir. En sona yazılan `"/{yol...}"` başka rotaya uymayan her adresi yakalar |
 | `"POST /yol"dan işleyiciyle eşleme` | Yalnızca POST kabul eder, öbür yöntemlere 405 döner |
 | `rotaları sun` | Gelen isteği, yolu uyan ilk rotaya verir |
 | `işleyiciyle sun` | Gelen isteği tek bir işleyiciye verir, ara katmanla sarılmış uygulama böyle sunulur |
@@ -406,6 +407,33 @@ Bütün uygulama da sarılabilir. Katman o zaman hiçbir rotaya uymayan istekler
 
 (uygulamakla hata-göstermekle) sun.
 ```
+
+Bir grup sayfa da tek katmanla sarılabilir. Grubun rotaları ikinci bir listede durur, `{yol...}` o adresle başlayan bütün istekleri oraya gönderir:
+
+```
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"nın düz-yanıtıdır.
+
+(bu isteğin) (panel yanıtı), "Panel"in düz-yanıtıdır.
+
+(bu isteğin) (üye-listesi yanıtı), "Üyeler"in düz-yanıtıdır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (giriş-istemek yanıtı),
+  ((bunun sorgusuyla) "anahtar=123"ün eşitliği) doğruysa, bunu işlemek;
+  değilse, "/"ye yönlendirmedir.
+
+yönetim, ["/yönetim"den panelle eşleme, "/yönetim/üyeler"den üye-listesiyle eşleme]'dir.
+
+(bu isteği) (yönetmek yanıtı), yönetimi buna dağıtmaktır.
+
+rotalar,
+  ["/"dan karşılamayla eşleme, "/yönetim/{yol...}"dan (yönetmekle giriş-istemekle) eşleme]'dir.
+
+rotaları sun.
+```
+
+Gruba sonradan eklediğiniz sayfa kendiliğinden korunur, ayrıca sarmanız gerekmez.
 
 İki katman `((uygulamakla içtekiyle) dıştakiyle) sun` biçiminde iç içe geçer, dıştaki önce çalışır.
 

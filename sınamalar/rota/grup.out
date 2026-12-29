@@ -1,0 +1,9 @@
+GET /? → 200 OK, Ana sayfa
+GET /yönetim? → 302 Found, 
+GET /yönetim/üyeler/3? → 302 Found, 
+GET /yönetim/yok? → 302 Found, 
+GET /yönetim?anahtar=123 → 200 OK, Panel
+GET /yönetim/üyeler/3?anahtar=123 → 200 OK, Üye 3
+POST /yönetim/üyeler/3?anahtar=123 → 405 Method Not Allowed, Bu adres bu yöntemi kabul etmiyor.
+GET /yönetim/yok?anahtar=123 → 404 Not Found, Sayfa bulunamadı.
+GET /yönetimsiz?anahtar=123 → 404 Not Found, Sayfa bulunamadı.

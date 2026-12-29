@@ -4,7 +4,7 @@ istek/çekirdeği yükle.
 
 (*
 Bir yolu, o yola gelen istekleri yanıtlayan işleyiciyle eşler.
-Yolda {ad} her metne uyar. Başa yöntem yazılırsa rota yalnızca o yöntemi kabul eder.
+Yolda {ad} her metne, {ad...} yolun geri kalanının tamamına uyar. Başa yöntem yazılırsa rota yalnızca o yöntemi kabul eder.
 Örnek kullanım: ("GET /selam/{isim}"den karşılamayla eşleme)
 *)
 Bir rota ya bir dizgeden bir isteğin yanıtıyla eşleme olabilir.

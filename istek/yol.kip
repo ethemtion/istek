@@ -1,3 +1,4 @@
+istek/metni yükle.
 istek/çekirdeği yükle.
 
 (bu dizgede) (aranan karakterin) (i tam-sayısından) (istek-konum tam-sayısı),
@@ -24,6 +25,8 @@ istek/çekirdeği yükle.
 (bu dizgenin) (istek-değişken-adı dizgesi),
   (bundan 1 bırakıştan) ((bunun uzunluğuyla) 2'nin farkı) alıştır.
 
+(bu dizgenin) (istek-kuyrukluk doğruluğu), ((bunun tersinden) 3 alışla) "..."nın eşitliğidir.
+
 Bir istek-uyum ya istek-aykırılık ya da bir parametre listesiyle istek-uygunluk olabilir.
 
 (bu dizge listesiyle) (şu dizge listesinin) (değerler parametre listesinden) (istek-eşleşme istek-uyumu),
@@ -33,12 +36,22 @@ Bir istek-uyum ya istek-aykırılık ya da bir parametre listesiyle istek-uygunl
   kalıbın kalana ekiyse,
     şu boşsa, istek-aykırılık;
     gelenin devama ekiyse,
-      (kalıpla gelenin eşitliği) doğruysa,
-        kalanla devamın değerlerden istek-eşleşmesi;
-      değilse,
-        (gelenin boşluğu) doğruysa, istek-aykırılık;
+      (kalıbın istek-değişkenliği) doğruysa,
+        (kalıbın istek-değişken-adına) ad dersek,
+        (adın istek-kuyrukluğu) doğruysa,
+          kalanla şunun değerlerden (addan ((adın uzunluğuyla) 3'ün farkı) alışa) ((şunun 0'dan istek-boyuyla) (kalanın 0'dan istek-boyunun) farkıyla) ""de istek-kuyruklusu;
         değilse,
-          (kalıbın istek-değişkenliği) doğruysa,
-            kalanla devamın (((kalıbın istek-değişken-adından) gelenle parametre-değerinin) değerlere ekinden) istek-eşleşmesi;
+          (gelenin boşluğu) doğruysa, istek-aykırılık;
           değilse,
-            istek-aykırılıktır.
+            kalanla devamın ((addan gelenle parametre-değerinin) değerlere ekinden) istek-eşleşmesi;
+      değilse,
+        (kalıpla gelenin eşitliği) doğruysa, kalanla devamın değerlerden istek-eşleşmesi;
+        değilse, istek-aykırılıktır.
+
+(bu dizge listesiyle) (şu dizge listesinin) (değerler parametre listesinden) (ad dizgesine) (fazla tam-sayısıyla) (kuyruk dizgesinde) (istek-kuyruklu istek-uyumu),
+  (fazlayla 0'ın eşitliği) doğruysa,
+    bunla şunun ((addan (kuyruktan 1 bırakışla) parametre-değerinin) değerlere ekinden) istek-eşleşmesi;
+  değilse,
+    şu boşsa, istek-aykırılık;
+    gelenin devama ekiyse,
+      bunla devamın değerlerden ada (fazlayla 1'in farkıyla) (["/", gelen, kuyruk]'un bütününde) istek-kuyruklusudur.

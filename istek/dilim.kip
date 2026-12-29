@@ -22,10 +22,6 @@ Uzun bir listenin gösterilecek sayfası: toplam kaç öğe olduğunu ve bir say
     istek-sayfa-numarasına) no dersek,
   nodan adede sığanla ((bunun sorgusunun) "sayfa"dan istek-ayıklanmışında) istek-dilimdir.
 
-(bu a listesinin) (birikim tam-sayısından) (istek-boy tam-sayısı),
-  bu boşsa, birikim;
-  ilkin devama ekiyse, devamın (birikimle 1'in toplamından) istek-boyudur.
-
 (*
 Uzun bir listenin gösterilecek sayfası, öğeleri kendisi sayar.
 Örnek kullanım: (("GET"le "/"ye "sayfa=2"den boşla gelişin) [1, 2, 3, 4, 5]'ten 2'yle dilimi)

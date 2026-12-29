@@ -1,0 +1,33 @@
+isteği yükle.
+
+(bu isteğin) (ana-sayfa yanıtı), "Ana sayfa"nın düz-yanıtıdır.
+
+(bu isteğin) (panel yanıtı), "Panel"in düz-yanıtıdır.
+
+(bu isteğin) (üye-sayfası yanıtı), (["Üye ", bunun "no" parametresi]'nin bütününün) düz-yanıtıdır.
+
+yönetim, ["/yönetim"den panelle eşleme, "GET /yönetim/üyeler/{no}"dan üye-sayfasıyla eşleme]'dir.
+
+(bu isteği) (yönetmek yanıtı), yönetimi buna dağıtmaktır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (giriş-istemek yanıtı),
+  ((bunun sorgusuyla) "anahtar=123"ün eşitliği) doğruysa, bunu işlemek;
+  değilse, "/giriş"e yönlendirmedir.
+
+rotalar,
+  ["/"dan ana-sayfayla eşleme, "/yönetim/{yol...}"dan (yönetmekle giriş-istemekle) eşleme]'dir.
+
+(yöntem dizgesiyle) (adres dizgesine) (sorgu dizgesinden) denemek,
+  yanıt için rotaları (yöntemle adrese sorgudan boşla gelişe) dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa,
+    ([yöntem, " ", adres, "?", sorgu, " → ", durum, ", ", gövde]'nin bütününü) yazmaktır.
+
+"GET"le "/"ye ""den dene.
+"GET"le "/yönetim"e ""den dene.
+"GET"le "/yönetim/üyeler/3"e ""den dene.
+"GET"le "/yönetim/yok"a ""den dene.
+"GET"le "/yönetim"e "anahtar=123"ten dene.
+"GET"le "/yönetim/üyeler/3"e "anahtar=123"ten dene.
+"POST"la "/yönetim/üyeler/3"e "anahtar=123"ten dene.
+"GET"le "/yönetim/yok"a "anahtar=123"ten dene.
+"GET"le "/yönetimsiz"e "anahtar=123"ten dene.
