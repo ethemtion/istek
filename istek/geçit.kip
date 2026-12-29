@@ -1,0 +1,48 @@
+istek/metni yükle.
+istek/rotayı yükle.
+
+(bu dizgeyi) (istek-çevreden-okumak dizgesi),
+  bulunan için bunu çevreden-okuyup,
+  bulunan yokluksa, "";
+  değerin varlığıysa, değerdir.
+
+(istek-okumak isteği),
+  biçim için "REQUEST_METHOD"u istek-çevreden-okuyup,
+  adres için "PATH_INFO"yu istek-çevreden-okuyup,
+  arama için "QUERY_STRING"i istek-çevreden-okuyup,
+  (adresin boşluğu) doğruysa, biçimle "/"ye aramadan boşla geliş;
+  değilse, biçimle adrese aramadan boşla geliştir.
+
+(bu karakterin) (istek-satır-sonu doğruluğu),
+  (bunla '\n'in eşitliğiyle) (bunla '\r'nin eşitliğinin) birleşimidir.
+
+(bu dizgenin) (birikim dizgesinden) (istek-tek-satır dizgesi),
+  (bunun başı) yokluksa,
+    birikim;
+  harfin varlığıysa,
+    (harfin istek-satır-sonu) doğruysa,
+      (bundan 1 bırakışın) birikimden istek-tek-satırı;
+    değilse,
+      (bundan 1 bırakışın) (birikimle (harfin dizge-halinin) birleşiminden) istek-tek-satırıdır.
+
+(bu başlık listesini) istek-başlıkları-yazmak,
+  bu boşsa,
+    durmak;
+  (addan değerle başlık-satırının) devama ekiyse,
+    ([ad, ": ", değerin ""den istek-tek-satırı]'nın bütününü) yazıp,
+    devamı istek-başlıkları-yazmaktır.
+
+(bu yanıtı) istek-göndermek,
+  bu durumla başlıklardan gövdeye cevapsa, ("Status: "le durumun birleşimini) yazıp,
+  başlıkları istek-başlıkları-yazıp,
+  ""yi yazıp,
+  gövdeyi yazmaktır.
+
+(*
+Gelen isteği, yolu uyan ilk rotanın işleyicisine verir ve yanıtını web sunucusuna yazar.
+Örnek kullanım: rotaları sunmak
+*)
+(bu rota listesini) sunmak,
+  gelen için istek-okuyup,
+  sonuç için bunu gelene istek-dağıtıp,
+  sonucu istek-göndermektir.

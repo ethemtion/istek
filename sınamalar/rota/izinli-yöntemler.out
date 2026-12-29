@@ -1,0 +1,5 @@
+Status: 405 Method Not Allowed
+Content-Type: text/plain; charset=utf-8
+Allow: GET, HEAD, POST
+
+Bu adres bu yöntemi kabul etmiyor.

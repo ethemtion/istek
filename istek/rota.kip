@@ -1,0 +1,61 @@
+istek/metni yükle.
+istek/yolu yükle.
+istek/çekirdeği yükle.
+
+(*
+Bir yolu, o yola gelen istekleri yanıtlayan işleyiciyle eşler.
+Yolda {ad} her metne uyar. Başa yöntem yazılırsa rota yalnızca o yöntemi kabul eder.
+Örnek kullanım: ("GET /selam/{isim}"den karşılamayla eşleme)
+*)
+Bir rota ya bir dizgeden bir isteğin yanıtıyla eşleme olabilir.
+
+istek-bulunamadı,
+  "404 Not Found"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan
+    "Sayfa bulunamadı."ya cevaptır.
+
+(bu dizgenin) (istek-yöntem-reddi yanıtı),
+  "405 Method Not Allowed"la ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı,
+    "Allow"dan bunla başlık-satırı]'ndan "Bu adres bu yöntemi kabul etmiyor."a cevaptır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (istek-işletmek yanıtı), bunu işlemektir.
+
+(bu dizgenin) (istek-kalıp-yöntemi dizgesi),
+  ((bundan 1 alışla) "/"nin eşitliği) doğruysa, "";
+  değilse, bundan (bunda ' 'un 0'dan istek-konumu) alıştır.
+
+(bu dizgenin) (istek-kalıp-yolu dizgesi),
+  ((bundan 1 alışla) "/"nin eşitliği) doğruysa, bu;
+  değilse, bundan ((bunda ' 'un 0'dan istek-konumuyla) 1'in toplamı) bırakıştır.
+
+(bu dizgenin) (yöntem dizgesine) (istek-yöntem-uygunluğu doğruluğu),
+  bu, ""'ysa, doğru;
+  "GET"'se, (yöntemle "GET"in eşitliğiyle) (yöntemle "HEAD"in eşitliğinin) birleşimi;
+  değilse, bunla yöntemin eşitliğidir.
+
+(bu dizgenin) (istek-izin-adı dizgesi),
+  bu,
+  "GET"'se, "GET, HEAD";
+  değilse, budur.
+
+(bu dizgeyle) (yöntem dizgesinin) (istek-izinler dizgesi),
+  (bunun boşluğu) doğruysa, yöntemin istek-izin-adı;
+  değilse, [bu, ", ", yöntemin istek-izin-adı]'nın bütünüdür.
+
+(bu isteğin) (parametreler parametre listesiyle) (istek-parametreli isteği),
+  bu biçimle adrese aramadan eskilerle gelişse, biçimle adrese aramadan parametrelerle geliştir.
+
+(bu rota listesini) (şu isteğe) (parçalar dizge listesiyle) (izinliler dizgesinden) (istek-aramak yanıtı),
+  bu boşsa,
+    (izinlilerin boşluğu) doğruysa, istek-bulunamadı;
+    değilse, izinlilerin istek-yöntem-reddi;
+  (kalıptan işleyiciyle eşlemenin) devama ekiyse,
+    (((kalıbın istek-kalıp-yolunun) istek-ters-parçalarıyla) parçaların boştan istek-eşleşmesi) istek-aykırılıksa,
+      devamı şuna parçalarla izinlilerden istek-aramak;
+    parametrelerle istek-uygunluksa,
+      ((kalıbın istek-kalıp-yönteminin) (şunun yöntemine) istek-yöntem-uygunluğu) doğruysa,
+        (şunun parametrelerle istek-parametrelisini) işleyiciyle istek-işletmek;
+      değilse,
+        devamı şuna parçalarla (izinlilerle (kalıbın istek-kalıp-yönteminin) istek-izinlerinden) istek-aramaktır.
+
+(bu rota listesini) (şu isteğe) (istek-dağıtmak yanıtı),
+  bunu şuna ((şunun yolunun) istek-ters-parçalarıyla) ""den istek-aramaktır.

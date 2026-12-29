@@ -1,0 +1,7 @@
+/derleme/
+/uygulamam
+/uygulamam.kip
+*.exe
+.vscode/
+.DS_Store
+Thumbs.db

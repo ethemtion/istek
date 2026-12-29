@@ -1,0 +1,20 @@
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba dünya!"nın düz-yanıtıdır.
+
+(bu isteğin) (selam yanıtı), (["Selam ", bunun "isim" parametresi]'nin bütününün) düz-yanıtıdır.
+
+(bu isteğin) (yankı yanıtı),
+  ([bunun yöntemi, " isteği geldi, sorgusu: ", bunun sorgusu]'nun bütününün) düz-yanıtıdır.
+
+(bu isteği) (zar-atmak yanıtı),
+  sayı için 1'den 6'ya sayı-çekip,
+  (["Zar: ", sayının dizge-hali, " geldi"]'nin bütününün) düz-yanıtıdır.
+
+(bu isteğin) (eski yanıtı), "/"ye yönlendirmedir.
+
+rotalar,
+  ["/"dan karşılamayla eşleme, "/selam/{isim}"den selamla eşleme, "/yankı"dan yankıyla eşleme,
+    "/zar"dan zar-atmakla eşleme, "/eski"den eskiyle eşleme]'dir.
+
+rotaları sun.

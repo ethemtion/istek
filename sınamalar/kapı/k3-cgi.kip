@@ -1,0 +1,23 @@
+(* CGI yanıtı: başlıklar, boş bir satır, gövde.
+   https://www.rfc-editor.org/rfc/rfc3875#section-6.2.1 *)
+(bu dizgeyi) sunmak,
+  bu, "/"'ysa,
+    "Content-Type: text/plain; charset=utf-8"i yazıp,
+    ""yi yazıp,
+    "Merhaba! ğüşıöç ĞÜŞİÖÇ"ü yazmaktır;
+  "/eski"'yse,
+    "Status: 302 Found"u yazıp,
+    "Location: /"yi yazıp,
+    ""yi yazmaktır;
+  değilse,
+    "Status: 404 Not Found"u yazıp,
+    "Content-Type: text/plain; charset=utf-8"i yazıp,
+    ""yi yazıp,
+    ("Bulunamadı: "yla bunun birleşimini) yazmaktır.
+
+yanıtlamak,
+  yol için "PATH_INFO"yu çevreden-okuyup,
+  yol yokluksa, "/"yi sunmak;
+  adresin varlığıysa, adresi sunmaktır.
+
+yanıtla.

@@ -1,0 +1,30 @@
+Bir istek ya bir dizgeyle geliş olabilir.
+
+Bir yanıt ya bir dizgeyle cevap olabilir.
+
+Bir rota ya bir dizgeden bir isteğin yanıtıyla eşleme olabilir.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"yla cevaptır.
+
+(bu isteğin) (tanıtım yanıtı), "Ben Kip"le cevaptır.
+
+(bu isteğin) (yol dizgesi),
+  bu adresle gelişse, adrestir.
+
+(bu rota listesinin) (şu isteğe) (çözüm yanıtı),
+  bu boşsa,
+    "Bulunamadı"yla cevap;
+  (adresten işleyiciyle eşlemenin) devama ekiyse,
+    (adresle (şunun yolunun) eşitliği) doğruysa,
+      şunun işleyicisidir;
+    değilse,
+      devamın şuna çözümüdür.
+
+(bu yanıtı) göstermek,
+  bu metinle cevapsa, metni yazmaktır.
+
+rotalar, ["/"dan karşılamayla eşleme, "/tanıtım"dan tanıtımla eşleme]'dir.
+
+(rotaların ("/"yla gelişe) çözümünü) göster.
+(rotaların ("/tanıtım"la gelişe) çözümünü) göster.
+(rotaların ("/yok"la gelişe) çözümünü) göster.

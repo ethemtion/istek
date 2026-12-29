@@ -1,0 +1,5 @@
+isteği yükle.
+
+(bu isteğin) (kaçak yanıtı), "/a\r\nSet-Cookie: x=1\n\n<h1>sahte</h1>"e yönlendirmedir.
+
+["/"dan kaçakla eşleme]'yi sun.

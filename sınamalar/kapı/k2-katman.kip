@@ -1,0 +1,21 @@
+Bir istek ya bir dizgeyle geliş olabilir.
+
+Bir yanıt ya bir dizgeyle cevap olabilir.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"yla cevaptır.
+
+(bu yanıtın) (süs yanıtı),
+  bu metinle cevapsa, ("*"la metnin birleşimiyle) cevaptır.
+
+(bu isteğin) (işleyici isteğin yanıtıyla) (süsleme yanıtı), (bunun işleyicisinin) süsüdür.
+
+(bu yanıtı) göstermek,
+  bu metinle cevapsa, metni yazmaktır.
+
+(isteği (işlemek yanıtıyla)) çalıştırmak,
+  sonuç için ("/"yla gelişi) işleyip,
+  sonucu göstermektir.
+
+karşılamayla çalıştır.
+(karşılamayla süslemeyle) çalıştır.
+((karşılamayla süslemeyle) süslemeyle) çalıştır.

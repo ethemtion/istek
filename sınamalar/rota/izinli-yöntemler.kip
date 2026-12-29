@@ -1,0 +1,5 @@
+isteği yükle.
+
+(bu isteğin) (liste yanıtı), "liste"nin düz-yanıtıdır.
+
+["GET /yazılar"dan listeyle eşleme, "POST /yazılar"dan listeyle eşleme]'yi sun.

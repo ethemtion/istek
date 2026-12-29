@@ -1,0 +1,7 @@
+isteği yükle.
+
+(bu tam-sayının) (birikim dizgesinden) (dolgu dizgesi),
+  (bunla 0'ın eşitliği) doğruysa, birikim;
+  değilse, (bunla 1'in farkının) (birikimle "a"nın birleşiminden) dolgusudur.
+
+(((8000'in ""den dolgusunun) ""den istek-tek-satırının) uzunluğunu) yaz.

@@ -1,0 +1,32 @@
+Bir istek ya bir dizgeyle geliş olabilir.
+
+Bir yanıt ya bir dizgeyle cevap olabilir.
+
+Bir rota ya bir dizgeden bir isteğin yanıtıyla eşleme olabilir.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"yla cevaptır.
+
+(bu isteği) (kaydetmek yanıtı),
+  "[kayıt yazılıyor]"u yazıp,
+  "Kaydedildi"yle cevaptır.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (kayıt-tutmak yanıtı),
+  "[önce]"yi yazıp,
+  sonuç için bunu işleyip,
+  "[sonra]"yı yazıp,
+  sonuçtur.
+
+(bu yanıtı) göstermek,
+  bu metinle cevapsa, metni yazmaktır.
+
+(isteği (işlemek yanıtıyla)) çalıştırmak,
+  sonuç için ("/"yla gelişi) işleyip,
+  sonucu göstermektir.
+
+(bu rota listesini) hepsini-çalıştırmak,
+  bu boşsa, durmak;
+  (adresten işleyiciyle eşlemenin) devama ekiyse, işleyiciyle çalıştırıp,
+  devamı hepsini-çalıştırmaktır.
+
+["/"dan karşılamayla eşleme, "/kayıt"tan kaydetmekle eşleme]'yi hepsini-çalıştır.
+(kaydetmekle kayıt-tutmakla) çalıştır.

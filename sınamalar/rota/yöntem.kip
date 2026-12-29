@@ -1,0 +1,23 @@
+isteği yükle.
+
+(bu isteğin) (liste yanıtı), "liste"nin düz-yanıtıdır.
+
+(bu isteğin) (kayıt yanıtı), "kayıt"ın düz-yanıtıdır.
+
+(bu isteğin) (her yanıtı), (bunun yönteminin) düz-yanıtıdır.
+
+rotalar,
+  ["GET /yazılar"dan listeyle eşleme, "POST /yazılar"dan kayıtla eşleme, "/hepsi"nden herle
+    eşleme]'dir.
+
+(bu dizgeyle) (şu dizgeyi) denemek,
+  ([bu, " ", şu]'nun bütününü) yazıp,
+  yanıt için rotaları (bunla şuna ""den boşla gelişe) istek-dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, ([durum, " | ", gövde]'nin bütününü) yazmaktır.
+
+"GET"le "/yazılar"ı dene.
+"HEAD"le "/yazılar"ı dene.
+"POST"la "/yazılar"ı dene.
+"DELETE"le "/yazılar"ı dene.
+"DELETE"le "/hepsi"ni dene.
+"DELETE"le "/yok"u dene.

@@ -1,0 +1,12 @@
+GET /yazılar
+200 OK | liste
+HEAD /yazılar
+200 OK | liste
+POST /yazılar
+200 OK | kayıt
+DELETE /yazılar
+405 Method Not Allowed | Bu adres bu yöntemi kabul etmiyor.
+DELETE /hepsi
+200 OK | DELETE
+DELETE /yok
+404 Not Found | Sayfa bulunamadı.

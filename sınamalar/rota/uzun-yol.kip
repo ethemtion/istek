@@ -1,0 +1,17 @@
+isteği yükle.
+
+(bu isteğin) (git yanıtı), (bunun "yer" parametresine) yönlendirmedir.
+
+(bu tam-sayının) (harf dizgesiyle) (birikim dizgesinden) (dolgu dizgesi),
+  (bunla 0'ın eşitliği) doğruysa, birikim;
+  değilse, (bunla 1'in farkının) harfle (birikimle harfin birleşiminden) dolgusudur.
+
+(bu yanıtı) ölçmek,
+  bu durumla başlıklardan gövdeye cevapsa, durumu yazmaktır.
+
+(bu dizgeyi) denemek,
+  yanıt için ["/git/{yer}"den gitle eşleme]'yi ("GET"le buna ""den boşla gelişe) istek-dağıtıp,
+  yanıtı ölçmektir.
+
+(8000'in "a"yla "/git/"den dolgusunu) dene.
+(8000'in "/"yle ""den dolgusunu) dene.

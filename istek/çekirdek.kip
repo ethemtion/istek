@@ -1,0 +1,71 @@
+(*
+Yoldaki bir parametre: rotada verilen adı ve gelen değeri.
+Örnek kullanım: ("isim"den "Ada"yla parametre-değeri)
+*)
+Bir parametre ya bir dizgeden bir dizgeyle parametre-değeri olabilir.
+
+(*
+Web sunucusundan gelen istek: yöntemi, yolu, sorgusu ve yolundaki parametreler.
+Örnek kullanım: ("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle geliş)
+*)
+Bir istek ya bir dizgeyle bir dizgeye bir dizgeden bir parametre listesiyle geliş olabilir.
+
+(*
+İsteğin yöntemi: GET, POST gibi.
+Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) yöntemi)
+*)
+(bu isteğin) (yöntem dizgesi),
+  bu biçimle adrese aramadan parametrelerle gelişse, biçimdir.
+
+(*
+İstenen yol, soru işaretinden öncesi.
+Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) yolu)
+*)
+(bu isteğin) (yol dizgesi),
+  bu biçimle adrese aramadan parametrelerle gelişse, adrestir.
+
+(*
+Adresin soru işaretinden sonrası, çözülmemiş hâliyle.
+Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) sorgusu)
+*)
+(bu isteğin) (sorgu dizgesi),
+  bu biçimle adrese aramadan parametrelerle gelişse, aramadır.
+
+(bu parametre listesinde) (ad dizgesinin) (istek-karşılık dizgesi),
+  bu boşsa, "";
+  (anahtardan değerle parametre-değerinin) devama ekiyse,
+    (anahtarla adın eşitliği) doğruysa, değer;
+    değilse, devamda adın istek-karşılığıdır.
+
+(*
+Rotanın yolunda {ad} diye ayrılan parçaya gelen metin. Rotada o ad yoksa boştur.
+Örnek kullanım: (("GET"le "/selam/Ada"ya "renk=mavi"den ["isim"den "Ada"yla parametre-değeri]'yle gelişin) "isim" parametresi)
+*)
+(bu isteğin) (ad dizge) (parametre dizgesi),
+  bu biçimle adrese aramadan parametrelerle gelişse, parametrelerde adın istek-karşılığıdır.
+
+(*
+Yanıtın bir başlığı: adı ve değeri.
+Örnek kullanım: ("Cache-Control"den "no-store"la başlık-satırı)
+*)
+Bir başlık ya bir dizgeden bir dizgeyle başlık-satırı olabilir.
+
+(*
+Tarayıcıya dönen yanıt: durumu, başlıkları ve gövdesi.
+Örnek kullanım: ("201 Created"la ["Location"dan "/kayıt/1"le başlık-satırı]'ndan "Kaydedildi"ye cevap)
+*)
+Bir yanıt ya bir dizgeyle bir başlık listesinden bir dizgeye cevap olabilir.
+
+(*
+Dizgeyi düz metin olarak yanıtlar.
+Örnek kullanım: ("Merhaba"nın düz-yanıtı)
+*)
+(bu dizgenin) (düz-yanıt yanıtı),
+  "200 OK"yle ["Content-Type"tan "text/plain; charset=utf-8"le başlık-satırı]'ndan buna cevaptır.
+
+(*
+Tarayıcıyı başka bir adrese gönderir.
+Örnek kullanım: ("/"ye yönlendirme)
+*)
+(bu dizgeye) (yönlendirme yanıtı),
+  "302 Found"la ["Location"dan bunla başlık-satırı]'ndan ""ye cevaptır.

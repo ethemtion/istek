@@ -1,0 +1,7 @@
+isteği yükle.
+
+(bu isteğin) (kayıt yanıtı),
+  "201 Created"la ["Location"dan "/kayıt/1"le başlık-satırı, "X-Not"tan "selam"la
+    başlık-satırı]'ndan "Kaydedildi"ye cevaptır.
+
+["/"dan kayıtla eşleme]'yi sun.

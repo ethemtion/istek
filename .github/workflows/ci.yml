@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  KIP_SURUMU: 7e610743acdcdb13358e3025081260801441a3d7
+  RUST_SURUMU: 1.100.1
+
+jobs:
+  sina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: İstek'i al
+        uses: actions/checkout@v7
+        with:
+          path: istek
+
+      - name: Kip'i al (haftalık koşuda güncel hâli, yoksa sabit sürüm)
+        id: kip
+        uses: actions/checkout@v7
+        with:
+          repository: kip-dili/kip
+          ref: ${{ github.event_name == 'schedule' && 'main' || env.KIP_SURUMU }}
+          path: kip
+
+      - name: Rust'ı kur (kip compile her programı rustc ile derliyor)
+        run: |
+          rustup toolchain install "$RUST_SURUMU" --profile minimal
+          rustup default "$RUST_SURUMU"
+
+      - name: Daha önce derlenmiş Kip'i al
+        id: onbellek
+        uses: actions/cache@v6
+        with:
+          path: ~/.cargo/bin/kip
+          key: kip-${{ runner.os }}-${{ env.RUST_SURUMU }}-${{ steps.kip.outputs.commit }}
+
+      - name: Kip'i derle
+        if: steps.onbellek.outputs.cache-hit != 'true'
+        run: kip/install.sh --bin kip
+
+      - name: Testleri koş
+        run: istek/araçlar/sına.sh --derle
+
+      - name: Örnek uygulamayı HTTP üzerinden dene
+        working-directory: istek
+        run: |
+          kip compile -o merhaba örnekler/merhaba.kip
+          kapi=8080
+          for uygulama in örnekler/merhaba.kip ./merhaba; do
+            kapi=$((kapi + 1))
+            adres="http://127.0.0.1:$kapi"
+            python3 araçlar/sunucu.py "$uygulama" "$kapi" &
+            test "$(curl -sSL --retry 10 --retry-connrefused --retry-delay 1 "$adres/eski")" = 'Merhaba dünya!'
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$adres/yok")" = 404
+          done

@@ -1,0 +1,44 @@
+istek/çekirdeği yükle.
+
+(bu dizgede) (aranan karakterin) (i tam-sayısından) (istek-konum tam-sayısı),
+  (bunun i'de öğesi) yokluksa, i;
+  harfin varlığıysa,
+    (harfle arananın eşitliği) doğruysa,
+      i;
+    değilse,
+      bunda arananın (i'yle 1'in toplamından) istek-konumudur.
+
+(bu dizgenin) (birikim dizge listesinden) (istek-bölme dizge listesi),
+  (bunda '/'ın 0'dan istek-konumuna) yer dersek,
+  (yerle (bunun uzunluğunun) eşitliği) doğruysa,
+    bunun birikime eki;
+  değilse,
+    (bundan (yerle 1'in toplamı) bırakışın) ((bundan yer alışın) birikime ekinden) istek-bölmesidir.
+
+(bu dizgenin) (istek-ters-parçalar dizge listesi), bunun boştan istek-bölmesidir.
+
+(bu dizgenin) (istek-değişkenlik doğruluğu),
+  ((bundan 1 alışla) "{"nin eşitliği) doğruysa, ((bunun tersinden) 1 alışla) "}"nin eşitliği;
+  değilse, yanlıştır.
+
+(bu dizgenin) (istek-değişken-adı dizgesi),
+  (bundan 1 bırakıştan) ((bunun uzunluğuyla) 2'nin farkı) alıştır.
+
+Bir istek-uyum ya istek-aykırılık ya da bir parametre listesiyle istek-uygunluk olabilir.
+
+(bu dizge listesiyle) (şu dizge listesinin) (değerler parametre listesinden) (istek-eşleşme istek-uyumu),
+  bu boşsa,
+    şu boşsa, değerlerle istek-uygunluk;
+    değilse, istek-aykırılık;
+  kalıbın kalana ekiyse,
+    şu boşsa, istek-aykırılık;
+    gelenin devama ekiyse,
+      (kalıpla gelenin eşitliği) doğruysa,
+        kalanla devamın değerlerden istek-eşleşmesi;
+      değilse,
+        (gelenin boşluğu) doğruysa, istek-aykırılık;
+        değilse,
+          (kalıbın istek-değişkenliği) doğruysa,
+            kalanla devamın (((kalıbın istek-değişken-adından) gelenle parametre-değerinin) değerlere ekinden) istek-eşleşmesi;
+          değilse,
+            istek-aykırılıktır.

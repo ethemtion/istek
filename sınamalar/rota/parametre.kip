@@ -1,0 +1,27 @@
+isteği yükle.
+
+(bu isteğin) (yeni yanıtı), "yeni yazı"nın düz-yanıtıdır.
+
+(bu isteğin) (yazı yanıtı), (["yazı ", bunun "no" parametresi]'nin bütününün) düz-yanıtıdır.
+
+(bu isteğin) (yorum yanıtı),
+  ([bunun "no" parametresi, "-", bunun "sıra" parametresi, "-", bunun "yok" parametresi]'nin
+    bütününün) düz-yanıtıdır.
+
+rotalar,
+  ["/yazı/yeni"den yeniyle eşleme, "/yazı/{no}"dan yazıyla eşleme, "/yazı/{no}/yorum/{sıra}"dan
+    yorumla eşleme]'dir.
+
+(bu dizgeyle) (şu dizgeyi) denemek,
+  ([bu, " ", şu]'nun bütününü) yazıp,
+  yanıt için rotaları (bunla şuna ""den boşla gelişe) istek-dağıtıp,
+  yanıt durumla başlıklardan gövdeye cevapsa, ([durum, " | ", gövde]'nin bütününü) yazmaktır.
+
+"GET"le "/yazı/yeni"yi dene.
+"GET"le "/yazı/3"ü dene.
+"GET"le "/yazı/iki kelime"yi dene.
+"GET"le "/yazı/3/yorum/12"yi dene.
+"GET"le "/yazı/"yı dene.
+"GET"le "/yazı"yı dene.
+"GET"le "/yazı/3/"ü dene.
+"GET"le "/yazı/3/yorum"u dene.

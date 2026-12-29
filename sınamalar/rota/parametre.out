@@ -1,0 +1,16 @@
+GET /yazı/yeni
+200 OK | yeni yazı
+GET /yazı/3
+200 OK | yazı 3
+GET /yazı/iki kelime
+200 OK | yazı iki kelime
+GET /yazı/3/yorum/12
+200 OK | 3-12-
+GET /yazı/
+404 Not Found | Sayfa bulunamadı.
+GET /yazı
+404 Not Found | Sayfa bulunamadı.
+GET /yazı/3/
+404 Not Found | Sayfa bulunamadı.
+GET /yazı/3/yorum
+404 Not Found | Sayfa bulunamadı.
