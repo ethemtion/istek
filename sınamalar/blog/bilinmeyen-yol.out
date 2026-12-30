@@ -1,0 +1,20 @@
+Status: 404 Not Found
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa yok</title>
+  <link rel="stylesheet" href="/statik/stil.css">
+</head>
+<body>
+  <nav><a href="/">Blog</a> <a href="/yönetim">Yönetim</a></nav>
+  <p role="status"></p>
+  <h1>Sayfa yok</h1>
+  <p>Burada bir sayfa yok. <a href="/">Yazılara dön</a></p>
+
+</body>
+</html>
+

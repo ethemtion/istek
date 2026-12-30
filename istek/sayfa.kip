@@ -98,3 +98,12 @@ HTML'i sayfa olarak yanıtlar.
       başlık-satırı]'ndan (["Şablon bulunamadı: ", dosya]'nın bütününe) cevap;
   metnin varlığıysa,
     (metnin değerlerle dolgusunun) sayfasıdır.
+
+(*
+Şablon dosyasını doldurur, sonuç başka bir şablona konacak HTML parçasıdır. Dosya göstermek'teki gibi aranır, bulunamazsa yerine bunu söyleyen bir yazı gelir.
+Örnek kullanım: "sayfalar/selam.html"i ["isim"den "Ada"yla değer]'le doldurmak
+*)
+(dosya dizgesini) (değerler şablon-değeri listesiyle) (doldurmak html'i),
+  içerik için dosyadan okuyup,
+  içerik yokluksa, "Şablon bulunamadı: {dosya}"nın ["dosya"dan dosyayla değer]'le dolgusu;
+  metnin varlığıysa, metnin değerlerle dolgusudur.

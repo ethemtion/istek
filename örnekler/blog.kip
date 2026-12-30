@@ -1,0 +1,137 @@
+isteği yükle.
+
+kurallar,
+  ["başlık"ın zorunluluğu, "başlık"ın 1'den 100'e uzunluk-sınırı, "metin"in zorunluluğu, "metin"in
+    1'den 10000'e uzunluk-sınırı]'dır.
+
+(bu isteği) (ad dizgesinden) (dosya dizgesine) (değerler şablon-değeri listesiyle) (sayfa-açmak
+  yanıtı),
+  içerik için dosyayı değerlerle doldurup,
+  "sayfalar/blog/iskelet.html"i ["başlık"tan adla değer, "haber"den (bunun "durum" haberiyle) değer,
+    "içerik"ten içerikle değer]'le göstermektir.
+
+(bu isteği) (yok-demek yanıtı),
+  sayfa için bunu "Sayfa yok"tan "sayfalar/blog/yok.html"e boşla sayfa-açıp,
+  sayfanın "404 Not Found"la durumlusudur.
+
+(bu kaydın) (özet dizgesi),
+  (((bunun "metin" alanının) uzunluğunun) 200'den büyüklüğü) doğruysa,
+    ((bunun "metin" alanından) 200 alışla) "…"nın birleşimi;
+  değilse,
+    bunun "metin" alanıdır.
+
+(bu kaydın) (tanıtım html'i),
+  "<article><h2><a href=\"/yazı/{no}\">{başlık}</a></h2><p>{özet}</p></article>"nin ["no"dan ((bunun
+    numarasının) dizge-haliyle) değer, "başlık"tan (bunun "başlık" alanıyla) değer, "özet"ten (bunun
+      özetiyle) değer]'le dolgusudur.
+
+(bu isteği) (ana-sayfayı-açmak yanıtı),
+  bulunanlar için "yazılar"dan "başlık"ta (bunun "ara" alanını) arayıp,
+  (bunun bulunanlardan 10'la dilimine) parça dersek,
+  bunu "Blog"dan "sayfalar/blog/ana.html"e ["ara"dan (bunun "ara" alanıyla) değer, "yazılar"dan
+    ((bulunanların parçayla kesitinin) tanıtımla eşlemiyle) değer, "bağlantılar"dan (parçanın
+      bağlantılarıyla) değer]'le sayfa-açmaktır.
+
+(bu isteği) (yazıyı-açmak yanıtı),
+  bulunan için "yazılar"dan (bunun "no" parametresini) bulup,
+  bulunan yokluksa,
+    bunu yok-demek;
+  yazının varlığıysa,
+    bunu (yazının "başlık" alanından) "sayfalar/blog/yazı.html"e ["metin"den (yazının "metin"
+      alanıyla) değer]'le sayfa-açmaktır.
+
+(verilen dizgesiyle) (beklenen dizge olasılığının) (parola-uygunluğu doğruluğu),
+  beklenen yokluksa, yanlış;
+  asıl'ın varlığıysa, (((asılın boşluğunun) tersiyle) (verilenle asılın eşitliğinin) kesişimi).
+
+(bu isteği) (uyarı dizgesiyle) (giriş-formunu-açmak yanıtı),
+  bunu "Giriş"ten "sayfalar/blog/giriş.html"e ["uyarı"dan uyarıyla değer]'le sayfa-açmaktır.
+
+(bu isteği) (girişi-açmak yanıtı), bunu ""yle giriş-formunu-açmaktır.
+
+(bu isteği) (giriş-yapmak yanıtı),
+  parola için "PAROLA"yı çevreden-okuyup,
+  ((bunun "parola" alanıyla) parolanın parola-uygunluğu) doğruysa,
+    ("/yönetim"e yönlendirmenin) "yönetici"den "evet"le oturum-açılmışı;
+  değilse,
+    bunu "Parola yanlış."la giriş-formunu-açmaktır.
+
+(bu isteğin) (çıkış yanıtı), ("/"ye yönlendirmenin) oturum-silinmişidir.
+
+(bu isteği) (isteği (işlemek yanıtıyla)) (giriş-istemek yanıtı),
+  ((bunun "yönetici" oturumunun) boşluğu) doğruysa, "/giriş"e yönlendirme;
+  değilse, bunu işlemektir.
+
+(bu kaydın) (satır html'i),
+  "<li><a href=\"/yönetim/{no}\">{başlık}</a><form method=\"post\" action=\"/yönetim/{no}/sil\"><button>Sil</button></form></li>"nin
+    ["no"dan ((bunun numarasının) dizge-haliyle) değer, "başlık"tan (bunun "başlık" alanıyla)
+      değer]'le dolgusudur.
+
+(bu isteği) (yönetimi-açmak yanıtı),
+  adet için "yazılar"ı sayıp,
+  (bunun adetten 20'yle dilimine) parça dersek,
+  bulunanlar için "yazılar"dan parçayı getirip,
+  bunu "Yönetim"den "sayfalar/blog/yönetim.html"e ["satırlar"dan (bulunanların satırla eşlemiyle)
+    değer, "bağlantılar"dan (parçanın bağlantılarıyla) değer]'le sayfa-açmaktır.
+
+(bu isteği) (ad dizgesinden) (ilk-başlık dizgesine) (ilk-metin dizgesiyle) (sorunlar uyarı
+  listesinde) (formu-açmak yanıtı),
+  bunu addan "sayfalar/blog/düzenle.html"e ["başlık"tan ilk-başlıkla değer, "metin"den ilk-metinle
+    değer, "başlık-uyarısı"ndan (sorunların "başlık" iletisiyle) değer, "metin-uyarısı"ndan
+    (sorunların "metin" iletisiyle) değer]'le sayfa-açmaktır.
+
+(bu isteği) (ad dizgesinden) (sorunlar uyarı listesiyle) (geri-göndermek yanıtı),
+  sayfa için bunu addan (bunun "başlık" alanına) (bunun "metin" alanıyla) sorunlarda formu-açıp,
+  sayfanın "422 Unprocessable Content"le durumlusudur.
+
+(bu isteği) (yeniyi-açmak yanıtı), bunu "Yeni yazı"dan ""ye ""yle boşta formu-açmaktır.
+
+(bu isteği) (kaydetmek yanıtı),
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  sorunlar boşsa,
+    yeni için (bunun ["başlık", "metin"]'den seçkisini) "yazılar"a ekleyip,
+    yeni yokluksa, ("Yazı kaydedilemedi."nin düz-yanıtının) "500 Internal Server Error"la durumlusu;
+    değilse, ("/yönetim"e yönlendirmenin) "durum"dan "Yazı kaydedildi."yle haberlisi;
+  değilse, bunu "Yeni yazı"dan sorunlarla geri-göndermektir.
+
+(bu isteği) (düzenlemeyi-açmak yanıtı),
+  bulunan için "yazılar"dan (bunun "no" parametresini) bulup,
+  bulunan yokluksa,
+    bunu yok-demek;
+  yazının varlığıysa,
+    bunu "Yazıyı düzenle"den (yazının "başlık" alanına) (yazının "metin" alanıyla) boşta
+      formu-açmaktır.
+
+(bu isteği) (değişikliği-kaydetmek yanıtı),
+  bulunan için "yazılar"dan (bunun "no" parametresini) bulup,
+  (bunun kurallarla uyarılarına) sorunlar dersek,
+  bulunan yokluksa, bunu yok-demek;
+  yazının varlığıysa,
+    sorunlar boşsa,
+      oldu için "yazılar"dan (yazının numarasını) (bunun ["başlık", "metin"]'den seçkisiyle) değiştirip,
+      ("/yönetim"e yönlendirmenin) "durum"dan "Yazı değiştirildi."yle haberlisi;
+    değilse, bunu "Yazıyı düzenle"den sorunlarla geri-göndermektir.
+
+(bu isteği) (silmek yanıtı),
+  bulunan için "yazılar"dan (bunun "no" parametresini) bulup,
+  bulunan yokluksa, bunu yok-demek;
+  yazının varlığıysa, oldu için "yazılar"dan (yazının numarasını) silip,
+  ("/yönetim"e yönlendirmenin) "durum"dan "Yazı silindi."yle haberlisidir.
+
+yönetim,
+  ["GET /yönetim"den yönetimi-açmakla eşleme, "GET /yönetim/yeni"den yeniyi-açmakla eşleme,
+    "POST /yönetim/yeni"den kaydetmekle eşleme, "GET /yönetim/{no}"dan düzenlemeyi-açmakla eşleme,
+    "POST /yönetim/{no}"dan değişikliği-kaydetmekle eşleme, "POST /yönetim/{no}/sil"den silmekle
+    eşleme]'dir.
+
+(bu isteği) (yönetmek yanıtı), yönetimi buna dağıtmaktır.
+
+rotalar,
+  ["GET /"dan ana-sayfayı-açmakla eşleme, "GET /yazı/{no}"dan yazıyı-açmakla eşleme, "GET /giriş"ten
+    girişi-açmakla eşleme, "POST /giriş"ten giriş-yapmakla eşleme, "POST /çıkış"tan çıkışla eşleme,
+    "/yönetim/{yol...}"dan (yönetmekle giriş-istemekle) eşleme, "/{yol...}"dan yok-demekle
+    eşleme]'dir.
+
+(bu isteği) (uygulamak yanıtı), rotaları buna dağıtmaktır.
+
+(uygulamakla form-korumakla) sun.

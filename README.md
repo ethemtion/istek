@@ -100,6 +100,7 @@ rotaları sun.
 | Yazım | Ne yapar |
 |---|---|
 | `"sayfa.html"i değerlerle göstermek` | Şablon dosyasını doldurup sayfa olarak döner |
+| `"parça.html"i değerlerle doldurmak` | Şablon dosyasını doldurur, sonuç başka bir şablona konacak HTML parçasıdır |
 | `"ad"dan "Ada"yla değer` | Şablondaki `{ad}` yerine geçecek değer: metin, HTML parçası ya da HTML listesi |
 | `"<b>{ad}</b>"nin değerlerle dolgusu` | Metindeki şablonu doldurur, sonuç bir HTML parçasıdır |
 | `html'in sayfası` | HTML'i 200 ile sayfa olarak döner |
@@ -107,6 +108,30 @@ rotaları sun.
 `değer` ile verilen metin kaçışlanır: ziyaretçi `<script>` yazarsa kod olarak çalışmaz, yazı olarak görünür. Kaçışlama, metnin etiketlerin arasında ya da tırnak içindeki bir özellikte durduğunu varsayar. `<script>` ve `<style>` içine ya da `href` gibi adres bekleyen bir özelliğe ziyaretçiden gelen metni koymayın.
 
 Metnin kaçışlanmadan konması gerekiyorsa `"<b>Yeni</b>"yle ham-html` yazılır. Bunu yalnızca kendi yazdığınız HTML için kullanın.
+
+Her sayfada tekrar eden kısımlar ortak bir iskelette durabilir. `sayfalar/iskelet.html`:
+
+```html
+<!doctype html>
+<title>{başlık}</title>
+<nav><a href="/">Ana sayfa</a></nav>
+{içerik}
+```
+
+Önce sayfanın kendi parçasını doldurun, sonra onu iskelete koyun:
+
+```
+isteği yükle.
+
+(bu isteği) (karşılamak yanıtı),
+  parça için "sayfalar/selam.html"i ["isim"den (bunun "isim" alanıyla) değer]'le doldurup,
+  "sayfalar/iskelet.html"i ["başlık"tan "Selam"la değer, "içerik"ten parçayla değer]'le
+    göstermektir.
+
+rotalar, ["/"dan karşılamakla eşleme]'dir.
+
+rotaları sun.
+```
 
 Birden çok işaret kutusuna aynı adı verin, `[]` eklemeniz gerekmez. `isteğin "renk" değer-listesi` işaretlenenlerin hepsini, `isteğin "renk" alanı` yalnızca ilkini verir:
 
@@ -380,15 +405,16 @@ Kötü niyetli bir site, sizin sitenize giriş yapmış birinin tarayıcısına 
 
 Forma gizli bir alan eklemeniz gerekmez, tarayıcının gönderdiği `Sec-Fetch-Site` ve `Origin` başlıklarına bakılır. GET istekleri denetlenmez, o yüzden bir şeyi değiştiren rotaların başına `POST` yazın. Banka gibi başka bir sitenin form gönderdiği bir rotanız varsa bütün uygulamayı değil, öbür rotaları tek tek sarın.
 
-### Örnek uygulama: ziyaretçi defteri
+### Örnek uygulamalar
 
-[örnekler/defter.kip](örnekler/defter.kip) rotaları, ara katmanı, form doğrulamayı, şablonu, depoyu ve sayfalamayı 50 satırda bir arada kullanır. Denemek için:
+[örnekler/defter.kip](örnekler/defter.kip) 50 satırlık bir ziyaretçi defteri: rotalar, ara katman, form doğrulama, şablon, depo ve sayfalama. Yayına almadan önce bilin, istenmeyen mesaj koruması yok.
+
+[örnekler/blog.kip](örnekler/blog.kip) yönetim paneli olan bir blog: giriş, tek katmanla korunan yönetim sayfaları, yazı ekleme, düzenleme ve silme, arama, ortak iskelet, kendi 404 sayfası. Yönetim parolası `PAROLA` ortam değişkeninden okunur:
 
 ```bash
 python3 araçlar/sunucu.py örnekler/defter.kip
+PAROLA=deneme python3 araçlar/sunucu.py örnekler/blog.kip
 ```
-
-Yayına almadan önce bilin: defterde istenmeyen mesaj koruması yok.
 
 ### Ara katman
 
@@ -484,7 +510,7 @@ sonuç için "/panel"i açıp,
   "Panel giriş istiyor"u ((sonucun "Location" başlık-değeriyle) "/giriş"in eşitliğinden) sınamaktır.
 ```
 
-`kip -I . --exec deneme.kip` her beklenti için `geçti` ya da `DÜŞTÜ` yazar.
+`kip -I . --exec deneme.kip` her beklenti için `geçti` ya da `DÜŞTÜ` yazar. `deneme.kip` uygulamanın yanında dursun, şablonlar çalıştırılan dosyanın klasöründen aranır.
 
 | Yazım | Ne yapar |
 |---|---|

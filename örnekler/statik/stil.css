@@ -26,6 +26,7 @@ article { margin-top: 1.5rem; border-top: 1px solid #ccc; }
 article h2 { margin: 1rem 0 0; font-size: 1.1rem; }
 article p { margin: 0; white-space: pre-line; }
 nav { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.yazı { white-space: pre-line; }
 
 .satır-form { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
 .satır-form input { flex: 1; min-width: 0; }

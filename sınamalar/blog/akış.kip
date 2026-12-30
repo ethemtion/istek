@@ -1,0 +1,39 @@
+örnekler/blogu yükle.
+
+(bu dizgeyi) (açmak yanıtı), rotaları ("GET"le buna ""den boşla gelişe) dağıtmaktır.
+
+(gövde dizgesini) (adres dizgesine) (yollamak yanıtı),
+  yönetimi (gövdeyi "POST"la adrese ""den boşla getirişe) dağıtmaktır.
+
+(bu dizgeyi) (sonuç yanıtından) (parça dizgesiyle) görmek,
+  bunu ((sonucun gövde-metninde) parçanın bulunuşundan) sınamaktır.
+
+(bu dizgeyi) (sonuç yanıtından) (kod tam-sayısıyla) durumlamak,
+  bunu ((sonucun durum-koduyla) kodun eşitliğinden) sınamaktır.
+
+sonuç için "/yönetim"i açıp,
+  "Girişsiz panel giriş sayfasına gidiyor"u ((sonucun "Location" başlık-değeriyle) "/giriş"in
+    eşitliğinden) sınamaktır.
+
+sonuç için "ba%C5%9Fl%C4%B1k=&metin=m"yi "/yönetim/yeni"ye yollayıp,
+  "Başlıksız yazı kabul edilmiyor"u sonuçtan 422'yle durumlayıp,
+  "Yazılan metin formda kalıyor"u sonuçtan "[m]"yle görmektir.
+
+sonuç için "ba%C5%9Fl%C4%B1k=%3Cb%3Eİlk&metin=Merhaba"yı "/yönetim/yeni"ye yollayıp,
+  "Yazı ekleniyor"u sonuçtan 302'yle durumlamaktır.
+
+sonuç için "/yazı/1"i açıp,
+  "Başlık kaçışlı"yı sonuçtan "<h1>&lt;b&gt;İlk</h1>"le görüp,
+  "Metin görünüyor"u sonuçtan "[Merhaba]"yla görmektir.
+
+sonuç için "ba%C5%9Fl%C4%B1k=Yeni&metin=ad"ı "/yönetim/1"e yollayıp,
+  "Yazı değişiyor"u sonuçtan 302'yle durumlamaktır.
+
+sonuç için "/"yi açıp, "Listede yeni adı var"ı sonuçtan "<a href=\"/yazı/1\">Yeni</a>"yla görmektir.
+
+sonuç için ""yi "/yönetim/1/sil"e yollayıp, "Yazı siliniyor"u sonuçtan 302'yle durumlamaktır.
+
+sonuç için "/yazı/1"i açıp, "Silinen yazı bulunamıyor"u sonuçtan 404'le durumlamaktır.
+
+sonuç için ""yi "/yönetim/1/sil"e yollayıp,
+  "Olmayan yazı silinemiyor"u sonuçtan 404'le durumlamaktır.

@@ -1,0 +1,25 @@
+Status: 200 OK
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog</title>
+  <link rel="stylesheet" href="/statik/stil.css">
+</head>
+<body>
+  <nav><a href="/">Blog</a> <a href="/yönetim">Yönetim</a></nav>
+  <p role="status"></p>
+  <h1>Blog</h1>
+  <form class="satır-form">
+    <input type="search" name="ara" value="&lt;b&gt;" aria-label="Başlıklarda ara" placeholder="Başlıklarda ara">
+    <button>Ara</button>
+  </form>
+  
+  
+
+</body>
+</html>
+
