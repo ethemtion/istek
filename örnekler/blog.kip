@@ -25,12 +25,19 @@ kurallar,
     numarasının) dizge-haliyle) değer, "başlık"tan (bunun "başlık" alanıyla) değer, "özet"ten (bunun
       özetiyle) değer]'le dolgusudur.
 
-(bu isteği) (ana-sayfayı-açmak yanıtı),
-  bulunanlar için "yazılar"dan "başlık"ta (bunun "ara" alanını) arayıp,
-  (bunun bulunanlardan 10'la dilimine) parça dersek,
+(bu isteği) (bulunanlar kayıt listesinden) (parça dilimiyle) (yazıları-göstermek yanıtı),
   bunu "Blog"dan "sayfalar/blog/ana.html"e ["ara"dan (bunun "ara" alanıyla) değer, "yazılar"dan
-    ((bulunanların parçayla kesitinin) tanıtımla eşlemiyle) değer, "bağlantılar"dan (parçanın
-      bağlantılarıyla) değer]'le sayfa-açmaktır.
+    (bulunanların tanıtımla eşlemiyle) değer, "bağlantılar"dan (parçanın bağlantılarıyla) değer]'le
+    sayfa-açmaktır.
+
+(bu isteği) (ana-sayfayı-açmak yanıtı),
+  ((bunun "ara" alanının) boşluğu) doğruysa, adet için "yazılar"ı sayıp,
+  (bunun adetten 10'la dilimine) parça dersek,
+  bulunanlar için "yazılar"dan parçayı getirip,
+  bunu bulunanlardan parçayla yazıları-göstermek;
+  değilse, bulunanlar için "yazılar"dan "başlık"ta (bunun "ara" alanını) arayıp,
+  (bunun bulunanlardan 10'la dilimine) parça dersek,
+  bunu (bulunanların parçayla kesitinden) parçayla yazıları-göstermektir.
 
 (bu isteği) (yazıyı-açmak yanıtı),
   bulunan için "yazılar"dan (bunun "no" parametresini) bulup,

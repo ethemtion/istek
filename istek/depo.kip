@@ -238,12 +238,12 @@ Depodaki kayıtların o sayfaya düşenleri, en yenisi başta.
     değilse, devamın adda sözcüklerle birikimden istek-taramasıdır.
 
 (*
-Bilgisinde aranan sözcükler geçen kayıtlar, en yenisi başta. Büyük küçük harfe bakılmaz, "kitap" araması "Kitaplar"ı da "kitabı"nı da bulur. Boş arama bütün kayıtları getirir.
+Bilgisinde aranan sözcükler geçen kayıtlar, en yenisi başta. Büyük küçük harfe bakılmaz, "kitap" araması "Kitaplar"ı da "kitabı"nı da bulur. En çok 10 sözcüğe bakılır, boş arama bütün kayıtları getirir.
 Örnek kullanım: "mesajlar"dan "mesaj"da "güzel"i aramak
 *)
 (depo dizgesinden) (ad dizgesinde) (aranan dizgesini) (aramak kayıt listesi),
   tümü için depoyu getirip,
-  tümünün adda ((arananın küçük-halinin) kelimeleriyle) boştan istek-taramasıdır.
+  tümünün adda (((arananın küçük-halinin) kelimelerinden) 10 alışla) boştan istek-taramasıdır.
 
 (bu dizgenin) (istek-kayıt-dökümü json-alan listesi),
   (bunun boşluğu) doğruysa,

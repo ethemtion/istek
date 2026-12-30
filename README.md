@@ -241,7 +241,7 @@ Bu işlemler dosya okuyup yazdığı için `için … -ip` biçiminde yazılır:
 - **Aynı anda yazanlar:** Kip'te dosyayı kilitlemenin yolu yok. İki kişi tam aynı anda kayıt eklerse biri çok seyrek de olsa kaybolabilir: aralıksız 8 eşzamanlı istekle yapılan iki denemede 1000 kaydın 3'ü kayboldu. [Web sunucusunda](#web-sunucusunda-çalıştırmak) kullanılan `flock` ile hiçbiri kaybolmadı.
 - **Uzun listeler:** Binlerce kaydı bir kerede getirmeyin, `dilim` kullanın. Kip'in `eşlem` gibi liste fonksiyonları Windows'ta 1000, Linux'ta 5000 öğe civarında çöküyor. Sayfa sayfa getirince kayıt sayısı süreyi değiştirmiyor.
 
-Aramada büyük küçük harfe bakılmaz ve sözcüğün başı yeter: "kitap" yazınca "Kitaplar" ve "kitabı" da bulunur, "al" yazınca "masal" bulunmaz. Boş arama bütün kayıtları getirir. Arama bütün kayıtları okur, 1000 kayıtta 0,8 saniye sürdü.
+Aramada büyük küçük harfe bakılmaz ve sözcüğün başı yeter: "kitap" yazınca "Kitaplar" ve "kitabı" da bulunur, "al" yazınca "masal" bulunmaz. En çok 10 sözcüğe bakılır, boş arama bütün kayıtları getirir. Arama her seferinde bütün kayıtları okur, 1000 kayıtta 0,8 saniye sürdü. Aranan bir şey yokken yalnızca gösterilecek sayfayı okumak için [örnekler/blog.kip](örnekler/blog.kip) dosyasındaki `ana-sayfayı-açmak`a bakın.
 
 Ekleme, arama, bitirme ve silme yapan bir örnek: `python3 araçlar/sunucu.py örnekler/görevler.kip`.
 
