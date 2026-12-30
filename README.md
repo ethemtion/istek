@@ -16,7 +16,7 @@ rotalar, ["/"dan karşılamayla eşleme, "/zar"dan zar-atmakla eşleme]'dir.
 rotaları sun.
 ```
 
-**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, kayıt saklama, sayfalama, JSON, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
+**Deneysel.** Yönlendirme, ara katman, HTML şablonları, formlar, form doğrulama, kayıt saklama ve arama, sayfalama, JSON, çerezler ve oturumlar çalışıyor. Dosya yükleme yok, adlar değişebilir.
 
 ## Kendi uygulamanız
 
@@ -409,7 +409,7 @@ Forma gizli bir alan eklemeniz gerekmez, tarayıcının gönderdiği `Sec-Fetch-
 
 [örnekler/defter.kip](örnekler/defter.kip) 50 satırlık bir ziyaretçi defteri: rotalar, ara katman, form doğrulama, şablon, depo ve sayfalama. Yayına almadan önce bilin, istenmeyen mesaj koruması yok.
 
-[örnekler/blog.kip](örnekler/blog.kip) yönetim paneli olan bir blog: giriş, tek katmanla korunan yönetim sayfaları, yazı ekleme, düzenleme ve silme, arama, ortak iskelet, kendi 404 sayfası. Yönetim parolası `PAROLA` ortam değişkeninden okunur:
+[örnekler/blog.kip](örnekler/blog.kip) yönetim paneli olan bir blog: giriş, tek katmanla korunan yönetim sayfaları, yazı ekleme, düzenleme ve silme, arama, ortak iskelet, kendi 404 sayfası. Yönetim parolası `PAROLA` ortam değişkeninden okunur. Parola denemelerini sınırlamıyor, yayına alırken tahmin edilemeyecek uzun bir parola seçin.
 
 ```bash
 python3 araçlar/sunucu.py örnekler/defter.kip
@@ -574,7 +574,7 @@ Kip'te ağ soketi yok, bu yüzden İstek CGI kullanıyor. Web sunucusu her istek
 
 ## In English
 
-İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, a small file-based record store, pagination, JSON requests and responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, or `örnekler/defter.kip` for a guestbook. The documentation is in Turkish.
+İstek is an experimental web framework written in [Kip](https://github.com/kip-dili/kip), a Turkish programming language that uses grammatical case to tell function arguments apart. Routing, middleware, HTML templates with automatic escaping, forms, validation, a small file-based record store, pagination, JSON requests and responses, cookies, sessions and CSRF protection work; file uploads do not exist yet. Kip has no network sockets, so an İstek app is a CGI program that a web server runs once per request. To try it, install Kip and run `python3 araçlar/sunucu.py örnekler/merhaba.kip`, `örnekler/defter.kip` for a guestbook, or `örnekler/blog.kip` for a small blog with an admin panel. The documentation is in Turkish.
 
 ## Lisans
 
