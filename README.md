@@ -529,6 +529,7 @@ Kip bazı adları şimdilik karıştırıyor:
 - **Ara katman ve işleyici:** `kontrol-etmek`, `kayıt-tutmak` gibi adlar kullanın. `denetlemek`, `hazırlamak`, `bitirmek` gibi türemiş fiilleri Kip fonksiyon olarak verirken tanımıyor.
 - **Aynı kök:** Argümanları aynı olan `tuz`, `tuzlu` ve `tuzsuz` fonksiyonlarını tanımlarsanız Kip hangisini yazarsanız yazın en son tanımlananı çalıştırır, uyarı da vermez.
 - **Aynı ad, iki liste tipi:** Bir adı hem `html listesi` hem `dizge listesi` için tanımlamayın. Liste boşken Kip tipine bakmaz, en son tanımlananı çalıştırır.
+- **Bazı çoğul adlar:** Kendi listenize ya da fonksiyonunuza `yazılar`, `sayılar`, `kapılar` ya da `gelenler` adını verirseniz Kip onu bulamaz, `yazıların tanınmıyor` der. `yazı-listesi` gibi bir ad verin. `sayfalar`, `kayıtlar`, `ürünler` gibi çoğulların çoğu sorunsuz.
 - **Standart fonksiyonların çoğulu:** Kendi listenize `öğeler`, `kelimeler`, `uzunluklar`, `toplamlar`, `birleşimler` ya da `yöntemler` adını verirseniz çatının kullandığı `öğe`, `kelimeler` gibi fonksiyonlar bozulur. `kip check` bunu göstermez, sayfa "Burada bir işlev bekleniyordu" hatası verir.
 
 ### Web sunucusunda çalıştırmak
