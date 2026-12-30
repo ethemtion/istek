@@ -70,7 +70,7 @@ Uygulamanızda kullanabilecekleriniz:
 | `"201 Created"la başlıklardan "gövde"ye cevap` | Yanıtı baştan kendiniz kurarsınız |
 | `["Zar: ", "3"]'ün bütünü` | Metin listesini tek metinde birleştirir |
 
-Öbür özelliklerin yazımı kendi bölümünde: [HTML ve form](#html-ve-form), [form doğrulama](#form-doğrulama), [kayıt saklama](#kayıt-saklama), [sayfalama](#sayfalama), [JSON](#json), [çerez](#çerez), [oturum](#oturum), [başka siteden gelen formlar](#başka-siteden-gelen-formlar) ve [ara katman](#ara-katman).
+Öbür özelliklerin yazımı kendi bölümünde: [HTML ve form](#html-ve-form), [form doğrulama](#form-doğrulama), [kayıt saklama](#kayıt-saklama), [sayfalama](#sayfalama), [JSON](#json), [çerez](#çerez), [oturum](#oturum), [başka siteden gelen formlar](#başka-siteden-gelen-formlar), [ara katman](#ara-katman) ve [test yazmak](#test-yazmak).
 
 ### HTML ve form
 
@@ -446,6 +446,55 @@ rotaları sun.
 Gruba sonradan eklediğiniz sayfa kendiliğinden korunur, ayrıca sarmanız gerekmez.
 
 İki katman `((uygulamakla içtekiyle) dıştakiyle) sun` biçiminde iç içe geçer, dıştaki önce çalışır.
+
+### Test yazmak
+
+Sunucu açmadan, isteği kendiniz kurup yanıta bakabilirsiniz. Uygulamayı ve onu başlatan `sun` satırını iki dosyaya ayırın, yoksa test dosyası da bir sayfa yazdırır. `uygulama.kip`:
+
+```
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba"nın düz-yanıtıdır.
+
+(bu isteğin) (panel yanıtı), "/giriş"e yönlendirmedir.
+
+rotalar, ["/"dan karşılamayla eşleme, "/panel"den panelle eşleme]'dir.
+```
+
+Sunucuya vereceğiniz `başlangıç.kip`:
+
+```
+uygulamayı yükle.
+
+rotaları sun.
+```
+
+`deneme.kip`:
+
+```
+uygulamayı yükle.
+
+(bu dizgeyi) (açmak yanıtı), rotaları ("GET"le buna ""den boşla gelişe) dağıtmaktır.
+
+sonuç için "/"yi açıp,
+  "Ana sayfa açılıyor"u ((sonucun durum-koduyla) 200'ün eşitliğinden) sınayıp,
+  "Karşılama görünüyor"u ((sonucun gövde-metninde) "Merhaba"nın bulunuşundan) sınamaktır.
+
+sonuç için "/panel"i açıp,
+  "Panel giriş istiyor"u ((sonucun "Location" başlık-değeriyle) "/giriş"in eşitliğinden) sınamaktır.
+```
+
+`kip -I . --exec deneme.kip` her beklenti için `geçti` ya da `DÜŞTÜ` yazar.
+
+| Yazım | Ne yapar |
+|---|---|
+| `yanıtın durum-kodu`, `yanıtın gövde-metni` | Yanıtın durumu (`200`), gövdesi |
+| `yanıtın "Location" başlık-değeri` | Yanıtın bir başlığı, yoksa boş |
+| `metinde "Merhaba"nın bulunuşu` | Metinde bu parça geçiyorsa `doğru` |
+| `"beklenti"yi doğruluktan sınamak` | Sonucu beklentinin adıyla yazar |
+| `"ad=Ada"yı "POST"la "/kayıt"a ""den boşla getiriş` | Form taşıyan bir istek |
+
+Kip'te programı hata koduyla bitirmek yok. CI'da düşen beklentiyi yakalamak için: `kip -I . --exec deneme.kip > sonuç.txt && ! grep DÜŞTÜ sonuç.txt`.
 
 ### Ad seçerken
 

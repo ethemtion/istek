@@ -1,0 +1,16 @@
+isteği yükle.
+
+(bu dizgede) (aranan dizgesini) (beklenen doğruluğundan) denemek,
+  (["[", aranan, "] [", bu, "] içinde"]'nin bütününe) ad dersek,
+  (bunda arananın bulunuşu) doğruysa, adı beklenenden sınamak;
+  değilse, adı (beklenenin tersinden) sınamaktır.
+
+"Merhaba dünya"da "Merhaba"yı doğrudan dene.
+"Merhaba dünya"da "dünya"yı doğrudan dene.
+"Merhaba dünya"da "ba dü"yü doğrudan dene.
+"Merhaba dünya"da ""yi doğrudan dene.
+""de ""yi doğrudan dene.
+"Merhaba dünya"da "Dünya"yı yanlıştan dene.
+"Merhaba dünya"da "dünyada"yı yanlıştan dene.
+""de "a"yı yanlıştan dene.
+"Bu satır düşmeli"yi yanlıştan sına.

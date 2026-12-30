@@ -1,0 +1,52 @@
+istek/metni yükle.
+istek/çekirdeği yükle.
+
+(*
+Yanıtın durum kodu: 200, 404 gibi.
+Örnek kullanım: (("Merhaba"nın düz-yanıtının) durum-kodu)
+*)
+(bu yanıtın) (durum-kod tam-sayısı),
+  bu durumla başlıklardan gövdeye cevapsa,
+    ((durumdan 3 alışın) tam-sayı-hali) yokluksa, 0;
+    sayı'nın varlığıysa, sayı'dır.
+
+(*
+Yanıtın gövdesi.
+Örnek kullanım: (("Merhaba"nın düz-yanıtının) gövde-metni)
+*)
+(bu yanıtın) (gövde-metin dizgesi),
+  bu durumla başlıklardan gövdeye cevapsa, gövdedir.
+
+(bu başlık listesinde) (ad dizgesinin) (istek-başlık-içeriği dizgesi),
+  bu boşsa,
+    "";
+  (anahtardan değerle başlık-satırının) devama ekiyse,
+    (anahtarla adın eşitliği) doğruysa, değer;
+    değilse, devamda adın istek-başlık-içeriği;
+  ilkin devama ekiyse,
+    devamda adın istek-başlık-içeriğidir.
+
+(*
+Yanıtın bir başlığı. O adda başlık yoksa boş metin gelir.
+Örnek kullanım: (("/giriş"e yönlendirmenin) "Location" başlık-değeri)
+*)
+(bu yanıtın) (ad dizge) (başlık-değer dizgesi),
+  bu durumla başlıklardan gövdeye cevapsa, başlıklarda adın istek-başlık-içeriğidir.
+
+(*
+Bir metnin içinde başka bir metin geçiyor mu.
+Örnek kullanım: ("Merhaba dünya"da "dünya"nın bulunuşu)
+*)
+(bu dizgede) (aranan dizgesinin) (bulunuş doğruluğu),
+  ((bundan (arananın uzunluğu) alışla) arananın eşitliği) doğruysa, doğru;
+  değilse,
+    (bunun boşluğu) doğruysa, yanlış;
+    değilse, (bundan 1 bırakışta) arananın bulunuşudur.
+
+(*
+Uygulamanızı denerken bir beklentiyi yazar: doğruysa "geçti", değilse "DÜŞTÜ".
+Örnek kullanım: "Ana sayfa açılıyor"u ((("Merhaba"nın düz-yanıtının) durum-koduyla) 200'ün eşitliğinden) sınamak
+*)
+(bu dizgeyi) (sonuç doğruluğundan) (sınamak bitimi),
+  sonuç doğruysa, ("geçti  "yle bunun birleşimini) yazmak;
+  değilse, ("DÜŞTÜ  "yle bunun birleşimini) yazmaktır.

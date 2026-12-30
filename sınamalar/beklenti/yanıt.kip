@@ -1,0 +1,18 @@
+isteği yükle.
+
+(bu isteğin) (karşılama yanıtı), "Merhaba dünya!"nın düz-yanıtıdır.
+
+(bu isteğin) (eski yanıtı), ("/"ye yönlendirmenin) "tema"dan "koyu"yla çerezlisidir.
+
+rotalar, ["/"dan karşılamayla eşleme, "/eski"den eskiyle eşleme]'dir.
+
+(bu dizgeyi) (açmak yanıtı), rotaları ("GET"le buna ""den boşla gelişe) dağıtmaktır.
+
+(bu dizgeyi) denemek,
+  yanıt için bunu açıp,
+  ([bu, " | ", (yanıtın durum-kodunun) dizge-hali, " | ", yanıtın "Location" başlık-değeri, " | ",
+    yanıtın "Yok" başlık-değeri, " | ", yanıtın gövde-metni]'nin bütününü) yazmaktır.
+
+"/"yi dene.
+"/eski"yi dene.
+"/yok"u dene.
